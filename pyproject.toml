@@ -45,6 +45,24 @@ disallow_untyped_decorators = false
 no_implicit_optional = true
 warn_redundant_casts = true
 warn_unused_ignores = true
+explicit_package_bases = true
+mypy_path = [
+    "packages/domain/src",
+    "packages/protocol/src",
+    "packages/event_schemas/src",
+    "packages/provider_adapters/src",
+    "packages/speech_policy/src",
+    "packages/observability/src",
+    "apps/api_controller/src",
+    "apps/voice_worker/src",
+    "apps/durable_worker/src",
+    "research/provider_simulator/src",
+    ".",
+]
+
+[[tool.mypy.overrides]]
+module = ["asyncpg.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
