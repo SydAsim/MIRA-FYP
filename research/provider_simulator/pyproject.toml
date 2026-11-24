@@ -1,0 +1,14 @@
+[project]
+name = "mira-provider-simulator"
+version = "0.1.0"
+description = "Deterministic Provider Simulator for MIRA evaluation"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.141.0",
+    "uvicorn[standard]>=0.34.0",
+    "mira-observability",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

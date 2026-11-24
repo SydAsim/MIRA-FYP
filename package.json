@@ -1,0 +1,13 @@
+{
+  "name": "commit-aware-voice-agent-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Commit-Aware Voice Agent monorepo root",
+  "scripts": {
+    "lint": "pnpm --filter web lint",
+    "typecheck": "pnpm --filter web typecheck",
+    "test": "pnpm --filter web test",
+    "build": "pnpm --filter web build"
+  },
+  "packageManager": "pnpm@11.0.8"
+}

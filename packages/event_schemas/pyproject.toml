@@ -1,0 +1,12 @@
+[project]
+name = "mira-event-schemas"
+version = "0.1.0"
+description = "Event schemas and serialization for MIRA"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.13.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

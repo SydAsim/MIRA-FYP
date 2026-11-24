@@ -1,0 +1,63 @@
+openapi: 3.1.0
+info:
+  title: Commit-Aware Voice Agent API
+  description: Authoritative API specification for MIRA appointment booking and verification.
+  version: 0.1.0
+paths:
+  /healthz:
+    get:
+      summary: Service health check
+      operationId: getHealth
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required:
+        - status
+        - service
+        - version
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: api_controller
+        version:
+          type: string
+          example: 0.1.0
+    ProblemDetails:
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+        - instance
+        - trace_id
+        - retryable
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        trace_id:
+          type: string
+        retryable:
+          type: boolean
+        current_revision:
+          type: integer

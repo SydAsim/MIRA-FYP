@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mira.agent/schemas/event-envelope.schema.json",
+  "title": "DurableEventEnvelope",
+  "description": "Standard envelope for all persisted workflow and timeline events in MIRA.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "workflow_id",
+    "intent_revision",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "workflow_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "intent_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "operation_id": {
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "attempt_id": {
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "trace_id": {
+      "type": ["string", "null"]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

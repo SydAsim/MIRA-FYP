@@ -1,0 +1,170 @@
+services:
+  postgres:
+    image: postgres:16.9-alpine
+    container_name: mira-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mira_user
+      POSTGRES_PASSWORD: mira_password
+      POSTGRES_DB: mira_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mira_user -d mira_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  simulator-postgres:
+    image: postgres:16.9-alpine
+    container_name: mira-simulator-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: simulator_user
+      POSTGRES_PASSWORD: simulator_password
+      POSTGRES_DB: simulator_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - simulator_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U simulator_user -d simulator_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api-controller:
+    build:
+      context: .
+      dockerfile: apps/api_controller/Dockerfile
+    container_name: mira-api-controller
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+      DATABASE_URL: postgresql+asyncpg://mira_user:mira_password@postgres:5432/mira_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  voice-worker:
+    build:
+      context: .
+      dockerfile: apps/voice_worker/Dockerfile
+    container_name: mira-voice-worker
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+      DATABASE_URL: postgresql+asyncpg://mira_user:mira_password@postgres:5432/mira_db
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  durable-worker:
+    build:
+      context: .
+      dockerfile: apps/durable_worker/Dockerfile
+    container_name: mira-durable-worker
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+      DATABASE_URL: postgresql+asyncpg://mira_user:mira_password@postgres:5432/mira_db
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  provider-simulator:
+    build:
+      context: .
+      dockerfile: research/provider_simulator/Dockerfile
+    container_name: mira-provider-simulator
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+      SIMULATOR_DATABASE_URL: postgresql+asyncpg://simulator_user:simulator_password@simulator-postgres:5432/simulator_db
+    ports:
+      - "8010:8010"
+    depends_on:
+      simulator-postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: mira-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-controller
+
+  # Optional Profile: Redis (strictly ephemeral hint/fanout cache)
+  redis:
+    image: redis:7.4.5-alpine
+    container_name: mira-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    profiles:
+      - redis
+
+  # Optional Profile: Observability Stack
+  otel-collector:
+    image: otel/opentelemetry-collector:0.140.1
+    container_name: mira-otel-collector
+    restart: unless-stopped
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    profiles:
+      - observability
+
+  prometheus:
+    image: prom/prometheus:v3.4.1
+    container_name: mira-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    profiles:
+      - observability
+
+  grafana:
+    image: grafana/grafana:12.0.2
+    container_name: mira-grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    profiles:
+      - observability
+
+  # Optional Profile: LiveKit Media Server
+  livekit:
+    image: livekit/livekit-server:v1.13.7
+    container_name: mira-livekit
+    restart: unless-stopped
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+    profiles:
+      - media
+
+volumes:
+  postgres_data:
+  simulator_postgres_data:
