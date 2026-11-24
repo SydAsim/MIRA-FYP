@@ -18,7 +18,7 @@ if config.config_file_name is not None:
 target_metadata = None
 
 database_url = os.getenv(
-    "DATABASE_URL", "postgresql+asyncpg://mira_user:mira_password@localhost:5432/mira_db"
+    "DATABASE_URL", "postgresql+asyncpg://mira_user:mira_password@localhost:15432/mira_db"
 )
 config.set_main_option("sqlalchemy.url", database_url)
 
