@@ -1,6 +1,41 @@
-"""Normalized voice events and candidate intent contracts for MIRA.
+"""Normalized voice protocol package."""
 
-This package contains ZERO framework imports.
-"""
+from .events import (
+    AssistantAudioGenerated,
+    AssistantAudioPlayed,
+    AssistantAudioQueued,
+    AssistantAudioStopped,
+    CandidateIntent,
+    ConfirmedEndOfTurn,
+    EvidenceSpan,
+    InterruptionAccepted,
+    InterruptionCandidate,
+    InterruptionType,
+    PlaybackEventType,
+    PossibleEndOfTurn,
+    SpeechResumed,
+    SpeechStarted,
+    ToolProposalReceived,
+    TranscriptDelta,
+    TranscriptFinal,
+)
 
-__version__ = "0.1.0"
+__all__ = [
+    "AssistantAudioGenerated",
+    "AssistantAudioPlayed",
+    "AssistantAudioQueued",
+    "AssistantAudioStopped",
+    "CandidateIntent",
+    "ConfirmedEndOfTurn",
+    "EvidenceSpan",
+    "InterruptionAccepted",
+    "InterruptionCandidate",
+    "InterruptionType",
+    "PlaybackEventType",
+    "PossibleEndOfTurn",
+    "SpeechResumed",
+    "SpeechStarted",
+    "ToolProposalReceived",
+    "TranscriptDelta",
+    "TranscriptFinal",
+]

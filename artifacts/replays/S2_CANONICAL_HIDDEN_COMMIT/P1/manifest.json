@@ -1,0 +1,18 @@
+{
+  "scenario_name": "S2_CANONICAL_HIDDEN_COMMIT",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 42,
+  "git_commit": "head",
+  "fixture_sha256": "cb2cfcbe9f98cffb989b4b535a43821155be66e165166e7f20dc358540d18c10",
+  "barrier_fault_map": {
+    "P3": "DROP_RESPONSE"
+  },
+  "generated_at": "2026-11-26T16:40:19.927088+00:00",
+  "bundle_hashes": {
+    "events_sha256": "c702940655a5bc877530e91deb3cdf2a9e5cf25a5f2ceaece41ccb019055f05b",
+    "faults_sha256": "7326f9306f91f700cdd0239b933af4028b8f533ca5857e6acc1d4f3f6c406b2f",
+    "simulator_truth_sha256": "4395a7c22699368248004ec57707a9cdee3d1cd4ae46f608a489a0663085a023",
+    "oracle_grade_sha256": "c88d9d447a6e26ddb5b7e3ed0f75dfeead9d0ccb46b8194ba4bacedced238776"
+  }
+}

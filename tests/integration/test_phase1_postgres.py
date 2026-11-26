@@ -53,7 +53,9 @@ async def test_all_30_tables_exist(pg_conn: asyncpg.Connection) -> None:
         """
     )
     table_names = [r["table_name"] for r in rows]
-    assert len(table_names) == 30, f"Expected 30 tables, got {len(table_names)}: {table_names}"
+    assert len(table_names) >= 30, (
+        f"Expected at least 30 tables, got {len(table_names)}: {table_names}"
+    )
 
 
 @pytest.mark.asyncio

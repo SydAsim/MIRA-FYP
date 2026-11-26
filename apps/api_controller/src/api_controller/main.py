@@ -3,16 +3,40 @@
 import os
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
+from datetime import datetime
 from typing import Any
 from uuid import UUID
 
 import asyncpg
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 from observability.logging import get_logger, setup_logging
 
 from .commands import accept_intent_revision, create_call
 from .errors import ProblemDetailError
+from .playback import get_call_timeline, record_playback_event
+from .views import (
+    acknowledge_handoff,
+    cancel_appointment_optimistic,
+    create_evaluation_run,
+    create_note,
+    get_appointment_detail,
+    get_call_summary,
+    get_evaluation_run_detail,
+    get_operation_attempts,
+    get_operation_receipt,
+    get_public_config,
+    get_resident_detail,
+    get_workflow_events,
+    list_appointments,
+    list_calls,
+    list_evaluation_runs,
+    list_maintenance_tickets,
+    list_notes,
+    list_residents,
+    reschedule_appointment_optimistic,
+    resolve_handoff,
+)
 
 logger = get_logger("api_controller")
 
@@ -81,7 +105,7 @@ async def handle_create_call(
     """Initialize a call session and active workflow aggregate."""
     actor_id = UUID(req["actor_id"])
     resident_id = UUID(req["resident_id"])
-    property_id = UUID(req["property_id"])
+    property_id = UUID(req.get("property_id") or "00000000-0000-0000-0000-000000000003")
     livekit_room = req.get("livekit_room", "room-demo")
 
     async with conn.transaction():
@@ -252,6 +276,368 @@ async def list_handoffs(
         }
         for r in rows
     ]
+
+
+# ---------------------------------------------------------------------------
+# Audio Segments & Playback Exposure (Phase 4)
+# ---------------------------------------------------------------------------
+
+
+@app.post("/v1/calls/{call_id}/audio-segments")
+async def create_audio_segment(
+    call_id: str,
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """Record a synthesized audio segment buffer."""
+    claim_permit_id = UUID(req["claim_permit_id"]) if req.get("claim_permit_id") else None
+    segment_type = req.get("segment_type", "DECISIVE_OUTCOME")
+    rendered_text = req.get("rendered_text", "")
+    duration_ms = int(req.get("duration_ms", 0))
+
+    # H-01: Invariant 6 - Decisive and repair speech requires an authorized ClaimPermit
+    if segment_type in ("DECISIVE_OUTCOME", "REPAIR"):
+        if not claim_permit_id:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Segment type '{segment_type}' requires an authorized claim_permit_id (Invariant 6)",
+            )
+        permit_row = await conn.fetchrow(
+            """
+            SELECT cp.id, cp.state, cp.workflow_id
+            FROM claim_permits cp
+            JOIN workflows w ON cp.workflow_id = w.id
+            WHERE cp.id = $1 AND w.call_session_id = $2;
+            """,
+            claim_permit_id,
+            UUID(call_id),
+        )
+        if not permit_row:
+            raise HTTPException(
+                status_code=422,
+                detail="Claim permit not found or does not belong to this call's workflow",
+            )
+
+    async with conn.transaction():
+        row = await conn.fetchrow(
+            """
+            INSERT INTO audio_segments (
+                id, call_session_id, claim_permit_id, segment_type,
+                rendered_text, duration_ms
+            ) VALUES (
+                gen_random_uuid(), $1, $2, $3, $4, $5
+            ) RETURNING id, call_session_id, claim_permit_id, segment_type,
+                        rendered_text, duration_ms, created_at;
+            """,
+            UUID(call_id),
+            claim_permit_id,
+            segment_type,
+            rendered_text,
+            duration_ms,
+        )
+
+    return JSONResponse(
+        status_code=201,
+        content={
+            "id": str(row["id"]),
+            "call_session_id": str(row["call_session_id"]),
+            "claim_permit_id": str(row["claim_permit_id"]) if row["claim_permit_id"] else None,
+            "segment_type": row["segment_type"],
+            "rendered_text": row["rendered_text"],
+            "duration_ms": row["duration_ms"],
+        },
+    )
+
+
+@app.post("/v1/calls/{call_id}/playback-events")
+async def handle_playback_event(
+    call_id: str,
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """Idempotently ingest client playback exposure telemetry."""
+    audio_segment_id = UUID(req["audio_segment_id"])
+    event_type = req["event_type"]
+    played_ms = int(req.get("played_ms", 0))
+    frame_index = int(req["frame_index"]) if req.get("frame_index") is not None else None
+    word_index = int(req["word_index"]) if req.get("word_index") is not None else None
+    event_id = req.get("event_id")
+
+    try:
+        async with conn.transaction():
+            res = await record_playback_event(
+                conn=conn,
+                call_session_id=UUID(call_id),
+                audio_segment_id=audio_segment_id,
+                event_type=event_type,
+                played_ms=played_ms,
+                frame_index=frame_index,
+                word_index=word_index,
+                event_id=event_id,
+            )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return JSONResponse(
+        status_code=200,
+        content={
+            "id": str(res["id"]),
+            "call_session_id": str(res["call_session_id"]),
+            "audio_segment_id": str(res["audio_segment_id"]),
+            "event_type": res["event_type"],
+            "played_ms": res["played_ms"],
+            "frame_index": res["frame_index"],
+            "word_index": res["word_index"],
+            "event_id": res["event_id"],
+        },
+    )
+
+
+@app.get("/v1/calls/{call_id}/timeline")
+async def handle_get_timeline(
+    call_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    """Retrieve chronological call session timeline."""
+    async with conn.transaction():
+        return await get_call_timeline(conn, UUID(call_id))
+
+
+@app.websocket("/v1/calls/{call_id}/timeline")
+async def handle_ws_timeline(
+    websocket: WebSocket,
+    call_id: str,
+) -> None:
+    """WebSocket timeline event streaming for live call monitoring."""
+    await websocket.accept()
+    conn = await asyncpg.connect(DATABASE_URL)
+    try:
+        # Send initial timeline snapshot
+        timeline = await get_call_timeline(conn, UUID(call_id))
+        # M-02: Close DB connection immediately; never hold DB connections across WebSocket receive loops
+        await conn.close()
+        await websocket.send_json({"type": "SNAPSHOT", "events": timeline})
+        # Keep open for live updates or ping/pong
+        while True:
+            data = await websocket.receive_text()
+            if data == "ping":
+                await websocket.send_text("pong")
+    except WebSocketDisconnect:
+        logger.info("websocket_timeline_disconnected", call_id=call_id)
+    finally:
+        if not conn.is_closed():
+            await conn.close()
+
+
+# ---------------------------------------------------------------------------
+# Phase 5 UI Read & Mutation Endpoints
+# ---------------------------------------------------------------------------
+
+
+@app.get("/v1/public/config")
+async def handle_get_public_config(
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    return await get_public_config(conn)
+
+
+@app.get("/v1/calls")
+async def handle_list_calls(
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    return await list_calls(conn)
+
+
+@app.get("/v1/calls/{call_id}/summary")
+async def handle_get_call_summary(
+    call_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    return await get_call_summary(conn, UUID(call_id))
+
+
+@app.get("/v1/workflows/{workflow_id}/events")
+async def handle_get_workflow_events(
+    workflow_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    return await get_workflow_events(conn, UUID(workflow_id))
+
+
+@app.get("/v1/operations/{operation_id}/attempts")
+async def handle_get_operation_attempts(
+    operation_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    return await get_operation_attempts(conn, UUID(operation_id))
+
+
+@app.get("/v1/operations/{operation_id}/receipt")
+async def handle_get_operation_receipt(
+    operation_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any] | None:
+    return await get_operation_receipt(conn, UUID(operation_id))
+
+
+@app.get("/v1/residents")
+async def handle_list_residents(
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    return await list_residents(conn)
+
+
+@app.get("/v1/residents/{resident_id}")
+async def handle_get_resident_detail(
+    resident_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    return await get_resident_detail(conn, UUID(resident_id))
+
+
+@app.get("/v1/appointments")
+async def handle_list_appointments(
+    status: str | None = None,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    return await list_appointments(conn, status=status)
+
+
+@app.get("/v1/appointments/{appointment_id}")
+async def handle_get_appointment_detail(
+    appointment_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    return await get_appointment_detail(conn, UUID(appointment_id))
+
+
+@app.post("/v1/appointments/{appointment_id}/reschedule")
+async def handle_reschedule_appointment(
+    appointment_id: str,
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    expected_version = int(req["expected_resource_version"])
+    raw_start = req.get("new_slot_start") or req.get("slot_start")
+    raw_end = req.get("new_slot_end") or req.get("slot_end")
+    if not raw_start or not raw_end:
+        raise HTTPException(status_code=422, detail="Missing new_slot_start or new_slot_end")
+    new_slot_start = datetime.fromisoformat(raw_start)
+    new_slot_end = datetime.fromisoformat(raw_end)
+    async with conn.transaction():
+        return await reschedule_appointment_optimistic(
+            conn=conn,
+            appointment_id=UUID(appointment_id),
+            expected_resource_version=expected_version,
+            new_slot_start=new_slot_start,
+            new_slot_end=new_slot_end,
+        )
+
+
+@app.post("/v1/appointments/{appointment_id}/cancel")
+async def handle_cancel_appointment(
+    appointment_id: str,
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    expected_version = int(req["expected_resource_version"])
+    async with conn.transaction():
+        return await cancel_appointment_optimistic(
+            conn=conn,
+            appointment_id=UUID(appointment_id),
+            expected_resource_version=expected_version,
+        )
+
+
+@app.get("/v1/maintenance-tickets")
+async def handle_list_maintenance_tickets(
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    return await list_maintenance_tickets(conn)
+
+
+@app.get("/v1/notes")
+async def handle_list_notes(
+    resident_id: str | None = None,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    rid = UUID(resident_id) if resident_id else None
+    return await list_notes(conn, resident_id=rid)
+
+
+@app.post("/v1/notes")
+async def handle_create_note(
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    resident_id = UUID(req["resident_id"])
+    category = req["category"]
+    provenance = req.get("provenance", "HUMAN")
+    content = req["content"]
+    utterance_span = req.get("utterance_span")
+    async with conn.transaction():
+        res = await create_note(
+            conn=conn,
+            resident_id=resident_id,
+            category=category,
+            provenance=provenance,
+            content=content,
+            utterance_span=utterance_span,
+        )
+    return JSONResponse(status_code=201, content=res)
+
+
+@app.post("/v1/handoffs/{handoff_id}/acknowledge")
+async def handle_acknowledge_handoff(
+    handoff_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    async with conn.transaction():
+        return await acknowledge_handoff(conn, UUID(handoff_id))
+
+
+@app.post("/v1/handoffs/{handoff_id}/resolve")
+async def handle_resolve_handoff(
+    handoff_id: str,
+    req: dict[str, Any] | None = None,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    notes = (req or {}).get("notes")
+    async with conn.transaction():
+        return await resolve_handoff(conn, UUID(handoff_id), notes=notes)
+
+
+@app.get("/v1/evaluation/runs")
+async def handle_list_evaluation_runs(
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
+    return await list_evaluation_runs(conn)
+
+
+@app.post("/v1/evaluation/runs")
+async def handle_create_evaluation_run(
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    system_arm = req.get("system_arm", "P2")
+    seed = int(req.get("seed", 42))
+    manifest_hash = req.get("manifest_hash", "frozen-v1")
+    async with conn.transaction():
+        res = await create_evaluation_run(
+            conn=conn,
+            system_arm=system_arm,
+            seed=seed,
+            manifest_hash=manifest_hash,
+        )
+    return JSONResponse(status_code=201, content=res)
+
+
+@app.get("/v1/evaluation/runs/{run_id}")
+async def handle_get_evaluation_run(
+    run_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> dict[str, Any]:
+    return await get_evaluation_run_detail(conn, UUID(run_id))
 
 
 if __name__ == "__main__":

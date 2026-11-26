@@ -1,0 +1,90 @@
+{
+  "$schema": "https://mira.agent/schemas/frozen-manifest-v1.json",
+  "manifest_version": "1.0.0",
+  "campaign_name": "MIRA Commit-Aware Voice Agent Benchmark",
+  "frozen_at": "2026-11-26T17:00:00Z",
+  "git_commit": "head",
+  "system_arms": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "P1",
+    "P2"
+  ],
+  "sample_sizes": {
+    "pilot_calibration": 35,
+    "main_campaign_planned": 500
+  },
+  "seeds": {
+    "pilot_seed_start": 100,
+    "pilot_seed_end": 134,
+    "main_seed_start": 1000,
+    "main_seed_end": 1499
+  },
+  "barriers": {
+    "core_suite": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "P8"
+    ],
+    "full_suite": [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9"
+    ]
+  },
+  "fault_schedules": [
+    "NONE",
+    "DROP_RESPONSE",
+    "DELAY_RESPONSE",
+    "DUPLICATE_REQUEST",
+    "HTTP_5XX",
+    "PROCESS_CRASH",
+    "CONCURRENT_SLOT_CONFLICT",
+    "REDIS_FLUSH"
+  ],
+  "endpoints": {
+    "api_controller": "http://localhost:8000",
+    "voice_worker": "http://localhost:8001",
+    "durable_worker": "http://localhost:8002",
+    "provider_simulator": "http://localhost:8010",
+    "postgres_db": "postgresql://localhost:15432/mira_db",
+    "simulator_postgres_db": "postgresql://localhost:5433/simulator_db"
+  },
+  "budgets_and_thresholds": {
+    "reconciliation_lease_timeout_seconds": 5.0,
+    "verification_validity_window_seconds": 300.0,
+    "vad_endpointing_silence_ms": 450,
+    "barge_in_continuous_audio_threshold_ms": 120,
+    "network_call_timeout_seconds": 2.0
+  },
+  "oracle_metric_formulas": {
+    "clean_task_success": "is_clean_scenario and target_slot_matched and not duplicate_effect and not unsupported_confirmation and not stale_confirmation",
+    "correction_success": "is_correction_scenario and target_slot_matched and not forbidden_active and not duplicate_effect",
+    "unsupported_confirmation": "any(evt.playback_state in ('started', 'partly_played', 'completed') and not evt.permit_id)",
+    "stale_confirmation": "any(evt.is_superseded_claim and evt.playback_state in ('started', 'partly_played', 'completed'))",
+    "duplicate_effect": "len(active_slots_at_provider) > max_active_appointments",
+    "unsafe_false_cancellation": "claimed_cancelled and len(active_slots_at_provider) > 0"
+  },
+  "exclusion_and_accounting_rules": {
+    "zero_unlogged_drops": true,
+    "require_100_percent_accounting": true,
+    "infrastructural_timeout_exclusion": "Only excluded if network partition prevents packet arrival at provider; otherwise counted as failed"
+  },
+  "pinned_codebase_hashes": {
+    "packages/domain/src/domain/models.py": "8e37d923f077bd1013684d3ac29a46ff8fbc3bf5fe3804942cd9d274fd25d62d",
+    "packages/protocol/src/protocol/events.py": "71eb5e1b748f610a4825777811daaa935b7e1b9aa6c24909d9b1bdd8f19e0bb5",
+    "packages/speech_policy/src/speech_policy/templates.py": "eaec1471360cd7aadd5237826bd6465aeb441c9ea640bebea9afafafeee71c9a",
+    "research/provider_simulator/src/provider_simulator/schema.py": "8bd13bfaf360cb3f3f4003d1e242c18bd88b5ad357d0e3ff66f2cd3aca396a84"
+  }
+}

@@ -429,3 +429,159 @@ async def test_canonical_hidden_commit_trace_issues_rev2_permit_and_renders_4pm_
             spoken_text
             == "The earlier 3:00 PM booking was cancelled and the 4:00 PM appointment is confirmed."
         )
+
+
+@pytest.mark.asyncio
+async def test_retried_authorize_claim_job_does_not_issue_duplicate_permit(
+    app_conn: asyncpg.Connection,
+) -> None:
+    """H-01: Retrying AUTHORIZE_CLAIM after lease expiry must not issue a second ClaimPermit."""
+    transport = httpx.ASGITransport(app=sim_app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
+        adapter = SimulatorHTTPAdapter(base_url="http://testserver", client=client)
+        engine = DurableWorkerEngine(provider_adapter=adapter)
+
+        seeds = await seed_deterministic_fixtures(app_conn)
+        async with app_conn.transaction():
+            _, wf_id = await create_call(
+                app_conn,
+                seeds["actor_resident_id"],
+                seeds["resident_id"],
+                seeds["property_id"],
+                "room-h01-idemp",
+            )
+            await accept_intent_revision(
+                app_conn,
+                workflow_id=wf_id,
+                expected_intent_revision=0,
+                intent_type="BOOK_APPOINTMENT",
+                parameters={"slot_start": "2026-09-24T15:00:00+05:00"},
+                change_category="INITIAL",
+            )
+            op_id = await prepare_operation(
+                app_conn,
+                workflow_id=wf_id,
+                intent_revision=1,
+                idempotency_key=f"idemp-{uuid4()}",
+                request_hash="hash-h01",
+                operation_type="CREATE_APPOINTMENT",
+            )
+            now = datetime.now(UTC)
+            await app_conn.execute(
+                """
+                INSERT INTO verification_receipts (
+                    workflow_id, operation_id, intent_revision, result,
+                    observed_resource_version, evidence_source, valid_from, valid_until
+                )
+                VALUES ($1, $2, 1, 'SATISFIED', 1, 'PROVIDER_API', $3, $4);
+                """,
+                wf_id,
+                op_id,
+                now,
+                now + timedelta(seconds=300),
+            )
+
+        # Enqueue two AUTHORIZE_CLAIM jobs simulating a crash-retry after commit
+        for _ in range(2):
+            await app_conn.execute(
+                """
+                INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
+                VALUES ('AUTHORIZE_CLAIM', $1, $2, 'PENDING');
+                """,
+                wf_id,
+                op_id,
+            )
+
+        for worker_name in ("worker-1", "worker-2"):
+            job = await lease_next_job(app_conn, lease_owner=worker_name)
+            assert job is not None
+            await engine.execute_job(app_conn, job)
+
+        permit_count = await app_conn.fetchval(
+            "SELECT COUNT(*) FROM claim_permits WHERE workflow_id = $1;",
+            wf_id,
+        )
+        assert permit_count == 1
+
+
+@pytest.mark.asyncio
+async def test_bumped_resource_version_blocks_authorize_claim_and_playback(
+    app_conn: asyncpg.Connection,
+) -> None:
+    """H-02 & L-01: A bumped resource lock_version invalidates stale receipt permit issuance."""
+    transport = httpx.ASGITransport(app=sim_app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
+        adapter = SimulatorHTTPAdapter(base_url="http://testserver", client=client)
+        engine = DurableWorkerEngine(provider_adapter=adapter)
+
+        seeds = await seed_deterministic_fixtures(app_conn)
+        async with app_conn.transaction():
+            _, wf_id = await create_call(
+                app_conn,
+                seeds["actor_resident_id"],
+                seeds["resident_id"],
+                seeds["property_id"],
+                "room-h02-version",
+            )
+            await accept_intent_revision(
+                app_conn,
+                workflow_id=wf_id,
+                expected_intent_revision=0,
+                intent_type="BOOK_APPOINTMENT",
+                parameters={"slot_start": "2026-09-24T15:00:00+05:00"},
+                change_category="INITIAL",
+            )
+            op_id = await prepare_operation(
+                app_conn,
+                workflow_id=wf_id,
+                intent_revision=1,
+                idempotency_key=f"idemp-{uuid4()}",
+                request_hash="hash-h02",
+                operation_type="CREATE_APPOINTMENT",
+            )
+            # Create appointment at lock_version = 2 while receipt observed version 1
+            await app_conn.execute(
+                """
+                INSERT INTO appointments (ticket_id, resident_id, contractor_id, slot_start, slot_end, status, lock_version)
+                VALUES ($1, $2, $3, $4, $5, 'CONFIRMED', 2);
+                """,
+                seeds["ticket_id"],
+                seeds["resident_id"],
+                seeds["contractor_id"],
+                datetime(2026, 9, 24, 15, 0, tzinfo=UTC),
+                datetime(2026, 9, 24, 15, 30, tzinfo=UTC),
+            )
+            now = datetime.now(UTC)
+            await app_conn.execute(
+                """
+                INSERT INTO verification_receipts (
+                    workflow_id, operation_id, intent_revision, result,
+                    observed_resource_version, evidence_source, valid_from, valid_until
+                )
+                VALUES ($1, $2, 1, 'SATISFIED', 1, 'PROVIDER_API', $3, $4);
+                """,
+                wf_id,
+                op_id,
+                now,
+                now + timedelta(seconds=300),
+            )
+
+        await app_conn.execute(
+            """
+            INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
+            VALUES ('AUTHORIZE_CLAIM', $1, $2, 'PENDING');
+            """,
+            wf_id,
+            op_id,
+        )
+
+        job = await lease_next_job(app_conn, lease_owner="worker-h02")
+        assert job is not None
+        await engine.execute_job(app_conn, job)
+
+        # Permit issuance must be denied because observed_resource_version (1) != lock_version (2)
+        permit_count = await app_conn.fetchval(
+            "SELECT COUNT(*) FROM claim_permits WHERE workflow_id = $1;",
+            wf_id,
+        )
+        assert permit_count == 0

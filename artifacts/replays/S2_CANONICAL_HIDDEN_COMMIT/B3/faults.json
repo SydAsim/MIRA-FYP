@@ -1,0 +1,10 @@
+[
+  {
+    "target_barrier": "P3",
+    "fault_type": "DROP_RESPONSE",
+    "injected_at": "2026-11-26T16:40:19.892528+00:00",
+    "metadata": {
+      "operation_id": "idemp-rev1-97da1b6c"
+    }
+  }
+]

@@ -127,7 +127,7 @@ async def issue_claim_permit(
 async def consume_claim_permit_for_playback(
     conn: asyncpg.Connection,
     permit_id: UUID,
-    current_resource_version: int,
+    current_resource_version: int | None = None,
 ) -> str:
     """Revalidate and atomically consume a single-use ClaimPermit (AUTHORIZED -> CONSUMED)."""
     if not conn.is_in_transaction():
@@ -135,15 +135,17 @@ async def consume_claim_permit_for_playback(
             "consume_claim_permit_for_playback must be executed within an active transaction block"
         )
 
-    # Fetch workflow_id first to respect lock order: workflows -> claim_permits
-    wf_id: UUID | None = await conn.fetchval(
-        "SELECT workflow_id FROM claim_permits WHERE id = $1;",
+    # Non-locking lookup to obtain workflow_id and receipt_id for deterministic lock ordering
+    meta_row = await conn.fetchrow(
+        "SELECT workflow_id, receipt_id FROM claim_permits WHERE id = $1;",
         permit_id,
     )
-    if not wf_id:
+    if not meta_row:
         raise PermitDeniedError(f"ClaimPermit {permit_id} not found")
+    wf_id: UUID = meta_row["workflow_id"]
+    rec_id: UUID = meta_row["receipt_id"]
 
-    # 1. Lock workflow
+    # 1. Lock workflow (Rule 00.1: workflows -> verification_receipts -> claim_permits)
     wf_row = await conn.fetchrow(
         "SELECT current_revision FROM workflows WHERE id = $1 FOR UPDATE;",
         wf_id,
@@ -152,7 +154,22 @@ async def consume_claim_permit_for_playback(
         raise PermitDeniedError(f"Workflow {wf_id} not found")
     current_revision: int = wf_row["current_revision"]
 
-    # 2. Lock claim_permit
+    # 2. Lock backing VerificationReceipt FOR UPDATE before locking claim_permit (M-02)
+    rec_row = await conn.fetchrow(
+        """
+        SELECT id, workflow_id, operation_id, intent_revision, result,
+               observed_resource_version, evidence_source, valid_from, valid_until,
+               invalidated_at, created_at
+        FROM verification_receipts
+        WHERE id = $1
+        FOR UPDATE;
+        """,
+        rec_id,
+    )
+    if not rec_row:
+        raise PermitDeniedError("Backing VerificationReceipt not found")
+
+    # 3. Lock claim_permit
     permit_row = await conn.fetchrow(
         """
         SELECT id, receipt_id, intent_revision, state, template_id,
@@ -165,20 +182,6 @@ async def consume_claim_permit_for_playback(
     )
     if not permit_row:
         raise PermitDeniedError(f"ClaimPermit {permit_id} not found")
-
-    # 3. Fetch backing VerificationReceipt
-    rec_row = await conn.fetchrow(
-        """
-        SELECT id, workflow_id, operation_id, intent_revision, result,
-               observed_resource_version, evidence_source, valid_from, valid_until,
-               invalidated_at, created_at
-        FROM verification_receipts
-        WHERE id = $1;
-        """,
-        permit_row["receipt_id"],
-    )
-    if not rec_row:
-        raise PermitDeniedError("Backing VerificationReceipt not found")
 
     receipt = VerificationReceipt(
         id=rec_row["id"],
@@ -194,6 +197,33 @@ async def consume_claim_permit_for_playback(
         created_at=rec_row["created_at"],
     )
 
+    # L-01: Query authoritative resource version from DB when available
+    local_apt_ver: int | None = await conn.fetchval(
+        """
+        SELECT a.lock_version
+        FROM appointments a
+        JOIN workflows w ON w.resident_id = a.resident_id
+        WHERE w.id = $1
+        ORDER BY a.updated_at DESC
+        LIMIT 1;
+        """,
+        wf_id,
+    )
+    latest_rec_ver: int | None = await conn.fetchval(
+        """
+        SELECT MAX(observed_resource_version)
+        FROM verification_receipts
+        WHERE workflow_id = $1 AND invalidated_at IS NULL;
+        """,
+        wf_id,
+    )
+    db_version = max(v for v in (local_apt_ver, latest_rec_ver, 0) if v is not None)
+    effective_resource_version = (
+        max(db_version, current_resource_version)
+        if current_resource_version is not None
+        else db_version
+    )
+
     now = datetime.now(UTC)
     validation = validate_claim_permit(
         permit_state=ClaimPermitState(permit_row["state"]),
@@ -202,7 +232,7 @@ async def consume_claim_permit_for_playback(
         permit_invalidated_at=permit_row["invalidated_at"],
         receipt=receipt,
         workflow_current_revision=current_revision,
-        current_resource_version=current_resource_version,
+        current_resource_version=effective_resource_version,
         now=now,
     )
     if not validation.valid:

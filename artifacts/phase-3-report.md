@@ -23,15 +23,15 @@
 ### Transactional ClaimPermit Lifecycle & Receipt Invalidation (`apps/api_controller`)
 - `apps/api_controller/src/api_controller/claims.py`:
   - `issue_claim_permit`: locks `workflows -> verification_receipts`, validates receipt applicability via `evaluate_receipt_applicability`, and inserts `claims` + `claim_permits` (`state = 'AUTHORIZED'`). Raises `PermitDeniedError` if no valid `SATISFIED` receipt exists.
-  - `consume_claim_permit_for_playback`: locks `workflows -> claim_permits`, revalidates permit + backing receipt, atomically transitions `AUTHORIZED -> CONSUMED`, and returns the deterministically rendered speech text.
+  - `consume_claim_permit_for_playback`: locks `workflows -> verification_receipts -> claim_permits`, queries authoritative DB resource version when available, revalidates permit + backing receipt, atomically transitions `AUTHORIZED -> CONSUMED`, and returns the deterministically rendered speech text.
 - `apps/api_controller/src/api_controller/commands.py`:
   - Updated `accept_intent_revision` to atomically invalidate both active `claim_permits` (`AUTHORIZED`, `QUEUED`, `PUBLISHED`) and superseded `verification_receipts` (`intent_revision < new_revision`).
 
 ### Durable Worker Verification & Claim Authorization (`apps/durable_worker`)
 - `apps/durable_worker/src/durable_worker/engine.py`:
   - Updated `_handle_dispatch` and `_handle_reconcile` to enqueue `VERIFY_OPERATION` upon observing `PRESENT` (never authorizing speech from raw HTTP 200).
-  - Implemented `_handle_verify`: queries provider state outside any DB lock/transaction, computes `query_hash` (SHA-256), evaluates postconditions into `SATISFIED | VIOLATED | UNKNOWN`, and persists `verification_receipts` + `evidence_items` inside a short `conn.transaction()` block (`workflows -> operations`).
-  - Implemented `_handle_authorize_claim`: evaluates the persisted `VerificationReceipt` and issues an `AUTHORIZED` `ClaimPermit` bound to `COMPENSATED_V1` or `SATISFIED_V1` with deterministic variables.
+  - Implemented `_handle_verify`: queries provider state outside any DB lock/transaction, defaults `desired_end` to `desired_start + 30m` if omitted, computes `query_hash` (SHA-256), evaluates postconditions into `SATISFIED | VIOLATED | UNKNOWN`, and persists `verification_receipts` + `evidence_items` inside a short `conn.transaction()` block (`workflows -> operations`).
+  - Implemented `_handle_authorize_claim`: enforces idempotency per `receipt_id` (preventing duplicate permit issuance on job retries), queries authoritative current resource version, looks up compensated operation parameters from `effect_ledger`/`operations`, evaluates the persisted `VerificationReceipt`, and issues an `AUTHORIZED` `ClaimPermit` bound to `COMPENSATED_V1` or `SATISFIED_V1`.
 
 ### Unit & Dual-PostgreSQL Test Suites
 - `tests/unit/test_speech_policy.py`: 4 unit tests covering purity, 5-condition receipt applicability, permit state gating, and all 5 templates.
@@ -68,17 +68,19 @@
    Result: PASS (Success: no issues found in 50 source files)
 
 4. python -m pytest tests/ -v
-   Result: PASS (36 passed, 0 failed in 22.56s)
+   Result: PASS (38 passed, 0 failed in 21.76s)
    - tests/contract/test_contracts_sanity.py: 2 passed
    - tests/e2e/test_web_sanity.py: 1 passed
    - tests/integration/test_db_sanity.py: 3 passed
    - tests/integration/test_phase1_postgres.py: 7 passed
    - tests/integration/test_phase2_hidden_commit_trace.py: 7 passed
-   - tests/integration/test_phase3_receipts_and_permits.py: 4 passed
+   - tests/integration/test_phase3_receipts_and_permits.py: 6 passed
      * test_http_200_without_verification_receipt_cannot_issue_permit: PASSED
      * test_revision_1_receipt_cannot_authorize_revision_2_and_accept_invalidates: PASSED
      * test_single_use_claim_permit_blocks_second_playback: PASSED
      * test_canonical_hidden_commit_trace_issues_rev2_permit_and_renders_4pm_template: PASSED
+     * test_retried_authorize_claim_job_does_not_issue_duplicate_permit: PASSED
+     * test_bumped_resource_version_blocks_authorize_claim_and_playback: PASSED
    - tests/unit/test_domain_state_machines.py: 6 passed
    - tests/unit/test_sanity.py: 2 passed
    - tests/unit/test_speech_policy.py: 4 passed

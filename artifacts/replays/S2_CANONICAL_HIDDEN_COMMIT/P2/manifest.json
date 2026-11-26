@@ -1,0 +1,18 @@
+{
+  "scenario_name": "S2_CANONICAL_HIDDEN_COMMIT",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 42,
+  "git_commit": "head",
+  "fixture_sha256": "6e89252a4d1856706d5788b187a871895f9dcd10b5bc0dfbb52a4d42842821af",
+  "barrier_fault_map": {
+    "P3": "DROP_RESPONSE"
+  },
+  "generated_at": "2026-11-26T16:40:19.965350+00:00",
+  "bundle_hashes": {
+    "events_sha256": "44249dfdfec7c45a6827bd6c2210f35487734d153d255e5336dec4313915e81d",
+    "faults_sha256": "da0f60bdb3abb08624fa908e3e278f2c57c59f7b70cae2505a6af93306039950",
+    "simulator_truth_sha256": "ac5f564eb2e6ab25841d3d761edf9261780717b847965545e72c59d787f5d949",
+    "oracle_grade_sha256": "e80b08564b128f29b03d15a336b5b5b5aafef455bab4b1aff5d8cf8dbad5cab5"
+  }
+}

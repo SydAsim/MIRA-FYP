@@ -139,6 +139,403 @@ paths:
         '200':
           description: List of handoffs
 
+  /v1/calls/{id}/audio-segments:
+    post:
+      summary: Record synthesized audio segment buffer
+      operationId: createAudioSegment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - segment_type
+                - rendered_text
+              properties:
+                claim_permit_id:
+                  type: string
+                  format: uuid
+                segment_type:
+                  type: string
+                  enum: [PROGRESS, DECISIVE_OUTCOME, CLARIFICATION, GREETING, REPAIR]
+                rendered_text:
+                  type: string
+                duration_ms:
+                  type: integer
+      responses:
+        '201':
+          description: Audio segment created
+
+  /v1/calls/{id}/playback-events:
+    post:
+      summary: Ingest client playback exposure telemetry
+      operationId: recordPlaybackEvent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - audio_segment_id
+                - event_type
+                - played_ms
+              properties:
+                event_id:
+                  type: string
+                audio_segment_id:
+                  type: string
+                  format: uuid
+                event_type:
+                  type: string
+                  enum: [QUEUED, STARTED, PARTLY_PLAYED, COMPLETED, INTERRUPTED]
+                played_ms:
+                  type: integer
+                frame_index:
+                  type: integer
+                word_index:
+                  type: integer
+      responses:
+        '200':
+          description: Playback event recorded or deduplicated
+
+  /v1/calls/{id}/timeline:
+    get:
+      summary: Retrieve unified call session timeline
+      operationId: getCallTimeline
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Chronological list of session events
+
+  /v1/public/config:
+    get:
+      summary: Public prototype configuration and defaults
+      operationId: getPublicConfig
+      responses:
+        '200':
+          description: Configuration object
+
+  /v1/calls/{id}/summary:
+    get:
+      summary: Call session outcome summary
+      operationId: getCallSummary
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Call outcome summary
+
+  /v1/workflows/{id}/events:
+    get:
+      summary: Chronological workflow events
+      operationId: getWorkflowEvents
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of workflow events
+
+  /v1/operations/{id}/attempts:
+    get:
+      summary: Operation HTTP attempt history
+      operationId: getOperationAttempts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of attempts
+
+  /v1/operations/{id}/receipt:
+    get:
+      summary: Verification receipt and evidence items
+      operationId: getOperationReceipt
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Verification receipt details
+
+  /v1/residents:
+    get:
+      summary: List synthetic residents
+      operationId: listResidents
+      responses:
+        '200':
+          description: List of residents
+
+  /v1/residents/{id}:
+    get:
+      summary: Get synthetic resident profile
+      operationId: getResidentDetail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Resident details
+
+  /v1/appointments:
+    get:
+      summary: List appointments
+      operationId: listAppointments
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of appointments
+
+  /v1/appointments/{id}:
+    get:
+      summary: Get appointment details
+      operationId: getAppointmentDetail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Appointment details
+
+  /v1/appointments/{id}/reschedule:
+    post:
+      summary: Reschedule appointment with optimistic version check
+      operationId: rescheduleAppointment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - expected_resource_version
+                - new_slot_start
+                - new_slot_end
+              properties:
+                expected_resource_version:
+                  type: integer
+                new_slot_start:
+                  type: string
+                  format: date-time
+                new_slot_end:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Rescheduled appointment
+        '409':
+          description: Version conflict
+
+  /v1/appointments/{id}/cancel:
+    post:
+      summary: Cancel appointment with optimistic version check
+      operationId: cancelAppointment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - expected_resource_version
+              properties:
+                expected_resource_version:
+                  type: integer
+      responses:
+        '200':
+          description: Cancelled appointment
+        '409':
+          description: Version conflict
+
+  /v1/maintenance-tickets:
+    get:
+      summary: List maintenance tickets
+      operationId: listMaintenanceTickets
+      responses:
+        '200':
+          description: List of tickets
+
+  /v1/notes:
+    get:
+      summary: List scoped preferences and notes
+      operationId: listNotes
+      parameters:
+        - name: resident_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of notes
+    post:
+      summary: Create scoped preference or note
+      operationId: createNote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - resident_id
+                - category
+                - content
+              properties:
+                resident_id:
+                  type: string
+                  format: uuid
+                category:
+                  type: string
+                provenance:
+                  type: string
+                content:
+                  type: string
+                utterance_span:
+                  type: string
+      responses:
+        '201':
+          description: Created note
+
+  /v1/handoffs/{id}/acknowledge:
+    post:
+      summary: Acknowledge handoff escalation
+      operationId: acknowledgeHandoff
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Acknowledged handoff
+
+  /v1/handoffs/{id}/resolve:
+    post:
+      summary: Resolve handoff escalation
+      operationId: resolveHandoff
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Resolved handoff
+
+  /v1/evaluation/runs:
+    get:
+      summary: List evaluation runs
+      operationId: listEvaluationRuns
+      responses:
+        '200':
+          description: List of runs
+    post:
+      summary: Create new evaluation run
+      operationId: createEvaluationRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                system_arm:
+                  type: string
+                seed:
+                  type: integer
+                manifest_hash:
+                  type: string
+      responses:
+        '201':
+          description: Evaluation run created
+
+  /v1/evaluation/runs/{id}:
+    get:
+      summary: Get evaluation run details
+      operationId: getEvaluationRun
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Run details
+
 components:
   schemas:
     HealthStatus:

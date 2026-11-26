@@ -64,6 +64,8 @@ class DurableWorkerEngine:
                 await self._handle_outbox(conn, wf_id)
             elif job_type == "ESCALATE_UNRESOLVED":
                 await self._handle_escalate(conn, wf_id)
+            elif job_type == "REPAIR_SPEECH":
+                await self._handle_repair_speech(conn, wf_id)
 
             await complete_job(conn, job_id)
             logger.info("job_completed", job_id=str(job_id))
@@ -456,8 +458,10 @@ class DurableWorkerEngine:
             desired_start = datetime.fromisoformat(
                 desired_params.get("slot_start", "2026-09-24T15:00:00+05:00")
             )
-            desired_end = datetime.fromisoformat(
-                desired_params.get("slot_end", "2026-09-24T15:30:00+05:00")
+            desired_end = (
+                datetime.fromisoformat(desired_params["slot_end"])
+                if desired_params.get("slot_end")
+                else desired_start + timedelta(minutes=30)
             )
             slot_matches = (
                 status_res.slot_start is not None
@@ -567,6 +571,19 @@ class DurableWorkerEngine:
                     workflow_id,
                     operation_id,
                 )
+                # L-01: Invariant 8 - If repair obligations are pending or in progress, schedule REPAIR_SPEECH
+                has_pending_repair = await conn.fetchval(
+                    "SELECT 1 FROM repair_obligations WHERE workflow_id = $1 AND status IN ('PENDING', 'IN_PROGRESS');",
+                    workflow_id,
+                )
+                if has_pending_repair:
+                    await conn.execute(
+                        """
+                        INSERT INTO reconciliation_jobs (job_type, workflow_id, status)
+                        VALUES ('REPAIR_SPEECH', $1, 'PENDING');
+                        """,
+                        workflow_id,
+                    )
             elif result == VerificationResult.UNKNOWN:
                 await conn.execute(
                     """
@@ -644,11 +661,53 @@ class DurableWorkerEngine:
                 created_at=rec_row["created_at"],
             )
 
+            # H-01: Idempotent ClaimPermit issuance — do not issue a duplicate permit for the same receipt
+            existing_permit: UUID | None = await conn.fetchval(
+                """
+                SELECT id FROM claim_permits
+                WHERE receipt_id = $1
+                  AND state IN ('AUTHORIZED', 'QUEUED', 'PUBLISHED', 'CONSUMED')
+                LIMIT 1;
+                """,
+                receipt.id,
+            )
+            if existing_permit:
+                logger.info(
+                    "claim_permit_already_exists",
+                    receipt_id=str(receipt.id),
+                    permit_id=str(existing_permit),
+                )
+                return
+
+            # H-02: Query authoritative current resource version instead of echoing receipt.observed_resource_version
+            local_apt_ver: int | None = await conn.fetchval(
+                """
+                SELECT a.lock_version
+                FROM appointments a
+                JOIN workflows w ON w.resident_id = a.resident_id
+                WHERE w.id = $1
+                ORDER BY a.updated_at DESC
+                LIMIT 1;
+                """,
+                workflow_id,
+            )
+            latest_rec_ver: int | None = await conn.fetchval(
+                """
+                SELECT MAX(observed_resource_version)
+                FROM verification_receipts
+                WHERE workflow_id = $1 AND invalidated_at IS NULL;
+                """,
+                workflow_id,
+            )
+            current_resource_version = max(
+                v for v in (local_apt_ver, latest_rec_ver, 0) if v is not None
+            )
+
             now = datetime.now(UTC)
             eval_res = evaluate_receipt_applicability(
                 receipt=receipt,
                 workflow_current_revision=wf_row["current_revision"],
-                current_resource_version=receipt.observed_resource_version,
+                current_resource_version=current_resource_version,
                 now=now,
             )
             if not eval_res.applicable:
@@ -691,8 +750,34 @@ class DurableWorkerEngine:
             new_local_time = new_dt.strftime("%I:%M %p").lstrip("0")
             new_local_date = new_dt.strftime("%Y-%m-%d")
 
-            if has_comp and len(rev_rows) >= 2:
-                old_params = json.loads(rev_rows[-2]["parameters"])
+            if has_comp:
+                comp_rev: int | None = await conn.fetchval(
+                    """
+                    SELECT o.intent_revision
+                    FROM effect_ledger el
+                    JOIN operations o ON o.id = el.operation_id
+                    WHERE el.workflow_id = $1 AND el.effect_action = 'COMPENSATED'
+                    ORDER BY el.created_at DESC
+                    LIMIT 1;
+                    """,
+                    workflow_id,
+                )
+                old_params: dict[str, Any] = {}
+                if comp_rev is not None:
+                    comp_params_raw = await conn.fetchval(
+                        """
+                        SELECT parameters
+                        FROM intent_revisions
+                        WHERE workflow_id = $1 AND revision_no = $2;
+                        """,
+                        workflow_id,
+                        comp_rev,
+                    )
+                    if comp_params_raw:
+                        old_params = json.loads(comp_params_raw)
+                elif len(rev_rows) >= 2:
+                    old_params = json.loads(rev_rows[-2]["parameters"])
+
                 old_dt = datetime.fromisoformat(
                     old_params.get("slot_start", "2026-09-24T15:00:00+05:00")
                 ).astimezone(tz)
@@ -741,3 +826,88 @@ class DurableWorkerEngine:
                 json.dumps(allowed_vars),
                 now + timedelta(seconds=120),
             )
+
+    async def _handle_repair_speech(
+        self,
+        conn: asyncpg.Connection,
+        workflow_id: UUID,
+    ) -> None:
+        """Invariant 8: Transition pending RepairObligations to IN_PROGRESS when corrective receipt exists,
+
+        or escalate to human handoff if call session ended before corrective speech could be acknowledged.
+        """
+        async with conn.transaction():
+            repairs = await conn.fetch(
+                """
+                SELECT id, workflow_id, call_session_id, stale_segment_id, stale_intent_revision, current_intent_revision
+                FROM repair_obligations
+                WHERE workflow_id = $1 AND status IN ('PENDING', 'IN_PROGRESS')
+                FOR UPDATE SKIP LOCKED;
+                """,
+                workflow_id,
+            )
+            if not repairs:
+                return
+
+            # H-03: Invariants 8 & 12 - Check if caller has hung up or media closed
+            call_id = repairs[0]["call_session_id"]
+            call_status = await conn.fetchval(
+                "SELECT status FROM call_sessions WHERE id = $1;",
+                call_id,
+            )
+            if call_status == "COMPLETED":
+                # Caller disconnected before corrective speech could be acknowledged -> Escalate to human handoff
+                for rep in repairs:
+                    await conn.execute(
+                        """
+                        INSERT INTO handoffs (
+                            workflow_id, call_session_id, reason, status, priority, known_facts, unknown_facts
+                        )
+                        VALUES ($1, $2, 'Caller disconnected before corrective speech could be acknowledged', 'PENDING', 'URGENT', $3::jsonb, '{}'::jsonb);
+                        """,
+                        workflow_id,
+                        call_id,
+                        json.dumps(
+                            {
+                                "repair_obligation_id": str(rep["id"]),
+                                "stale_revision": rep["stale_intent_revision"],
+                                "current_revision": rep["current_intent_revision"],
+                            }
+                        ),
+                    )
+                    await conn.execute(
+                        """
+                        UPDATE repair_obligations
+                        SET status = 'ESCALATED',
+                            updated_at = clock_timestamp()
+                        WHERE id = $1;
+                        """,
+                        rep["id"],
+                    )
+                return
+
+            for rep in repairs:
+                curr_rev = rep["current_intent_revision"]
+                receipt = await conn.fetchrow(
+                    """
+                    SELECT id, observed_resource_version
+                    FROM verification_receipts
+                    WHERE workflow_id = $1 AND intent_revision = $2 AND result = 'SATISFIED'
+                      AND invalidated_at IS NULL
+                    ORDER BY created_at DESC LIMIT 1;
+                    """,
+                    workflow_id,
+                    curr_rev,
+                )
+                if receipt:
+                    await conn.execute(
+                        """
+                        UPDATE repair_obligations
+                        SET status = 'IN_PROGRESS',
+                            resolution_receipt_id = $1,
+                            updated_at = clock_timestamp()
+                        WHERE id = $2;
+                        """,
+                        receipt["id"],
+                        rep["id"],
+                    )

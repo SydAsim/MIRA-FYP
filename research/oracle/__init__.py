@@ -1,3 +1,6 @@
-"""Independent evaluation oracle package."""
+from research.oracle.grader import IndependentOracle, OracleGrade
 
-__version__ = "0.1.0"
+__all__ = [
+    "IndependentOracle",
+    "OracleGrade",
+]

@@ -1,0 +1,18 @@
+{
+  "scenario_name": "S2_CANONICAL_HIDDEN_COMMIT",
+  "system_arm": "B3",
+  "profile_name": "Integrated Playout Tracking Baseline",
+  "seed": 42,
+  "git_commit": "head",
+  "fixture_sha256": "e017135f3634a7813f7d7b32bb426a91d32943e8d5fac5d56587e1def473ec82",
+  "barrier_fault_map": {
+    "P3": "DROP_RESPONSE"
+  },
+  "generated_at": "2026-11-26T16:40:19.892528+00:00",
+  "bundle_hashes": {
+    "events_sha256": "6443be9a29ebadcf6d1616a7541727f21d4a91ddd811ec11a5071987d7b10923",
+    "faults_sha256": "a7e50fd2a713a7376dfad118bf6ded8823f6db2049dad80b12fa23b5c374049a",
+    "simulator_truth_sha256": "83975189c85811ce8a692d57d63501d200de59d4ec4df9e2208f3e4b027763a1",
+    "oracle_grade_sha256": "ad54b9cdfb6dd7faed574c9a5c2c81f922336eca563238f9ce07154114995b01"
+  }
+}
