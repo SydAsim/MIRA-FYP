@@ -12,9 +12,7 @@ class BarrierManager:
 
     def __init__(self) -> None:
         # Standard barriers P0 through P9
-        self._barriers: dict[str, asyncio.Event] = {
-            f"P{i}": asyncio.Event() for i in range(10)
-        }
+        self._barriers: dict[str, asyncio.Event] = {f"P{i}": asyncio.Event() for i in range(10)}
         # By default, barriers are NOT paused (events are set)
         for event in self._barriers.values():
             event.set()
@@ -36,7 +34,7 @@ class BarrierManager:
         try:
             await asyncio.wait_for(self._barriers[barrier_id].wait(), timeout=timeout)
             return True
-        except asyncio.TimeoutError:
+        except TimeoutError:
             return False
 
     def release(self, barrier_id: str) -> None:

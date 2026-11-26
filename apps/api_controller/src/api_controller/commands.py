@@ -173,6 +173,19 @@ async def accept_intent_revision(
         new_revision,
     )
 
+    # 7b. Invalidate superseded verification receipts
+    await conn.execute(
+        """
+        UPDATE verification_receipts
+        SET invalidated_at = clock_timestamp()
+        WHERE workflow_id = $1
+          AND intent_revision < $2
+          AND invalidated_at IS NULL;
+        """,
+        workflow_id,
+        new_revision,
+    )
+
     # 8. Append monotonic workflow_event + outbox entry
     seq: int = await conn.fetchval(
         """

@@ -29,6 +29,7 @@ class ProviderStatusResult:
     slot_start: datetime | None
     slot_end: datetime | None
     version: int | None
+    external_id: UUID | None = None
     error_message: str | None = None
 
 

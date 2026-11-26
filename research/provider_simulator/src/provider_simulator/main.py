@@ -1,6 +1,5 @@
 """FastAPI External Provider Simulator service with append-only commit truth log."""
 
-import json
 import os
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
@@ -9,7 +8,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 import asyncpg
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from observability.logging import get_logger, setup_logging
 
@@ -32,7 +31,9 @@ SIMULATOR_DB_URL = os.getenv(
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, Any]:
     setup_logging(log_level=os.getenv("LOG_LEVEL", "INFO"))
-    logger.info("provider_simulator_starting", port=int(os.getenv("PROVIDER_SIMULATOR_PORT", "8010")))
+    logger.info(
+        "provider_simulator_starting", port=int(os.getenv("PROVIDER_SIMULATOR_PORT", "8010"))
+    )
     # Initialize database tables on startup
     try:
         conn = await asyncpg.connect(SIMULATOR_DB_URL)
@@ -52,8 +53,12 @@ app = FastAPI(
 )
 
 
-async def get_db_conn() -> asyncpg.Connection:
-    return await asyncpg.connect(SIMULATOR_DB_URL)
+async def get_db_conn() -> AsyncGenerator[asyncpg.Connection, None]:
+    conn = await asyncpg.connect(SIMULATOR_DB_URL)
+    try:
+        yield conn
+    finally:
+        await conn.close()
 
 
 @app.get("/healthz")
@@ -75,19 +80,15 @@ async def healthz() -> JSONResponse:
 
 
 @app.post("/simulator/init-db")
-async def handle_init_db() -> dict[str, str]:
-    conn = await get_db_conn()
+async def handle_init_db(conn: asyncpg.Connection = Depends(get_db_conn)) -> dict[str, str]:  # noqa: B008
     await init_simulator_db(conn)
-    await conn.close()
     return {"status": "initialized"}
 
 
 @app.post("/simulator/reset")
-async def handle_reset() -> dict[str, str]:
+async def handle_reset(conn: asyncpg.Connection = Depends(get_db_conn)) -> dict[str, str]:  # noqa: B008
     """Reset simulator database, barriers, and fault configurations."""
-    conn = await get_db_conn()
     await reset_simulator_db(conn)
-    await conn.close()
     barriers.reset()
     faults.reset()
     config.update(
@@ -132,9 +133,10 @@ async def handle_set_fault(req: dict[str, str]) -> dict[str, Any]:
 
 
 @app.get("/simulator/truth-log")
-async def get_truth_log() -> list[dict[str, Any]]:
+async def get_truth_log(
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> list[dict[str, Any]]:
     """Export the append-only commit truth log for independent oracle grading."""
-    conn = await get_db_conn()
     rows = await conn.fetch(
         """
         SELECT id, commit_seq, idempotency_key, operation_type, resource_id,
@@ -143,7 +145,6 @@ async def get_truth_log() -> list[dict[str, Any]]:
         ORDER BY commit_seq ASC;
         """
     )
-    await conn.close()
     return [
         {
             "id": str(r["id"]),
@@ -168,7 +169,10 @@ async def get_truth_log() -> list[dict[str, Any]]:
 
 
 @app.post("/api/v1/appointments")
-async def create_appointment(req: dict[str, Any]) -> JSONResponse:
+async def create_appointment(
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
     """Create appointment on external provider."""
     # Barrier P2: Request received by external provider
     await barriers.wait_at("P2")
@@ -178,31 +182,32 @@ async def create_appointment(req: dict[str, Any]) -> JSONResponse:
     slot_start = datetime.fromisoformat(req["slot_start"])
     slot_end = datetime.fromisoformat(req["slot_end"])
 
-    conn = await get_db_conn()
-
-    # 1. Idempotency check if supported
+    # 1. Idempotency check via append-only simulator_truth_commits (H-02)
     if config.supports_idempotency:
-        existing = await conn.fetchrow(
-            "SELECT * FROM simulator_appointments WHERE last_idempotency_key = $1;",
+        truth_row = await conn.fetchrow(
+            "SELECT resource_id FROM simulator_truth_commits WHERE idempotency_key = $1 ORDER BY commit_seq ASC LIMIT 1;",
             idempotency_key,
         )
-        if existing:
-            await conn.close()
-            return JSONResponse(
-                status_code=200,
-                content={
-                    "appointment_id": str(existing["id"]),
-                    "status": existing["status"],
-                    "contractor_id": str(existing["contractor_id"]),
-                    "slot_start": existing["slot_start"].isoformat(),
-                    "slot_end": existing["slot_end"].isoformat(),
-                    "idempotent_replay": True,
-                },
+        if truth_row:
+            existing = await conn.fetchrow(
+                "SELECT * FROM simulator_appointments WHERE id = $1;",
+                truth_row["resource_id"],
             )
+            if existing:
+                return JSONResponse(
+                    status_code=200,
+                    content={
+                        "appointment_id": str(existing["id"]),
+                        "status": existing["status"],
+                        "contractor_id": str(existing["contractor_id"]),
+                        "slot_start": existing["slot_start"].isoformat(),
+                        "slot_end": existing["slot_end"].isoformat(),
+                        "idempotent_replay": True,
+                    },
+                )
 
     # 2. Check slot conflict fault or natural conflict
     if faults.get_fault("CONCURRENT_SLOT_CONFLICT"):
-        await conn.close()
         raise HTTPException(status_code=409, detail="Slot conflict: slot already booked")
 
     # 3. Commit appointment in simulator
@@ -231,7 +236,6 @@ async def create_appointment(req: dict[str, Any]) -> JSONResponse:
         slot_start,
         slot_end,
     )
-    await conn.close()
 
     # Barrier P3: Decisive Hidden-Commit Barrier (after commit, before response)
     await barriers.wait_at("P3")
@@ -260,7 +264,10 @@ async def create_appointment(req: dict[str, Any]) -> JSONResponse:
 
 
 @app.get("/api/v1/appointments/{appointment_id}")
-async def lookup_appointment(appointment_id: str) -> JSONResponse:
+async def lookup_appointment(
+    appointment_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
     """Inspect appointment resource state on provider."""
     if not config.supports_status_lookup:
         raise HTTPException(status_code=501, detail="Status lookup not supported by provider")
@@ -268,12 +275,10 @@ async def lookup_appointment(appointment_id: str) -> JSONResponse:
     if config.visibility_mode == "TEMPORARILY_UNAVAILABLE":
         raise HTTPException(status_code=503, detail="Provider temporarily unavailable")
 
-    conn = await get_db_conn()
     row = await conn.fetchrow(
         "SELECT * FROM simulator_appointments WHERE id = $1;",
         UUID(appointment_id),
     )
-    await conn.close()
 
     if not row:
         raise HTTPException(status_code=404, detail="Appointment not found")
@@ -292,17 +297,25 @@ async def lookup_appointment(appointment_id: str) -> JSONResponse:
 
 
 @app.get("/api/v1/appointments/by-idempotency/{key}")
-async def lookup_by_idempotency(key: str) -> JSONResponse:
-    """Inspect appointment by operation idempotency key."""
+async def lookup_by_idempotency(
+    key: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """Inspect appointment by operation idempotency key via append-only commit truth log."""
     if not config.supports_status_lookup:
         raise HTTPException(status_code=501, detail="Status lookup not supported")
 
-    conn = await get_db_conn()
-    row = await conn.fetchrow(
-        "SELECT * FROM simulator_appointments WHERE last_idempotency_key = $1;",
+    truth_row = await conn.fetchrow(
+        "SELECT resource_id FROM simulator_truth_commits WHERE idempotency_key = $1 ORDER BY commit_seq ASC LIMIT 1;",
         key,
     )
-    await conn.close()
+    if not truth_row:
+        raise HTTPException(status_code=404, detail="No operation found for key")
+
+    row = await conn.fetchrow(
+        "SELECT * FROM simulator_appointments WHERE id = $1;",
+        truth_row["resource_id"],
+    )
 
     if not row:
         raise HTTPException(status_code=404, detail="No operation found for key")
@@ -321,7 +334,11 @@ async def lookup_by_idempotency(key: str) -> JSONResponse:
 
 
 @app.post("/api/v1/appointments/{appointment_id}/reschedule")
-async def reschedule_appointment(appointment_id: str, req: dict[str, Any]) -> JSONResponse:
+async def reschedule_appointment(
+    appointment_id: str,
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
     """Atomic reschedule if supported."""
     if not config.supports_atomic_reschedule:
         raise HTTPException(status_code=501, detail="Atomic reschedule not supported by provider")
@@ -330,13 +347,11 @@ async def reschedule_appointment(appointment_id: str, req: dict[str, Any]) -> JS
     new_end = datetime.fromisoformat(req["new_end"])
     idempotency_key = req.get("idempotency_key", str(uuid4()))
 
-    conn = await get_db_conn()
     row = await conn.fetchrow(
         "SELECT * FROM simulator_appointments WHERE id = $1;",
         UUID(appointment_id),
     )
     if not row:
-        await conn.close()
         raise HTTPException(status_code=404, detail="Appointment not found")
 
     await conn.execute(
@@ -364,7 +379,6 @@ async def reschedule_appointment(appointment_id: str, req: dict[str, Any]) -> JS
         new_start,
         new_end,
     )
-    await conn.close()
 
     return JSONResponse(
         status_code=200,
@@ -378,16 +392,18 @@ async def reschedule_appointment(appointment_id: str, req: dict[str, Any]) -> JS
 
 
 @app.post("/api/v1/appointments/{appointment_id}/cancel")
-async def cancel_appointment(appointment_id: str, req: dict[str, Any]) -> JSONResponse:
+async def cancel_appointment(
+    appointment_id: str,
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
     """Cancel appointment on provider (used for compensation)."""
     idempotency_key = req.get("idempotency_key", str(uuid4()))
-    conn = await get_db_conn()
     row = await conn.fetchrow(
         "SELECT * FROM simulator_appointments WHERE id = $1;",
         UUID(appointment_id),
     )
     if not row:
-        await conn.close()
         raise HTTPException(status_code=404, detail="Appointment not found")
 
     await conn.execute(
@@ -413,7 +429,6 @@ async def cancel_appointment(appointment_id: str, req: dict[str, Any]) -> JSONRe
         row["slot_start"],
         row["slot_end"],
     )
-    await conn.close()
 
     return JSONResponse(
         status_code=200,

@@ -15,6 +15,130 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthStatus'
+
+  /v1/calls:
+    post:
+      summary: Initialize call session and active workflow
+      operationId: createCall
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [actor_id, resident_id, property_id]
+              properties:
+                actor_id:
+                  type: string
+                  format: uuid
+                resident_id:
+                  type: string
+                  format: uuid
+                property_id:
+                  type: string
+                  format: uuid
+                livekit_room:
+                  type: string
+      responses:
+        '201':
+          description: Call created
+
+  /v1/workflows/{id}:
+    get:
+      summary: Get workflow details and intent revisions
+      operationId: getWorkflow
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Workflow found
+        '404':
+          description: Workflow not found
+
+  /v1/workflows/{id}/revisions:
+    post:
+      summary: Accept candidate intent revision
+      operationId: acceptRevision
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expected_intent_revision, intent_type, parameters]
+              properties:
+                expected_intent_revision:
+                  type: integer
+                intent_type:
+                  type: string
+                parameters:
+                  type: object
+                change_category:
+                  type: string
+                trace_id:
+                  type: string
+      responses:
+        '200':
+          description: Revision accepted
+        '409':
+          description: Stale intent revision conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+  /v1/operations/{id}:
+    get:
+      summary: Get operation details and orthogonal states
+      operationId: getOperation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Operation details
+        '404':
+          description: Operation not found
+
+  /internal/operations/{id}/reconcile:
+    post:
+      summary: Enqueue reconciliation job for operation
+      operationId: triggerReconciliation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '202':
+          description: Reconciliation queued
+
+  /v1/handoffs:
+    get:
+      summary: List unresolved escalations
+      operationId: listHandoffs
+      responses:
+        '200':
+          description: List of handoffs
+
 components:
   schemas:
     HealthStatus:

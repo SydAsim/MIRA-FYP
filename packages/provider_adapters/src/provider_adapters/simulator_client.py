@@ -191,6 +191,7 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
                     slot_start=datetime.fromisoformat(data["slot_start"]),
                     slot_end=datetime.fromisoformat(data["slot_end"]),
                     version=data.get("version"),
+                    external_id=UUID(data["appointment_id"]),
                 )
             if res.status_code == 404:
                 return ProviderStatusResult(
@@ -240,6 +241,7 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
                     slot_start=datetime.fromisoformat(data["slot_start"]),
                     slot_end=datetime.fromisoformat(data["slot_end"]),
                     version=data.get("version"),
+                    external_id=UUID(data["appointment_id"]),
                 )
             if res.status_code == 404:
                 return ProviderStatusResult(
