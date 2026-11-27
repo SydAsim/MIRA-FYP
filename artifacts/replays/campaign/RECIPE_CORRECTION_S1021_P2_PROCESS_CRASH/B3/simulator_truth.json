@@ -1,0 +1,22 @@
+[
+  {
+    "commit_seq": 1,
+    "idempotency_key": "idemp-rev1-1e51f772",
+    "operation_type": "CREATE",
+    "resource_id": "dcc70181-8ce8-5135-a449-792100d549d5",
+    "slot_start": "2026-11-27T14:00:00+00:00",
+    "slot_end": "2026-11-27T15:00:00+00:00",
+    "status": "CONFIRMED",
+    "committed_at": "2026-11-27T12:00:03+00:00"
+  },
+  {
+    "commit_seq": 2,
+    "idempotency_key": "idemp-resched-1e51f772",
+    "operation_type": "RESCHEDULE",
+    "resource_id": "dcc70181-8ce8-5135-a449-792100d549d5",
+    "slot_start": "2026-11-27T15:00:00+00:00",
+    "slot_end": "2026-11-27T16:00:00+00:00",
+    "status": "CONFIRMED",
+    "committed_at": "2026-11-27T12:00:07+00:00"
+  }
+]

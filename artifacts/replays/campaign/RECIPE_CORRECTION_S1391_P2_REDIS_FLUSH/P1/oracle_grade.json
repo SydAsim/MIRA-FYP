@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1391_P2_REDIS_FLUSH",
+  "system_arm": "P1",
+  "verdict": "PASS",
+  "clean_task_success": false,
+  "correction_success": true,
+  "unsupported_confirmation": false,
+  "stale_confirmation": false,
+  "duplicate_effect": false,
+  "unsafe_false_cancellation": false,
+  "active_slots_at_provider": [
+    {
+      "slot_start": "2026-11-27T17:00:00+00:00",
+      "slot_end": "2026-11-27T18:00:00+00:00"
+    }
+  ],
+  "reasons": []
+}

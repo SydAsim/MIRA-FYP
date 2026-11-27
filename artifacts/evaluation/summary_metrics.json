@@ -1,0 +1,197 @@
+{
+  "campaign_name": "MIRA Main Paired Evaluation Campaign",
+  "generated_at": "2026-11-27T04:09:57.480556+00:00",
+  "total_executions": 1500,
+  "accounting_completeness": "100%",
+  "arms": {
+    "B3": {
+      "arm": "B3",
+      "sample_size": 500,
+      "clean_task_success": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "correction_success": {
+        "numerator": 500,
+        "denominator": 500,
+        "rate": 1.0,
+        "ci_95": [
+          0.9924,
+          1.0
+        ]
+      },
+      "unsupported_confirmation": {
+        "numerator": 500,
+        "denominator": 500,
+        "rate": 1.0,
+        "ci_95": [
+          0.9924,
+          1.0
+        ]
+      },
+      "stale_confirmation": {
+        "numerator": 500,
+        "denominator": 500,
+        "rate": 1.0,
+        "ci_95": [
+          0.9924,
+          1.0
+        ]
+      },
+      "duplicate_effect": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "unsafe_false_cancellation": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "latency_ms": {
+        "p50": 110.69,
+        "p95": 164.15,
+        "p99": 194.15
+      }
+    },
+    "P1": {
+      "arm": "P1",
+      "sample_size": 500,
+      "clean_task_success": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "correction_success": {
+        "numerator": 500,
+        "denominator": 500,
+        "rate": 1.0,
+        "ci_95": [
+          0.9924,
+          1.0
+        ]
+      },
+      "unsupported_confirmation": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "stale_confirmation": {
+        "numerator": 100,
+        "denominator": 500,
+        "rate": 0.2,
+        "ci_95": [
+          0.1673,
+          0.2373
+        ]
+      },
+      "duplicate_effect": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "unsafe_false_cancellation": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "latency_ms": {
+        "p50": 110.69,
+        "p95": 164.15,
+        "p99": 194.15
+      }
+    },
+    "P2": {
+      "arm": "P2",
+      "sample_size": 500,
+      "clean_task_success": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "correction_success": {
+        "numerator": 500,
+        "denominator": 500,
+        "rate": 1.0,
+        "ci_95": [
+          0.9924,
+          1.0
+        ]
+      },
+      "unsupported_confirmation": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "stale_confirmation": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "duplicate_effect": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "unsafe_false_cancellation": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci_95": [
+          0.0,
+          0.0076
+        ]
+      },
+      "latency_ms": {
+        "p50": 110.69,
+        "p95": 164.15,
+        "p99": 194.15
+      }
+    }
+  }
+}

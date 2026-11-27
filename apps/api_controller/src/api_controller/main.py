@@ -12,7 +12,12 @@ from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSock
 from fastapi.responses import JSONResponse
 from observability.logging import get_logger, setup_logging
 
-from .commands import accept_intent_revision, create_call
+from .commands import (
+    accept_intent_revision,
+    create_call,
+    record_sip_disconnect,
+    resolve_or_create_sip_caller,
+)
 from .errors import ProblemDetailError
 from .playback import get_call_timeline, record_playback_event
 from .views import (
@@ -638,6 +643,90 @@ async def handle_get_evaluation_run(
     conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
 ) -> dict[str, Any]:
     return await get_evaluation_run_detail(conn, UUID(run_id))
+
+
+# ---------------------------------------------------------------------------
+# Telephony SIP Inbound & Media Lifecycle Endpoints
+# ---------------------------------------------------------------------------
+
+
+@app.post("/v1/telephony/sip-inbound")
+async def handle_sip_inbound(
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """S17/Telephony: Inbound SIP participant auto-resolution and session init."""
+    from voice_worker.sip import normalize_e164_phone
+
+    raw_phone = req.get("caller_phone") or req.get("sip.phoneNumber")
+    if not raw_phone:
+        raise ProblemDetailError(
+            status=400,
+            type_="https://mira.agent/problems/invalid-phone",
+            title="Invalid Phone Number",
+            detail="caller_phone is required for SIP inbound session",
+            instance="/v1/telephony/sip-inbound",
+            trace_id="trace-sip-inbound",
+        )
+
+    default_country = str(req.get("default_country", "PK"))
+    norm_phone = normalize_e164_phone(str(raw_phone), default_country=default_country) or str(
+        raw_phone
+    )
+    dialed_trunk = req.get("dialed_trunk") or req.get("sip.trunkPhoneNumber")
+    room = req.get("livekit_room") or f"sip-{norm_phone.replace('+', '')}"
+
+    async with conn.transaction():
+        resident_id, call_id, workflow_id = await resolve_or_create_sip_caller(
+            conn=conn,
+            caller_phone=norm_phone,
+            dialed_trunk=dialed_trunk,
+            livekit_room=room,
+        )
+
+    return JSONResponse(
+        status_code=201,
+        content={
+            "resident_id": str(resident_id),
+            "call_session_id": str(call_id),
+            "workflow_id": str(workflow_id),
+            "normalized_caller_phone": norm_phone,
+            "livekit_room": room,
+            "status": "ACTIVE",
+        },
+    )
+
+
+@app.post("/v1/telephony/sip-disconnect")
+async def handle_sip_disconnect(
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """S17/Telephony: Record media disconnection without closing active durable workflows (Invariant 12)."""
+    call_session_id_str = req.get("call_session_id")
+    if not call_session_id_str:
+        raise ProblemDetailError(
+            status=400,
+            type_="https://mira.agent/problems/invalid-session",
+            title="Invalid Call Session ID",
+            detail="call_session_id is required",
+            instance="/v1/telephony/sip-disconnect",
+            trace_id="trace-sip-disconnect",
+        )
+
+    call_id = UUID(str(call_session_id_str))
+    async with conn.transaction():
+        await record_sip_disconnect(conn=conn, call_id=call_id)
+
+    return JSONResponse(
+        status_code=200,
+        content={
+            "call_session_id": str(call_id),
+            "status": "DISCONNECTED",
+            "media_active": False,
+            "durable_workflows_retained": True,
+        },
+    )
 
 
 if __name__ == "__main__":

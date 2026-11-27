@@ -12,10 +12,28 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from research.oracle.grader import OracleGrade
+
+
+@lru_cache(maxsize=1)
+def get_git_commit() -> str:
+    """Resolve current git commit hash, falling back to 'unknown' outside git repo."""
+    try:
+        res = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        commit = res.stdout.strip()
+        return commit if commit else "unknown"
+    except Exception:
+        return "unknown"
 
 
 class ReplayBundle:
@@ -62,6 +80,10 @@ class ReplayBundle:
             "simulator_truth_sha256": self._hash_file(truth_file),
             "oracle_grade_sha256": self._hash_file(grade_file),
         }
+
+        git_commit = manifest_data.get("git_commit")
+        if not git_commit or git_commit == "head":
+            manifest_data["git_commit"] = get_git_commit()
 
         full_manifest = {
             **manifest_data,

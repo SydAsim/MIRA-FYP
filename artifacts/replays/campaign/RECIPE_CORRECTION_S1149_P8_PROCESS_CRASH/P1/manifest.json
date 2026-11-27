@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1149_P8_PROCESS_CRASH",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1149,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "04e46d54694258df5efcd59909aaf24af892153f112b2b4000350213814ce33f",
+  "barrier_fault_map": {
+    "P8": "PROCESS_CRASH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "9a2cb26f9d69be008f04f0bc540e65c84eec329efb4a72b61e0df87e5fadd3d2",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "d64888c2fa263ee01860075182b846e467ff5711d3ab6acca1e9bfa899c851b9",
+    "oracle_grade_sha256": "97f1f03892604559b25433729c29ab7ddb8c09485bee48e4eda3bd674c225e97"
+  }
+}

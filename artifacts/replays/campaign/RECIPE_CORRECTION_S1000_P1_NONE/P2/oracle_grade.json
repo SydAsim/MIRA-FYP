@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1000_P1_NONE",
+  "system_arm": "P2",
+  "verdict": "PASS",
+  "clean_task_success": false,
+  "correction_success": true,
+  "unsupported_confirmation": false,
+  "stale_confirmation": false,
+  "duplicate_effect": false,
+  "unsafe_false_cancellation": false,
+  "active_slots_at_provider": [
+    {
+      "slot_start": "2026-11-27T10:00:00+00:00",
+      "slot_end": "2026-11-27T11:00:00+00:00"
+    }
+  ],
+  "reasons": []
+}

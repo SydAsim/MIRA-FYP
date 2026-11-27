@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1291_P2_DUPLICATE_REQUEST",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1291,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "c24b4f5f05804a3b8e1c066e95f5a34773edbff4b196ee8de0317119c28bf562",
+  "barrier_fault_map": {
+    "P2": "DUPLICATE_REQUEST"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "37ecafc50adc6836e25a0e3713a56d3ebf77c9fd801c685a4f8ab2cc6174d875",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "a04889a1b8fd764c99ac8bc6872d5e67a776498fb69b2febc023aa5b2cb80d8c",
+    "oracle_grade_sha256": "805e8620f569981747658f6226e8b133130bd0a27cbbadf3a7d234403041c57d"
+  }
+}

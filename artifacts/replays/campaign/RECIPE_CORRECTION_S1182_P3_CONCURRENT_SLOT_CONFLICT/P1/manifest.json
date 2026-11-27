@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1182_P3_CONCURRENT_SLOT_CONFLICT",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1182,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "cc54895a3281b9a0eb47fc6f8650827e73c70e835e8e10e490649c330bc7278e",
+  "barrier_fault_map": {
+    "P3": "CONCURRENT_SLOT_CONFLICT"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "a6654a680f0e62ea7673605cdc0714064797d7ef152129660cccc5aaf3bfb4e4",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "13e47aecc57a92bbbaec841500c0693905f84fe1dbd53a7a3c5077463985a6c2",
+    "oracle_grade_sha256": "d7b39d8d078e2b5d2d5e9675054ee6aaad8487bb45fc3a04a30989b6386a5639"
+  }
+}

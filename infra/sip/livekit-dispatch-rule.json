@@ -1,0 +1,12 @@
+{
+  "$schema": "https://livekit.io/schemas/sip-dispatch-rule.json",
+  "name": "mira-us-inbound-dispatch",
+  "rule": {
+    "dispatchRuleIndividual": {
+      "roomPrefix": "sip-us-",
+      "pin": ""
+    }
+  },
+  "trunkIds": [],
+  "metadata": "{\"agent_name\": \"mira-voice-agent\", \"region\": \"us-east\", \"default_country\": \"US\"}"
+}

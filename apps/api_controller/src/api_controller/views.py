@@ -7,6 +7,7 @@ Enforces Rule 01 (zero medical/allergy fields, 409 Conflict on stale version).
 from __future__ import annotations
 
 import json
+import subprocess
 from datetime import datetime
 from typing import Any
 from uuid import UUID
@@ -14,6 +15,21 @@ from uuid import UUID
 import asyncpg
 
 from .errors import ProblemDetailError, StaleResourceVersionConflict
+
+
+def _resolve_git_commit() -> str:
+    """Resolve the current git HEAD commit hash (first 8 chars) at call time."""
+    try:
+        res = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        commit = res.stdout.strip()
+        return commit[:8] if commit else "unknown"
+    except Exception:
+        return "unknown"
 
 
 async def get_public_config(conn: asyncpg.Connection) -> dict[str, Any]:
@@ -696,18 +712,32 @@ async def resolve_handoff(
 async def list_evaluation_runs(conn: asyncpg.Connection) -> list[dict[str, Any]]:
     """S14: Evaluation runs with system arms and denominators."""
     rows = await conn.fetch("SELECT * FROM evaluation_runs ORDER BY created_at DESC;")
-    return [
-        {
-            "id": str(r["id"]),
-            "system_arm": r["system_arm"],
-            "seed": r["seed"],
-            "status": r["status"],
-            "git_commit": r["git_commit"],
-            "manifest_hash": r["manifest_hash"],
-            "created_at": r["created_at"].isoformat(),
-        }
-        for r in rows
-    ]
+    results = []
+    for r in rows:
+        config_hash = r.get("config_hash", "frozen-v1")
+        seed = 42
+        if "seed" in r:
+            seed = r["seed"]
+        else:
+            case_row = await conn.fetchrow(
+                "SELECT seed FROM scenario_cases WHERE evaluation_run_id = $1 LIMIT 1;",
+                r["id"],
+            )
+            if case_row and case_row["seed"]:
+                seed = int(case_row["seed"])
+
+        results.append(
+            {
+                "id": str(r["id"]),
+                "system_arm": r["system_arm"],
+                "seed": seed,
+                "status": r["status"],
+                "git_commit": _resolve_git_commit(),
+                "manifest_hash": config_hash,
+                "created_at": r["created_at"].isoformat() if r["created_at"] else "",
+            }
+        )
+    return results
 
 
 async def create_evaluation_run(
@@ -717,24 +747,47 @@ async def create_evaluation_run(
     manifest_hash: str = "hash-frozen-v1",
 ) -> dict[str, Any]:
     """S16: Launch evaluation run with specified arm."""
+    run_name = f"Evaluation Run {system_arm} (seed {seed})"
     row = await conn.fetchrow(
         """
         INSERT INTO evaluation_runs (
-            id, system_arm, seed, manifest_hash, git_commit, status
+            id, name, system_arm, config_hash, status, started_at
         ) VALUES (
-            gen_random_uuid(), $1, $2, $3, 'head', 'RUNNING'
-        ) RETURNING id, system_arm, seed, manifest_hash, status, created_at;
+            gen_random_uuid(), $1, $2, $3, 'RUNNING', clock_timestamp()
+        ) RETURNING id, name, system_arm, config_hash, status, created_at;
         """,
+        run_name,
         system_arm,
-        seed,
         manifest_hash,
+    )
+    if not row:
+        raise ProblemDetailError(
+            status=500,
+            type_="https://mira.agent/problems/database-error",
+            title="Database Error",
+            detail="Failed to create evaluation run",
+            instance="/v1/evaluation/runs",
+            trace_id="trace-eval-create",
+        )
+    await conn.execute(
+        """
+        INSERT INTO scenario_cases (
+            id, evaluation_run_id, scenario_name, seed, target_intent
+        ) VALUES (
+            gen_random_uuid(), $1, $2, $3, '{}'::jsonb
+        );
+        """,
+        row["id"],
+        f"Case-{seed}",
+        seed,
     )
     return {
         "id": str(row["id"]),
         "system_arm": row["system_arm"],
-        "seed": row["seed"],
-        "manifest_hash": row["manifest_hash"],
+        "seed": seed,
+        "manifest_hash": row["config_hash"],
         "status": row["status"],
+        "git_commit": _resolve_git_commit(),
         "created_at": row["created_at"].isoformat(),
     }
 
@@ -752,19 +805,26 @@ async def get_evaluation_run_detail(conn: asyncpg.Connection, run_id: UUID) -> d
             trace_id="trace-eval",
         )
 
-    metrics_rows = await conn.fetch("SELECT * FROM metrics WHERE run_id = $1;", run_id)
+    metrics_rows = await conn.fetch("SELECT * FROM metrics WHERE evaluation_run_id = $1;", run_id)
+    case_row = await conn.fetchrow(
+        "SELECT seed FROM scenario_cases WHERE evaluation_run_id = $1 LIMIT 1;",
+        run_id,
+    )
+    seed = int(case_row["seed"]) if (case_row and case_row["seed"]) else 42
+    config_hash = r.get("config_hash", "frozen-v1")
+
     return {
         "id": str(r["id"]),
         "system_arm": r["system_arm"],
-        "seed": r["seed"],
+        "seed": seed,
         "status": r["status"],
-        "git_commit": r["git_commit"],
-        "manifest_hash": r["manifest_hash"],
-        "created_at": r["created_at"].isoformat(),
+        "git_commit": _resolve_git_commit(),
+        "manifest_hash": config_hash,
+        "created_at": r["created_at"].isoformat() if r["created_at"] else "",
         "metrics": [
             {
                 "metric_name": m["metric_name"],
-                "value": float(m["value"]),
+                "value": float(m["metric_value"]),
             }
             for m in metrics_rows
         ],

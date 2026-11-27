@@ -1,14 +1,15 @@
 """LiveKit RTC room integration and participant metadata extraction.
 
 Handles WebRTC caller sessions and LiveKit SIP telephony participants
-(e.g., Pakistani 091 / 03xx SIP trunks) with safe attribute fallbacks.
+(e.g., US local numbers and Pakistani 091 / 03xx SIP trunks) with safe attribute fallbacks.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any
-from uuid import uuid4
+
+from .sip import SipParticipantContext, extract_sip_participant_context, normalize_e164_phone
 
 
 @dataclass(frozen=True)
@@ -31,18 +32,20 @@ def extract_participant_context(
     Agnostic to WebRTC or SIP participants. Safely reads sip.phoneNumber and
     sip.trunkPhoneNumber without hardcoding national formats.
     """
-    attrs = attributes or {}
-    caller_phone = attrs.get("sip.phoneNumber")
-    dialed_trunk = attrs.get("sip.trunkPhoneNumber")
-    is_sip = bool(caller_phone or dialed_trunk or attrs.get("sip.callID"))
-
-    # Map or generate call_session_id from attributes if present
-    call_session_id = attrs.get("call_session_id") or str(uuid4())
-
+    sip_ctx = extract_sip_participant_context(identity, attributes)
     return ParticipantSessionContext(
-        participant_identity=identity,
-        call_session_id=call_session_id,
-        caller_phone=caller_phone,
-        dialed_trunk=dialed_trunk,
-        is_sip=is_sip,
+        participant_identity=sip_ctx.participant_identity,
+        call_session_id=sip_ctx.call_session_id,
+        caller_phone=sip_ctx.normalized_caller_phone or sip_ctx.raw_caller_phone,
+        dialed_trunk=sip_ctx.normalized_dialed_trunk or sip_ctx.dialed_trunk,
+        is_sip=sip_ctx.is_sip,
     )
+
+
+__all__ = [
+    "ParticipantSessionContext",
+    "SipParticipantContext",
+    "extract_participant_context",
+    "extract_sip_participant_context",
+    "normalize_e164_phone",
+]

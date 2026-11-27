@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1436_P2_HTTP_5XX",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1436,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "0c6bca4093cc4a4c83ba5ce1c8054cdf671498d360d0e0862f835b5c3585edab",
+  "barrier_fault_map": {
+    "P2": "HTTP_5XX"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "7ebadc77fb9a5bd8b3cdd71e257facad88aa4fd0af49becf27569934ada16c47",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "74d9dad2763aa8df04a6dab201c1fd415b2664d56f6089e7822537e1cd1cdc42",
+    "oracle_grade_sha256": "767b00f26d575f6b7773aaec2510ebbc96865786b66b421447a69383c0c951e5"
+  }
+}

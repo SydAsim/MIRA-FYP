@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1427_P3_DUPLICATE_REQUEST",
+  "system_arm": "B3",
+  "profile_name": "Integrated Playout Tracking Baseline",
+  "seed": 1427,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "4c662599c77380d5ceb8cf00e3c841b9ad6db91108a15d105a058c3bfb8cad0e",
+  "barrier_fault_map": {
+    "P3": "DUPLICATE_REQUEST"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "ebd40105861e7d6296f1f8f5217fb11f0282300c17cca3b7789c43fe929f6eb5",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "db6117b4f98d64057f8e5be97419c99f973c72c4488568b48dd0f5527b937e2b",
+    "oracle_grade_sha256": "5e85f5c104f2d48cfc722c3d6c34068fd101331a92f69674e41e96ca3fe98004"
+  }
+}

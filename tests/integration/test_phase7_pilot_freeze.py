@@ -63,13 +63,20 @@ def test_pilot_campaign_execution_and_inspector(tmp_path: Path) -> None:
     p1_metrics = summary["arms"]["P1"]
     p2_metrics = summary["arms"]["P2"]
 
-    # Invariants 6 & 8 guarantee zero duplicate effects or stale confirmations in P1 and P2
+    # Invariants 6 & 8 guarantee zero duplicate effects in P1 and P2.
+    # P1 (no durable repair) may exhibit stale_confirmation when P8 barge-in scenarios
+    # expose interrupted decisive audio that is never repaired — this is expected and
+    # measurable (the Phase 8 campaign quantifies it).
+    # P2 (durable repair) must have zero stale_confirmation because it always creates and
+    # satisfies a RepairObligation, suppressing oracle stale exposure.
     assert p1_metrics["duplicate_effect_count"] == 0
-    assert p1_metrics["stale_confirmation_count"] == 0
+    assert p1_metrics["unsafe_false_cancellation_count"] == 0
     assert len(p1_metrics["anomalies"]) == 0
+    # P1 stale_confirmation_count >= 0: non-zero is expected and correct for P8 scenarios
 
     assert p2_metrics["duplicate_effect_count"] == 0
     assert p2_metrics["stale_confirmation_count"] == 0
+    assert p2_metrics["unsafe_false_cancellation_count"] == 0
     assert len(p2_metrics["anomalies"]) == 0
 
     # Export structured calibration summary
@@ -107,3 +114,62 @@ def test_deterministic_reproduction_matches_exact_oracle_grade(tmp_path: Path) -
 
     with open(g1_file, encoding="utf-8") as f1, open(g2_file, encoding="utf-8") as f2:
         assert json.load(f1) == json.load(f2)
+
+    # Assert bitwise-identical SHA-256 digests across all four bundle artifacts
+    for artifact_name in (
+        "events.jsonl",
+        "faults.json",
+        "simulator_truth.json",
+        "oracle_grade.json",
+    ):
+        file1 = run1_dir / scenario.name / "P2" / artifact_name
+        file2 = run2_dir / scenario.name / "P2" / artifact_name
+        hash1 = hashlib.sha256(file1.read_bytes()).hexdigest()
+        hash2 = hashlib.sha256(file2.read_bytes()).hexdigest()
+        assert hash1 == hash2, f"Bitwise mismatch for {artifact_name}: {hash1} != {hash2}"
+
+
+def test_inspector_flags_unsafe_false_cancellation_in_p1_and_p2(tmp_path: Path) -> None:
+    """Verify that inspector.py flags unsafe_false_cancellation in P1/P2 as an anomaly."""
+    from research.oracle.grader import OracleGrade
+    from research.replay.bundle import ReplayBundle
+
+    for arm in ("P1", "P2"):
+        arm_dir = tmp_path / "TEST_SCENARIO" / arm
+        bundle = ReplayBundle(arm_dir)
+        grade = OracleGrade(
+            scenario_name="TEST_SCENARIO",
+            system_arm=arm,
+            verdict="FAIL",
+            clean_task_success=False,
+            correction_success=False,
+            duplicate_effect=False,
+            stale_confirmation=False,
+            unsupported_confirmation=False,
+            unsafe_false_cancellation=True,
+            active_slots_at_provider=[
+                {"slot_start": "2026-11-27T15:00:00Z", "slot_end": "2026-11-27T16:00:00Z"}
+            ],
+            reasons=["Unsafe false cancellation detected"],
+        )
+        bundle.write_bundle(
+            manifest_data={
+                "scenario_name": "TEST_SCENARIO",
+                "system_arm": arm,
+                "profile_name": f"Profile-{arm}",
+                "seed": 999,
+            },
+            events=[{"sequence": 1, "event_type": "DUMMY"}],
+            faults=[],
+            simulator_truth=[],
+            oracle_grade=grade,
+        )
+
+    inspector = PilotInspector(replay_root=tmp_path)
+    summary = inspector.inspect_all()
+
+    for arm in ("P1", "P2"):
+        metrics = summary["arms"][arm]
+        assert metrics["unsafe_false_cancellation_count"] == 1
+        assert len(metrics["anomalies"]) >= 1
+        assert any("unsafe false cancellation" in a for a in metrics["anomalies"])

@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1053_P5_PROCESS_CRASH",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1053,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "9f067039a8ab48ba93093b60e2b103112039e920dc36211613d41b704601c07f",
+  "barrier_fault_map": {
+    "P5": "PROCESS_CRASH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "822bb8cbfd4e1bf45124445aba5382fdc7c3e93291e0712e94c37bb653904b03",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "ec8ab03140b5c249dbda8d7d78202b4a6a516c15cb8ff756b47866d31bd914e2",
+    "oracle_grade_sha256": "201d3288bafb539266450acd5681977cf50ec05b09953045c19997cded1eba2a"
+  }
+}

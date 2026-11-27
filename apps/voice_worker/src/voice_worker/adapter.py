@@ -158,3 +158,23 @@ class MockVoiceAdapter(VoiceAdapter):
             confidence=0.95 if arguments else 0.5,
             requires_clarification=not bool(arguments),
         )
+
+
+def get_voice_adapter(
+    adapter_type: str | None = None,
+    **kwargs: Any,
+) -> VoiceAdapter:
+    """Factory resolving the active voice adapter implementation.
+
+    Selectable via parameter or VOICE_ADAPTER env var (mock | cascade | gemini_live).
+    """
+    import os
+
+    raw_mode = adapter_type or os.getenv("VOICE_ADAPTER") or "mock"
+    mode = str(raw_mode).lower().strip()
+    if mode in ("gemini_live", "gemini-live", "gemini"):
+        from .adapters.gemini_live import GeminiLiveVoiceAdapter
+
+        return GeminiLiveVoiceAdapter(**kwargs)
+
+    return MockVoiceAdapter(**kwargs)

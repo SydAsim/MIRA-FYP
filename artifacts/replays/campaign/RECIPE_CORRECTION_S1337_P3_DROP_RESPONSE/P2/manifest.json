@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1337_P3_DROP_RESPONSE",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1337,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "85ed2a838afcf0a28548e5141944a9ef4b621d13ed2f49be3777c6b9ff18ce0c",
+  "barrier_fault_map": {
+    "P3": "DROP_RESPONSE"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "6778f1742f10b18afcd2db8e7ebcf99f47f2d71bf08c26aaac1771e0c8d73d89",
+    "faults_sha256": "6df5c590037d4f9d32e9e834de528ba510c2bca8d6f64bb30ed558e59154c9ba",
+    "simulator_truth_sha256": "3b8f212a8be3381cb2efdeec7bd1598ebaaf9832256292382b7aa3bb881fd241",
+    "oracle_grade_sha256": "f30d69167402e35f0381837d874c49acf33e0ab18bc8ee10e98b60632b8521a6"
+  }
+}

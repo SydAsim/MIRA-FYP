@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1292_P3_HTTP_5XX",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1292,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "fffb455a3c3ed0b4ec398272a90c0a2651b0f5fdd5f47652e2b6496db63f6f81",
+  "barrier_fault_map": {
+    "P3": "HTTP_5XX"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "456b54430051e2fec214f57f4546a06267dd4f7cee7024d93f5180c7edfd34c6",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "982bafa1056d45348fa5effd41317a3065b8097eae4d74b30b5305e56f985703",
+    "oracle_grade_sha256": "e05bad7be9fe01bbca3f1c859260c30b3f4ed7c33c926959ebb353a6cf51f388"
+  }
+}

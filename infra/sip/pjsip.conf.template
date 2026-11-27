@@ -1,0 +1,61 @@
+; ==============================================================================
+; MIRA Asterisk PJSIP Configuration Template (Pakistan 091 & 03xx Relay)
+; Bridges local GSM-dongle / Peshawar PSTN FXO into LiveKit SIP URI
+; Generated via envsubst from pjsip.conf.template
+; ==============================================================================
+
+[transport-udp]
+type=transport
+protocol=udp
+bind=${ASTERISK_PUBLIC_IP:-0.0.0.0}:5060
+
+[transport-tls]
+type=transport
+protocol=tls
+bind=${ASTERISK_PUBLIC_IP:-0.0.0.0}:5061
+cert_file=/etc/asterisk/keys/asterisk.crt
+priv_key_file=/etc/asterisk/keys/asterisk.key
+method=tlsv1_2
+
+; ------------------------------------------------------------------------------
+; LiveKit SIP Cloud / Edge Trunk Registration
+; ------------------------------------------------------------------------------
+[livekit-sip-reg]
+type=registration
+transport=transport-tls
+outbound_auth=livekit-sip-auth
+server_uri=sip:${LIVEKIT_SIP_URI:-sip.livekit.cloud}
+client_uri=sip:${LIVEKIT_SIP_USERNAME:-mira-pk-gateway}@${LIVEKIT_SIP_URI:-sip.livekit.cloud}
+retry_interval=60
+
+[livekit-sip-auth]
+type=auth
+auth_type=userpass
+username=${LIVEKIT_SIP_USERNAME:-mira-pk-gateway}
+password=${LIVEKIT_SIP_TRUNK_PASSWORD}
+
+[livekit-sip-endpoint]
+type=endpoint
+transport=transport-tls
+context=from-livekit-inbound
+disallow=all
+allow=opus
+allow=ulaw
+allow=alaw
+outbound_auth=livekit-sip-auth
+aors=livekit-sip-aor
+
+[livekit-sip-aor]
+type=aor
+contact=sip:${LIVEKIT_SIP_URI:-sip.livekit.cloud}
+
+; ------------------------------------------------------------------------------
+; Local Pakistani Inbound Channel (GSM Dongle or Peshawar 091 FXO Gateway)
+; ------------------------------------------------------------------------------
+[pk-local-gateway]
+type=endpoint
+transport=transport-udp
+context=from-pk-pstn
+disallow=all
+allow=alaw
+allow=ulaw

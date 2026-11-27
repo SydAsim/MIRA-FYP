@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1025_P1_DROP_RESPONSE",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1025,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "6a77097d858f7dd765d7ccd5546bab114f9094e383e10108f86f07d7ea941921",
+  "barrier_fault_map": {
+    "P1": "DROP_RESPONSE"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "6335eea2aa627213eaca243f6bcd49ef19b8bddf38f4315cbc8ff74f200462d4",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "7bfa2c73ed91d6b4464f56beebd4599c3cea1887c725f7271475847125e825d5",
+    "oracle_grade_sha256": "3428262ce775d95270bdf27117c89c92f9b28305e14518ba8b6f4f1c78d2970f"
+  }
+}

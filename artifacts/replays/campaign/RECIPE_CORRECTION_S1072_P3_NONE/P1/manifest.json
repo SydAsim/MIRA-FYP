@@ -1,0 +1,16 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1072_P3_NONE",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1072,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "61335753c12451dd40f070b987195fefd5285200005382abbbe38c508d407047",
+  "barrier_fault_map": {},
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "13a61bdb8812e0003e840ac8ec8e679cde1810393bcb5f5d6a339d761223ba34",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "45d8ea535f29b5f4ae7498bcce37a79ff717eaaee7ddd2ffcf4860eb2f016f16",
+    "oracle_grade_sha256": "f03bf99625107858cfa8e2fd52c7dcf077bd63b748a7c18af2d147df62d1faed"
+  }
+}

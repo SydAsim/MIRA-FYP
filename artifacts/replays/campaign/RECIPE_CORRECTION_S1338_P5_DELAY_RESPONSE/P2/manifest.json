@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1338_P5_DELAY_RESPONSE",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1338,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "b20b1c463a2c30b77d9c78fd7c363e2658f99c91d04b3fb630a00009f7537f1a",
+  "barrier_fault_map": {
+    "P5": "DELAY_RESPONSE"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "c30024ee10aacb5baf4a4a80a61eda2cbb5b3497cb7aa33e24709e4573894737",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "2693da3a493caafe8b5c19a73ab86b8eaf9fa899cee541fcefda3534d5969e06",
+    "oracle_grade_sha256": "537bebc660f32768f6e0b297cac7e53e09126de3574286911f9d540aa1ad7c41"
+  }
+}

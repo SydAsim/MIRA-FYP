@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1245_P1_PROCESS_CRASH",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1245,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "7a1078155a3e9cdfc615382337e02be2ef62b4c3fa77df64464c4457e8f7402d",
+  "barrier_fault_map": {
+    "P1": "PROCESS_CRASH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "071e8dc7e39606b5dc0e646705f9311e7a562b2ba4a59c9149cf44a779c639b5",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "50a9f0970fb6c122a167302ccb7b449b87ec9127b23478d71bc7bb954765dc4a",
+    "oracle_grade_sha256": "c870a88cac52478ac0fcc64eae143ddfa9efaef9a9aa4a0f9e6626a5c2cbe5f3"
+  }
+}

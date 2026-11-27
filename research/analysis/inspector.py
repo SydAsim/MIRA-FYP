@@ -24,6 +24,7 @@ class ArmCalibrationMetrics:
     unsupported_confirmation_count: int = 0
     stale_confirmation_count: int = 0
     duplicate_effect_count: int = 0
+    unsafe_false_cancellation_count: int = 0
     anomalies: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,6 +41,7 @@ class ArmCalibrationMetrics:
             "unsupported_confirmation_count": self.unsupported_confirmation_count,
             "stale_confirmation_count": self.stale_confirmation_count,
             "duplicate_effect_count": self.duplicate_effect_count,
+            "unsafe_false_cancellation_count": self.unsafe_false_cancellation_count,
             "anomalies": self.anomalies,
         }
 
@@ -119,17 +121,26 @@ class PilotInspector:
                     m.stale_confirmation_count += 1
                 if grade.get("duplicate_effect"):
                     m.duplicate_effect_count += 1
+                if grade.get("unsafe_false_cancellation"):
+                    m.unsafe_false_cancellation_count += 1
 
-                # 3. Anomaly detection: P1/P2 must never have duplicate effects or stale confirmations
+                # 3. Anomaly detection:
+                # - Both P1 and P2 must never have duplicate effects, unsupported confirmations, or unsafe false cancellations.
+                # - P2 must additionally never have stale confirmations (guaranteed by Invariant 8 durable repair).
+                #   (P1 lacks durable repair obligations by design, so stale confirmations under P8 barge-in are expected measurements, not anomalies.)
                 if arm_name in ("P1", "P2"):
                     if grade.get("duplicate_effect"):
                         m.anomalies.append(f"Unexpected duplicate effect in {bundle_path_str}")
-                    if grade.get("stale_confirmation"):
-                        m.anomalies.append(f"Unexpected stale confirmation in {bundle_path_str}")
                     if grade.get("unsupported_confirmation"):
                         m.anomalies.append(
                             f"Unexpected unsupported confirmation in {bundle_path_str}"
                         )
+                    if grade.get("unsafe_false_cancellation"):
+                        m.anomalies.append(
+                            f"Unexpected unsafe false cancellation in {bundle_path_str}"
+                        )
+                if arm_name == "P2" and grade.get("stale_confirmation"):
+                    m.anomalies.append(f"Unexpected stale confirmation in {bundle_path_str}")
 
         summary = {
             "total_bundles_inspected": total_bundles_inspected,

@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1029_P8_PROCESS_CRASH",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1029,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "6a4f38e25fad8450adc98af994ee65052d036cfbc119b910019986d2cc2f67e1",
+  "barrier_fault_map": {
+    "P8": "PROCESS_CRASH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "dfce06d535e2045173771844065ee3c39278e20fee50a4880c199221977fc639",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "e63bb99096a3c3ff19c9b48be5424c8b685a3c60b3ef55ecd68b5f7e07c60063",
+    "oracle_grade_sha256": "293b92aca822af68039f16c26a1581aa395c618e70b1e8fd594393318a602a02"
+  }
+}

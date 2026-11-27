@@ -3,7 +3,7 @@
   "manifest_version": "1.0.0",
   "campaign_name": "MIRA Commit-Aware Voice Agent Benchmark",
   "frozen_at": "2026-11-26T17:00:00Z",
-  "git_commit": "head",
+  "git_commit": "c070463021b41c60d442b1f167fde561b02a199d",
   "system_arms": [
     "B0",
     "B1",

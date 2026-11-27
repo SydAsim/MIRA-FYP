@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1171_P2_DUPLICATE_REQUEST",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1171,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "7279086a00224a62aeeadb0cd2e7498dc184afadb2ddfc7da101d9e4b2a50527",
+  "barrier_fault_map": {
+    "P2": "DUPLICATE_REQUEST"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "b70583d84b4288625f49fcfa798c77e027ca67178b82f9037a56607adde156f3",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "418ef7d6e8fe819c879452d53536c11e054dffb4f6061fe9779cccd2382d4ff1",
+    "oracle_grade_sha256": "7a72de04d5bd2b9feb508df6a02d739d64647baa0080f9f1dafe49c45c3433e5"
+  }
+}

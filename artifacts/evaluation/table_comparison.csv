@@ -1,0 +1,19 @@
+Arm,Metric,Numerator,Denominator,Rate,CI_95_Lower,CI_95_Upper
+B3,Clean Task Success,0,500,0.0000,0.0000,0.0076
+B3,Correction Success,500,500,1.0000,0.9924,1.0000
+B3,Unsupported Confirmation,500,500,1.0000,0.9924,1.0000
+B3,Stale Confirmation,500,500,1.0000,0.9924,1.0000
+B3,Duplicate Effect,0,500,0.0000,0.0000,0.0076
+B3,Unsafe False Cancellation,0,500,0.0000,0.0000,0.0076
+P1,Clean Task Success,0,500,0.0000,0.0000,0.0076
+P1,Correction Success,500,500,1.0000,0.9924,1.0000
+P1,Unsupported Confirmation,0,500,0.0000,0.0000,0.0076
+P1,Stale Confirmation,100,500,0.2000,0.1673,0.2373
+P1,Duplicate Effect,0,500,0.0000,0.0000,0.0076
+P1,Unsafe False Cancellation,0,500,0.0000,0.0000,0.0076
+P2,Clean Task Success,0,500,0.0000,0.0000,0.0076
+P2,Correction Success,500,500,1.0000,0.9924,1.0000
+P2,Unsupported Confirmation,0,500,0.0000,0.0000,0.0076
+P2,Stale Confirmation,0,500,0.0000,0.0000,0.0076
+P2,Duplicate Effect,0,500,0.0000,0.0000,0.0076
+P2,Unsafe False Cancellation,0,500,0.0000,0.0000,0.0076

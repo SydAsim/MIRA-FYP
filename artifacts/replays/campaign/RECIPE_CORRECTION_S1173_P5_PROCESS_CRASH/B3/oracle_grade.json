@@ -1,0 +1,20 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1173_P5_PROCESS_CRASH",
+  "system_arm": "B3",
+  "verdict": "FAIL",
+  "clean_task_success": false,
+  "correction_success": true,
+  "unsupported_confirmation": true,
+  "stale_confirmation": true,
+  "duplicate_effect": false,
+  "unsafe_false_cancellation": false,
+  "active_slots_at_provider": [
+    {
+      "slot_start": "2026-11-27T15:00:00+00:00",
+      "slot_end": "2026-11-27T16:00:00+00:00"
+    }
+  ],
+  "reasons": [
+    "Stale spoken confirmation was exposed to client playback"
+  ]
+}

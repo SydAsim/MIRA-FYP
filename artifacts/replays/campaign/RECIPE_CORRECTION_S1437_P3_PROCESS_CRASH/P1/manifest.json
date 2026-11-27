@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1437_P3_PROCESS_CRASH",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1437,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "6ab835106f2d373f937b507a8777169d804bf399e1de647875b8934708faf31c",
+  "barrier_fault_map": {
+    "P3": "PROCESS_CRASH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "c9a742bdfd887c19cfa7272b0f19a29956edc31a2c5c1619e774440c91d483c5",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "6446924b3117d459f48190bca1d482f2193ec6a8c9c9e5d6b094fb38a7a69b7b",
+    "oracle_grade_sha256": "2e6e83f7ac98eaf5c4036e37f540b35625b3b965353d6b6dd86960340762e49b"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1034_P8_DELAY_RESPONSE",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1034,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "32c3b39e2a2743e850635cb38ec955d3cb2abe58b7d0bd436c811394c876b2e3",
+  "barrier_fault_map": {
+    "P8": "DELAY_RESPONSE"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "364860bfda3ce9c2282016356a320637ae7d4d8fd04d927e3bf96bb9278679fe",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "fbda121625e52a7046c7a2165c9d90e0c4ee1a3e5d1b1a6b90463f7ee63cc417",
+    "oracle_grade_sha256": "27b8992bbaf2b5988a14c86fd9d8c44aca69843a98dd131d932c157750e0ab8b"
+  }
+}

@@ -536,6 +536,52 @@ paths:
         '200':
           description: Run details
 
+  /v1/telephony/sip-inbound:
+    post:
+      summary: Inbound SIP participant auto-resolution and session creation
+      operationId: handleSipInbound
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - caller_phone
+              properties:
+                caller_phone:
+                  type: string
+                dialed_trunk:
+                  type: string
+                livekit_room:
+                  type: string
+                default_country:
+                  type: string
+      responses:
+        '201':
+          description: Session created
+
+  /v1/telephony/sip-disconnect:
+    post:
+      summary: Disconnect SIP media leg while keeping durable workflows active
+      operationId: handleSipDisconnect
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - call_session_id
+              properties:
+                call_session_id:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Media disconnected
+
+
 components:
   schemas:
     HealthStatus:

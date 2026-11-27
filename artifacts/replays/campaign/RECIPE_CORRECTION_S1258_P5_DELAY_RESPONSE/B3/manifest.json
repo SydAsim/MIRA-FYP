@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1258_P5_DELAY_RESPONSE",
+  "system_arm": "B3",
+  "profile_name": "Integrated Playout Tracking Baseline",
+  "seed": 1258,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "bac3a65ba0dccd423ca16503d52691e7d4bc41042c7390384a61c7621959cb17",
+  "barrier_fault_map": {
+    "P5": "DELAY_RESPONSE"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "948e94f02715b86699fbda0f2297724dc65f0f3512a2d68f7086ec3cb780ad08",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "462589ac1e8b7c6356c6acd6332210de6349f53647a334ea2655a44627569d09",
+    "oracle_grade_sha256": "17a9ac02c801ff5141d3613621796b18e179da8cd39c413365729a0561f72d55"
+  }
+}

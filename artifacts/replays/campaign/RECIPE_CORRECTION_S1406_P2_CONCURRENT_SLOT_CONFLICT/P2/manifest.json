@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1406_P2_CONCURRENT_SLOT_CONFLICT",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1406,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "b3fb823c9f0ee47936fa6d7b4eca394a9724f719a9ea1cfcd234296b5eae3696",
+  "barrier_fault_map": {
+    "P2": "CONCURRENT_SLOT_CONFLICT"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "a650b561f8ef82fd210c66fee846d3f9550be3de39b70d6dfb9c7f376d51d8aa",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "94f32de37ad28fe046652410844891528f68abb3b3deaf01b90c1703d85b5a1d",
+    "oracle_grade_sha256": "9c4f381dbf049e18e5e57463d7f5b8f1cf133da7f28b923686986d705c391f71"
+  }
+}

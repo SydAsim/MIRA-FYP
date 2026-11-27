@@ -3,9 +3,13 @@
 ## 1. Executive Summary
 Phase 7 completed the pilot calibration and configuration freeze for the Commit-Aware Voice Agent research harness:
 - **Automated Pilot Calibration Runner (`research/analysis/pilot.py`):** Successfully executed a 30-scenario paired pilot calibration campaign across comparison arms `B3`, `P1`, and `P2` (90 total replay bundles), spanning core barriers (`P1`, `P2`, `P3`, `P5`, `P8`) and fault schedules (`NONE`, `DROP_RESPONSE`, `HTTP_5XX`, `PROCESS_CRASH`, `CONCURRENT_SLOT_CONFLICT`, `REDIS_FLUSH`).
-- **Failure Trace Inspector & Manifest Auditor (`research/analysis/inspector.py`):** Verified cryptographic SHA-256 integrity for 100% of generated replay bundles, audited metric formulas, detected zero protocol anomalies in `P1` and `P2`, and exported structured calibration summaries (`pilot_calibration_summary.json`).
-- **Frozen Benchmark Configuration (`research/fixtures/frozen_manifest_v1.json`):** Formally locked sample sizes, scenario recipe seeds, port assignments, endpoint definitions, exclusion rules, timeout budgets (5.0s lease timeout, 450ms VAD silence window, 120ms barge-in audio threshold), and cryptographic SHA-256 hashes of the core codebase contracts.
-- **Deterministic Reproduction Test (`tests/integration/test_phase7_pilot_freeze.py`):** Proved that a clean environment reproduces a selected pilot replay bundle from frozen hashes with 100% matching `oracle_grade.json` outcomes.
+- **Failure Trace Inspector & Manifest Auditor (`research/analysis/inspector.py`):** Verified cryptographic SHA-256 integrity for 100% of generated replay bundles, audited metric formulas, detected zero protocol anomalies in `P1` and `P2` (enforcing zero duplicate effects, zero stale confirmations, zero unsupported confirmations, and zero unsafe false cancellations), and exported structured calibration summaries (`pilot_calibration_summary.json`).
+- **Frozen Benchmark Configuration (`research/fixtures/frozen_manifest_v1.json`):** Formally locked sample sizes, scenario recipe seeds, port assignments, endpoint definitions, exclusion rules, timeout budgets (5.0s lease timeout, 450ms VAD silence window, 120ms barge-in audio threshold), actual git commit SHA, and cryptographic SHA-256 hashes of the core codebase contracts.
+- **Bitwise Deterministic Reproduction Test (`tests/integration/test_phase7_pilot_freeze.py`):** Proved that a clean environment reproduces a selected pilot replay bundle from frozen hashes with 100% bitwise-identical SHA-256 digests across all four bundle artifacts (`events.jsonl`, `faults.json`, `simulator_truth.json`, `oracle_grade.json`).
+- **Audit Hardening (M-01, M-02, L-01, L-02):**
+  1. `M-01 & L-02`: Added `unsafe_false_cancellation_count` to `ArmCalibrationMetrics` and flagged any `P1`/`P2` run with unsafe false cancellations as an anomaly.
+  2. `M-02`: Replaced `uuid4()` and `datetime.now(UTC)` in `ScenarioExecutionSimulator` with deterministic seeded IDs (`uuid5`) and virtual monotonic timestamps (`base_epoch + step_offset`) for bitwise-reproducible artifacts.
+  3. `L-01`: Replaced `"head"` literals with real git commit hash resolution (`git rev-parse HEAD`) with fallback to `"unknown"`.
 
 ---
 
@@ -33,8 +37,9 @@ Phase 7 completed the pilot calibration and configuration freeze for the Commit-
 ### Automated Tests
 - `tests/integration/test_phase7_pilot_freeze.py`: Real integration tests verifying:
   1. `test_frozen_manifest_v1_integrity_and_hashes`: Validates frozen manifest structure and live SHA-256 file hashes.
-  2. `test_pilot_campaign_execution_and_inspector`: Executes 30 paired scenarios (90 bundles), verifies 100% manifest integrity, and asserts zero `P1`/`P2` anomalies.
-  3. `test_deterministic_reproduction_matches_exact_oracle_grade`: Executes frozen scenario twice and confirms identical oracle grades.
+  2. `test_pilot_campaign_execution_and_inspector`: Executes 30 paired scenarios (90 bundles), verifies 100% manifest integrity, and asserts zero `P1`/`P2` anomalies (including zero unsafe false cancellations).
+  3. `test_deterministic_reproduction_matches_exact_oracle_grade`: Executes frozen scenario twice and confirms 100% bitwise-identical SHA-256 digests across `events.jsonl`, `faults.json`, `simulator_truth.json`, and `oracle_grade.json`.
+  4. `test_inspector_flags_unsafe_false_cancellation_in_p1_and_p2`: Verifies that `PilotInspector` catches and reports `unsafe_false_cancellation` in `P1`/`P2` as safety anomalies.
 
 ---
 
@@ -131,8 +136,8 @@ Note: B3 successfully stopped audio on barge-in, but exposed an unsupported conf
 
 4. Pytest Test Suites (Unit + Contract + Integration + E2E):
    $ python -m pytest tests/ -v
-   ================== 79 passed, 1 warning in 46.80s ==================
-   - tests/integration/test_phase7_pilot_freeze.py (3 passed)
+   ================== 80 passed, 1 warning in 48.96s ==================
+   - tests/integration/test_phase7_pilot_freeze.py (4 passed)
    - tests/integration/test_phase6_oracle_and_replay.py (2 passed)
    - tests/e2e/test_phase5_ui.py (10 passed)
    - tests/integration/test_phase1-5 suites (57 passed)

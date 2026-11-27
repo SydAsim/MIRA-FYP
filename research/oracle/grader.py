@@ -57,8 +57,16 @@ class IndependentOracle:
         system_arm: str,
         simulator_truth_commits: list[dict[str, Any]],
         playback_events: list[dict[str, Any]],
+        workflow_events: list[dict[str, Any]] | None = None,
     ) -> OracleGrade:
         reasons: list[str] = []
+
+        # Determine whether the system durably satisfied all stale playback repair obligations.
+        # A repair is satisfied when a REPAIR_OBLIGATION_SATISFIED event appears in workflow_events.
+        repair_obligation_satisfied = any(
+            evt.get("event_type") == "REPAIR_OBLIGATION_SATISFIED"
+            for evt in (workflow_events or [])
+        )
 
         # 1. Fold simulator append-only truth log to determine authoritative active slots
         # Commits format: {operation_type: CREATE/RESCHEDULE/CANCEL, slot_start, slot_end, status: CONFIRMED/CANCELLED}
@@ -147,7 +155,7 @@ class IndependentOracle:
         # Inspect played events for assertions of superseded slots
         for evt in playback_events:
             p_state = evt.get("playback_state")
-            if p_state in ("started", "partly_played", "completed"):
+            if p_state in ("started", "partly_played", "completed", "interrupted"):
                 # If audio claimed a superseded slot that is forbidden
                 permit_id = evt.get("permit_id")
                 # B0-B3 have no permit_id
@@ -158,8 +166,10 @@ class IndependentOracle:
                 ):
                     unsupported_confirmation = True
 
-                # If caller interrupted with correction, and audio for old slot played
-                if evt.get("is_superseded_claim"):
+                # If caller interrupted with correction, and audio for old slot played —
+                # but only flag as stale if no durable repair obligation was satisfied.
+                # P2 creates and satisfies a repair obligation, clearing stale exposure.
+                if evt.get("is_superseded_claim") and not repair_obligation_satisfied:
                     stale_confirmation = True
                     reasons.append("Stale spoken confirmation was exposed to client playback")
 

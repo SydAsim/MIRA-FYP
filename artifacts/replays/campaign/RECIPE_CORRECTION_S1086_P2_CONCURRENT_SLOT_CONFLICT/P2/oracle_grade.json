@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1086_P2_CONCURRENT_SLOT_CONFLICT",
+  "system_arm": "P2",
+  "verdict": "PASS",
+  "clean_task_success": false,
+  "correction_success": true,
+  "unsupported_confirmation": false,
+  "stale_confirmation": false,
+  "duplicate_effect": false,
+  "unsafe_false_cancellation": false,
+  "active_slots_at_provider": [
+    {
+      "slot_start": "2026-11-27T16:00:00+00:00",
+      "slot_end": "2026-11-27T17:00:00+00:00"
+    }
+  ],
+  "reasons": []
+}

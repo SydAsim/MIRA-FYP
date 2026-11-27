@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1310_P1_CONCURRENT_SLOT_CONFLICT",
+  "system_arm": "B3",
+  "profile_name": "Integrated Playout Tracking Baseline",
+  "seed": 1310,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "6a1a87c70d58eeee9b654d2229d7ec4d76df9e35f56a5288aa21c2c5450db6d9",
+  "barrier_fault_map": {
+    "P1": "CONCURRENT_SLOT_CONFLICT"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "88167a779b166db1299b4abb9bb9cfbc8a7a0539d8b4fbfca4788410ca30f831",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "d572048be0b161dd38abcc09f0e8b2454f42be2d0f478d412322ca784219d434",
+    "oracle_grade_sha256": "f6c51e4e9e97e7cf37be9a9b6d17d45a17a9b643f1e34cb38f490ef54fd3c276"
+  }
+}

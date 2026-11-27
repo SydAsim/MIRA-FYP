@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1113_P5_DROP_RESPONSE",
+  "system_arm": "B3",
+  "profile_name": "Integrated Playout Tracking Baseline",
+  "seed": 1113,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "a416840c9631b07e60acbea2066ad11776c750f51111de7d9309324277c04b9f",
+  "barrier_fault_map": {
+    "P5": "DROP_RESPONSE"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "ef1928342460e1fae1ad16c3ae37ab7a0ed53f2c07aa206d05da11e1f2376a80",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "3b4b3c248d3ec8b387684c1e01c550e9d41880382b724bf61a3d15aff992af4e",
+    "oracle_grade_sha256": "c134dc9328711c129dafa64fff4dc6fb5912667a67fc4eacac5cc127582d2704"
+  }
+}

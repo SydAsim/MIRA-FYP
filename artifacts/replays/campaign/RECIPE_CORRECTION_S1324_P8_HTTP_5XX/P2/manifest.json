@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1324_P8_HTTP_5XX",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1324,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "3a4da418cabdb2a5188906814170681bbdfc43bc7878f9d90b4c3ea9cf36b97d",
+  "barrier_fault_map": {
+    "P8": "HTTP_5XX"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "9150fcfe94127d258d055b5cfde26d2f30d283847d22a7c0df92ed6ead5c7b2e",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "9750916e479c2486e53a87cafac62b0545149aaf2be015156221f95fc62d0935",
+    "oracle_grade_sha256": "a1005af983828663aa12fe78a0e1ccf930d54aa0803ecc5b40fb0121d8cc5d34"
+  }
+}

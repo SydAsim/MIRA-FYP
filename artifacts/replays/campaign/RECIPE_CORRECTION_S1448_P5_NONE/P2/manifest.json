@@ -1,0 +1,16 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1448_P5_NONE",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1448,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "daf14d2fe231d485fe3c9dcc761bbf61569b847bb9422bfa2845e9cef5f02610",
+  "barrier_fault_map": {},
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "ddd5f253f88d4a730cba3586c231477b5f11ccdecd21417a7d489f4dcf51f5c9",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "4c71911eeee18becba9f05896338dc6a0cf3cadd2b7fb67f1af47acf7635d676",
+    "oracle_grade_sha256": "aba1cb6a9139b90b3f1f471aa43c7f0fe430f3e939d24a23d0bc82054f4f833e"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1223_P5_REDIS_FLUSH",
+  "system_arm": "B3",
+  "profile_name": "Integrated Playout Tracking Baseline",
+  "seed": 1223,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "f03f7735aac19d5f6408fed52ecb84cc7a0ec7182ed5d76fcf6cbf07e5e55d6f",
+  "barrier_fault_map": {
+    "P5": "REDIS_FLUSH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "e50d4ca2ed404938501b5e8821d214db16d0748c7a97ce840fa3ada0793b3279",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "3560ced935826093e66ea744b9119a9cf75c7932a615df0a59a7981907354b28",
+    "oracle_grade_sha256": "7dafc41099db07fad62472ba5bbeb045006135084948a1b380e79e37e35ac9e7"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1343_P5_REDIS_FLUSH",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1343,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "6b2012c224a28f04b7f936150f345a36eeb448779198b03356b31ea0f82ed019",
+  "barrier_fault_map": {
+    "P5": "REDIS_FLUSH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "9d35423c250467a57866977c9cda7dda136df8c74a220801c3d00c74fce6e29b",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "8d7cf675ee77835af8c2fad4480f73b309ca65dc462161d1845ebe97734a9523",
+    "oracle_grade_sha256": "b4d40c8b6f0ebc8b84997a55a697611e79849e8408cb7df2eb6da9b6e6415809"
+  }
+}

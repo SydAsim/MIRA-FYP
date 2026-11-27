@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1133_P5_PROCESS_CRASH",
+  "system_arm": "B3",
+  "profile_name": "Integrated Playout Tracking Baseline",
+  "seed": 1133,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "66b1655a5b6557ac23341a47ab07339cc5290034b37c9813af9d1579e1eaf291",
+  "barrier_fault_map": {
+    "P5": "PROCESS_CRASH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "bb60cd7e97bc4455fec135872ba980616eff9d261be2867f356958eb9c4d6cc0",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "50d5c2932c20b000a3349e8dc896c36e655fec3f4185e1cfde57f3786fc07fdd",
+    "oracle_grade_sha256": "0dea32223f32a7128747845d6cc925f4461c9c76b4e3414688bafe8ec662bff8"
+  }
+}

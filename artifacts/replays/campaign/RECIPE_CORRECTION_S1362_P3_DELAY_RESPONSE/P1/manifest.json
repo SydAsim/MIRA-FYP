@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1362_P3_DELAY_RESPONSE",
+  "system_arm": "P1",
+  "profile_name": "Commit-Aware Core Protocol",
+  "seed": 1362,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "f1e542dc6d513f7086ee8483664487888c031d69b048e7b194a675cbc65a7913",
+  "barrier_fault_map": {
+    "P3": "DELAY_RESPONSE"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "4e5085dbd659143063da2b9f7ff5fb45fdc021eaedab958536bc2c8e98fcb2fc",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "143b903eced530a73733688c1de4c6bbf12aa7c9c373e09d146a9a511c3dbb4c",
+    "oracle_grade_sha256": "c933b5b1b4e6c4f464ffaf7c81ee830128eebf093bc134c73c1e48b8e139c641"
+  }
+}

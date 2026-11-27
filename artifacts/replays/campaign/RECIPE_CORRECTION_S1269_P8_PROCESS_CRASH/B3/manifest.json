@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1269_P8_PROCESS_CRASH",
+  "system_arm": "B3",
+  "profile_name": "Integrated Playout Tracking Baseline",
+  "seed": 1269,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "3d7ec80394997d24e593ea198462eff987977d63b2e61cdae8883b0cbf733133",
+  "barrier_fault_map": {
+    "P8": "PROCESS_CRASH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "495bd0db1a40d05f6a4f0130e49bc8bbebb44392822d57c07370bd54fedfc069",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "5a2223c39aa9c909cb26721b527183e040a046ee12d7f1510e8da85b7a168a22",
+    "oracle_grade_sha256": "22ca29fcfe1870939ea2450401f57d74a90549eb4f504148ce7abbe5f210f116"
+  }
+}

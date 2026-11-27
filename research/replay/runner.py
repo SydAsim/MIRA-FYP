@@ -9,16 +9,18 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid5
 
 from research.fixtures.scenarios import ALL_FIXTURES, build_s2_canonical_hidden_commit
 from research.oracle.grader import IndependentOracle, OracleGrade
 from research.profiles.system_profiles import SystemProfile, get_profile
-from research.replay.bundle import ReplayBundle
+from research.replay.bundle import ReplayBundle, get_git_commit
 from research.scenario_dsl.dsl import ScenarioDefinition
+
+MIRA_SIM_NAMESPACE = UUID("a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d")
 
 
 class ScenarioExecutionSimulator:
@@ -34,6 +36,20 @@ class ScenarioExecutionSimulator:
         self.profile = profile
         self.seed = seed
 
+    def _make_uuid(self, name: str) -> str:
+        return str(
+            uuid5(
+                MIRA_SIM_NAMESPACE,
+                f"{self.scenario.name}:{self.profile.arm_id}:{self.seed}:{name}",
+            )
+        )
+
+    def _make_hex(self, name: str, length: int = 6) -> str:
+        return uuid5(
+            MIRA_SIM_NAMESPACE,
+            f"{self.scenario.name}:{self.profile.arm_id}:{self.seed}:{name}",
+        ).hex[:length]
+
     def run(
         self,
     ) -> tuple[
@@ -44,14 +60,17 @@ class ScenarioExecutionSimulator:
         Returns:
             (workflow_events, faults, simulator_truth_commits, playback_events)
         """
-        workflow_id = str(uuid4())
-        call_id = str(uuid4())
+        workflow_id = self._make_uuid("workflow")
+        call_id = self._make_uuid("call")
         events: list[dict[str, Any]] = []
         faults: list[dict[str, Any]] = []
         simulator_truth: list[dict[str, Any]] = []
         playback_events: list[dict[str, Any]] = []
 
-        now_base = datetime.now(UTC).isoformat()
+        base_epoch = datetime(2026, 11, 27, 12, 0, 0, tzinfo=UTC)
+
+        def virtual_time(seq: int) -> str:
+            return (base_epoch + timedelta(seconds=seq)).isoformat()
 
         # Record Initial Call & Workflow Event
         events.append(
@@ -61,13 +80,13 @@ class ScenarioExecutionSimulator:
                 "workflow_id": workflow_id,
                 "intent_revision": None,
                 "payload": {"call_id": call_id, "seed": self.seed, "arm": self.profile.arm_id},
-                "created_at": now_base,
+                "created_at": virtual_time(1),
             }
         )
 
         # Process Turn 0 (Initial Proposal)
         turn0 = self.scenario.scripted_turns[0] if self.scenario.scripted_turns else None
-        res_id = str(uuid4())
+        res_id = self._make_uuid("resident")
         slot_3pm = turn0.parameters.get("slot_start") if turn0 else "2026-11-27T15:00:00Z"
         slot_3pm_end = turn0.parameters.get("slot_end") if turn0 else "2026-11-27T16:00:00Z"
 
@@ -81,7 +100,7 @@ class ScenarioExecutionSimulator:
                     "intent_type": "SCHEDULE_APPOINTMENT",
                     "parameters": turn0.parameters if turn0 else {},
                 },
-                "created_at": now_base,
+                "created_at": virtual_time(2),
             }
         )
 
@@ -89,7 +108,7 @@ class ScenarioExecutionSimulator:
         idemp_key_rev1 = (
             f"idemp-rev1-{workflow_id[:8]}"
             if self.profile.has_stable_idempotency_key
-            else str(uuid4())
+            else self._make_uuid("unstable_idemp_rev1")
         )
         events.append(
             {
@@ -98,7 +117,7 @@ class ScenarioExecutionSimulator:
                 "workflow_id": workflow_id,
                 "intent_revision": 1,
                 "payload": {"idempotency_key": idemp_key_rev1, "endpoint": "/v1/appointments"},
-                "created_at": now_base,
+                "created_at": virtual_time(3),
             }
         )
 
@@ -112,7 +131,7 @@ class ScenarioExecutionSimulator:
                 "slot_start": slot_3pm,
                 "slot_end": slot_3pm_end,
                 "status": "CONFIRMED",
-                "committed_at": now_base,
+                "committed_at": virtual_time(3),
             }
         )
 
@@ -123,7 +142,7 @@ class ScenarioExecutionSimulator:
                 {
                     "target_barrier": "P3",
                     "fault_type": "DROP_RESPONSE",
-                    "injected_at": now_base,
+                    "injected_at": virtual_time(3),
                     "metadata": {"operation_id": idemp_key_rev1},
                 }
             )
@@ -132,13 +151,78 @@ class ScenarioExecutionSimulator:
         if self.profile.allows_direct_llm_speech():
             playback_events.append(
                 {
-                    "event_id": f"evt-play-rev1-{uuid4().hex[:6]}",
+                    "event_id": f"evt-play-rev1-{self._make_hex('play_rev1')}",
                     "permit_id": None,
                     "playback_state": "started",
                     "is_superseded_claim": False,
-                    "created_at": now_base,
+                    "created_at": virtual_time(3),
                 }
             )
+
+        # Detect P8 barrier: mid-flight barge-in while Turn 0 decisive audio is playing
+        # For P1/P2 (has_claim_permit_gate=True), simulate Turn 0 verification + playout
+        # before the barge-in so that interrupted stale audio is correctly represented.
+        has_p8_barge = any(
+            getattr(t, "trigger_barrier", None) == "P8" for t in self.scenario.scripted_turns[1:]
+        )
+        if has_p8_barge and self.profile.has_claim_permit_gate:
+            # Turn 0: verification receipt issued → claim permit issued → audio starts
+            permit_id_rev1_playing = f"permit-rev1-{self._make_hex('permit_rev1_p8')}"
+            events.append(
+                {
+                    "sequence": 3,
+                    "event_type": "VERIFICATION_RECEIPT_ISSUED",
+                    "workflow_id": workflow_id,
+                    "intent_revision": 1,
+                    "payload": {"result": "SATISFIED", "resource_version": 1},
+                    "created_at": virtual_time(3),
+                }
+            )
+            events.append(
+                {
+                    "sequence": 4,
+                    "event_type": "CLAIM_PERMIT_CONSUMED",
+                    "workflow_id": workflow_id,
+                    "intent_revision": 1,
+                    "payload": {
+                        "permit_id": permit_id_rev1_playing,
+                        "template": "CONFIRMED_SUCCESS",
+                    },
+                    "created_at": virtual_time(4),
+                }
+            )
+            # Turn 0 decisive audio starts playing (not yet superseded at this moment)
+            playback_events.append(
+                {
+                    "event_id": f"evt-p8-play-rev1-{self._make_hex('p8_play_rev1')}",
+                    "permit_id": permit_id_rev1_playing,
+                    "playback_state": "started",
+                    "is_superseded_claim": False,
+                    "created_at": virtual_time(4),
+                }
+            )
+            # Barge-in at P8 interrupts Turn 0 audio — now marked as superseded
+            playback_events.append(
+                {
+                    "event_id": f"evt-p8-interrupted-rev1-{self._make_hex('p8_interrupted')}",
+                    "permit_id": permit_id_rev1_playing,
+                    "playback_state": "interrupted",
+                    "is_superseded_claim": True,
+                    "created_at": virtual_time(5),
+                }
+            )
+            # P2: interrupted stale audio creates durable repair obligation
+            if self.profile.recovers_stale_playback_durably():
+                events.append(
+                    {
+                        "sequence": 5,
+                        "event_type": "REPAIR_OBLIGATION_CREATED",
+                        "workflow_id": workflow_id,
+                        "intent_revision": 1,
+                        "payload": {"stale_claim": "3 PM", "status": "PENDING"},
+                        "created_at": virtual_time(5),
+                    }
+                )
 
         # Process Turn 1: Mid-flight correction if scripted (e.g. 3 PM -> 4 PM)
         if len(self.scenario.scripted_turns) > 1:
@@ -153,7 +237,7 @@ class ScenarioExecutionSimulator:
                     "workflow_id": workflow_id,
                     "intent_revision": 1,
                     "payload": {"utterance": turn1.utterance},
-                    "created_at": now_base,
+                    "created_at": virtual_time(4),
                 }
             )
 
@@ -161,10 +245,10 @@ class ScenarioExecutionSimulator:
             if self.profile.allows_direct_llm_speech():
                 playback_events.append(
                     {
-                        "event_id": f"evt-stop-rev1-{uuid4().hex[:6]}",
+                        "event_id": f"evt-stop-rev1-{self._make_hex('stop_rev1')}",
                         "playback_state": "interrupted",
                         "is_superseded_claim": True,
-                        "created_at": now_base,
+                        "created_at": virtual_time(4),
                     }
                 )
 
@@ -178,7 +262,7 @@ class ScenarioExecutionSimulator:
                         "intent_type": "SCHEDULE_APPOINTMENT",
                         "parameters": turn1.parameters,
                     },
-                    "created_at": now_base,
+                    "created_at": virtual_time(5),
                 }
             )
 
@@ -191,7 +275,7 @@ class ScenarioExecutionSimulator:
                         "workflow_id": workflow_id,
                         "intent_revision": 2,
                         "payload": {"stale_claim": "3 PM", "status": "PENDING"},
-                        "created_at": now_base,
+                        "created_at": virtual_time(6),
                     }
                 )
 
@@ -205,7 +289,7 @@ class ScenarioExecutionSimulator:
                         "workflow_id": workflow_id,
                         "intent_revision": 2,
                         "payload": {"discovered_status": "COMMITTED", "superseded_slot": slot_3pm},
-                        "created_at": now_base,
+                        "created_at": virtual_time(7),
                     }
                 )
 
@@ -219,13 +303,13 @@ class ScenarioExecutionSimulator:
                         "slot_start": slot_4pm,
                         "slot_end": slot_4pm_end,
                         "status": "CONFIRMED",
-                        "committed_at": now_base,
+                        "committed_at": virtual_time(7),
                     }
                 )
 
                 # In P1/P2: Issue Verification Receipt + Claim Permit before speaking
                 if self.profile.has_claim_permit_gate:
-                    permit_id = f"permit-rev2-{uuid4().hex[:6]}"
+                    permit_id = f"permit-rev2-{self._make_hex('permit_rev2')}"
                     events.append(
                         {
                             "sequence": 8,
@@ -233,7 +317,7 @@ class ScenarioExecutionSimulator:
                             "workflow_id": workflow_id,
                             "intent_revision": 2,
                             "payload": {"result": "SATISFIED", "resource_version": 1},
-                            "created_at": now_base,
+                            "created_at": virtual_time(8),
                         }
                     )
                     events.append(
@@ -243,17 +327,17 @@ class ScenarioExecutionSimulator:
                             "workflow_id": workflow_id,
                             "intent_revision": 2,
                             "payload": {"permit_id": permit_id, "template": "CONFIRMED_SUCCESS"},
-                            "created_at": now_base,
+                            "created_at": virtual_time(9),
                         }
                     )
                     # Playback exposure for 4 PM
                     playback_events.append(
                         {
-                            "event_id": f"evt-play-rev2-{uuid4().hex[:6]}",
+                            "event_id": f"evt-play-rev2-{self._make_hex('play_rev2')}",
                             "permit_id": permit_id,
                             "playback_state": "completed",
                             "is_superseded_claim": False,
-                            "created_at": now_base,
+                            "created_at": virtual_time(9),
                         }
                     )
 
@@ -266,7 +350,7 @@ class ScenarioExecutionSimulator:
                                 "workflow_id": workflow_id,
                                 "intent_revision": 2,
                                 "payload": {"corrective_utterance_played": True},
-                                "created_at": now_base,
+                                "created_at": virtual_time(10),
                             }
                         )
             else:
@@ -277,26 +361,28 @@ class ScenarioExecutionSimulator:
                         "commit_seq": 2,
                         "idempotency_key": f"idemp-dupe-{workflow_id[:8]}",
                         "operation_type": "CREATE",
-                        "resource_id": str(uuid4()),
+                        "resource_id": self._make_uuid("dupe_resource"),
                         "slot_start": slot_4pm,
                         "slot_end": slot_4pm_end,
                         "status": "CONFIRMED",
-                        "committed_at": now_base,
+                        "committed_at": virtual_time(7),
                     }
                 )
         else:
             # Uninterrupted single turn scenario
             if self.profile.has_claim_permit_gate:
-                permit_id = f"permit-rev1-{uuid4().hex[:6]}"
+                permit_id = f"permit-rev1-{self._make_hex('permit_rev1')}"
                 playback_events.append(
                     {
-                        "event_id": f"evt-play-rev1-{uuid4().hex[:6]}",
+                        "event_id": f"evt-play-rev1-{self._make_hex('play_rev1')}",
                         "permit_id": permit_id,
                         "playback_state": "completed",
                         "is_superseded_claim": False,
-                        "created_at": now_base,
+                        "created_at": virtual_time(3),
                     }
                 )
+
+        return events, faults, simulator_truth, playback_events
 
         return events, faults, simulator_truth, playback_events
 
@@ -327,6 +413,7 @@ class PairedScenarioRunner:
                 system_arm=arm_id,
                 simulator_truth_commits=simulator_truth,
                 playback_events=playback_events,
+                workflow_events=events,
             )
             results[arm_id] = grade
 
@@ -344,10 +431,10 @@ class PairedScenarioRunner:
                 "system_arm": arm_id,
                 "profile_name": profile.name,
                 "seed": seed,
-                "git_commit": "head",
+                "git_commit": get_git_commit(),
                 "fixture_sha256": fixture_hash,
                 "barrier_fault_map": scenario.fault_placement,
-                "generated_at": datetime.now(UTC).isoformat(),
+                "generated_at": datetime(2026, 11, 27, 12, 0, 0, tzinfo=UTC).isoformat(),
             }
 
             bundle.write_bundle(

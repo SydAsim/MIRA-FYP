@@ -1,0 +1,18 @@
+{
+  "scenario_name": "RECIPE_CORRECTION_S1303_P5_REDIS_FLUSH",
+  "system_arm": "P2",
+  "profile_name": "Full Protocol + Durable Repair",
+  "seed": 1303,
+  "git_commit": "1b1317caa8379add5f9bc5fc0818eb5d3b738a4b",
+  "fixture_sha256": "0db31e2665460b9134b8bd2c6b9793269235654dfc87781922a9e379a53e37aa",
+  "barrier_fault_map": {
+    "P5": "REDIS_FLUSH"
+  },
+  "generated_at": "2026-11-27T12:00:00+00:00",
+  "bundle_hashes": {
+    "events_sha256": "b80c035c79c58fe66911f24f17374c306b48d21a23568ccf3f6dcdc0f15e299f",
+    "faults_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "simulator_truth_sha256": "b6eb7192a0476c1c3661872a14df9d1b04e6272c1a1b9ce5e4d4760f3a4dc710",
+    "oracle_grade_sha256": "cae08014b1fb50bae9f13aa97f58d75b7cbae89064b46a3d5db01264dda854d6"
+  }
+}

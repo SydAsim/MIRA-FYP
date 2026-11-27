@@ -14,6 +14,7 @@ from domain import OutboxDestination
 
 from .errors import (
     IdempotencyConflict,
+    ProblemDetailError,
     StaleIntentRevisionConflict,
     StaleResourceVersionConflict,
 )
@@ -53,6 +54,122 @@ async def create_call(
     )
 
     return call_id, workflow_id
+
+
+async def resolve_or_create_sip_caller(
+    conn: asyncpg.Connection,
+    caller_phone: str,
+    dialed_trunk: str | None = None,
+    livekit_room: str | None = None,
+) -> tuple[UUID, UUID, UUID]:
+    """Resolve or auto-create resident from normalized phone and initialize call session + workflow.
+
+    Returns (resident_id, call_id, workflow_id).
+    """
+    if not conn.is_in_transaction():
+        raise RuntimeError(
+            "resolve_or_create_sip_caller must be executed within an active transaction block"
+        )
+
+    clean_phone = caller_phone.strip()
+    # H-01: Transaction-scoped advisory lock serializes concurrent onboarding for identical phone numbers
+    await conn.execute("SELECT pg_advisory_xact_lock(hashtext($1));", clean_phone)
+
+    resident_row = await conn.fetchrow(
+        "SELECT id, actor_id FROM residents WHERE phone = $1 LIMIT 1;",
+        clean_phone,
+    )
+
+    if resident_row:
+        resident_id = resident_row["id"]
+        actor_id = resident_row["actor_id"]
+    else:
+        # Look up or create default resident actor
+        actor_id = await conn.fetchval("SELECT id FROM actors WHERE role = 'RESIDENT' LIMIT 1;")
+        if not actor_id:
+            actor_id = await conn.fetchval(
+                """
+                INSERT INTO actors (name, role, phone)
+                VALUES ($1, 'RESIDENT', $2)
+                RETURNING id;
+                """,
+                f"Inbound Caller {clean_phone}",
+                clean_phone,
+            )
+
+        # Look up or create default property
+        property_id = await conn.fetchval("SELECT id FROM properties LIMIT 1;")
+        if not property_id:
+            property_id = await conn.fetchval(
+                """
+                INSERT INTO properties (name, address, timezone)
+                VALUES ('Default Property', '123 Main St, Peshawar', 'Asia/Karachi')
+                RETURNING id;
+                """
+            )
+
+        suffix = clean_phone[-4:] if len(clean_phone) >= 4 else clean_phone
+        resident_id = await conn.fetchval(
+            """
+            INSERT INTO residents (actor_id, first_name, last_name, phone, unit_number, access_instructions)
+            VALUES ($1, 'Inbound', $2, $3, 'SIP-1A', 'Gate access via phone verification')
+            RETURNING id;
+            """,
+            actor_id,
+            f"Caller {suffix}",
+            clean_phone,
+        )
+
+    # Fetch property_id
+    property_id = await conn.fetchval("SELECT id FROM properties LIMIT 1;")
+    room = livekit_room or f"sip-room-{clean_phone[-6:] if len(clean_phone) >= 6 else 'default'}"
+
+    # Initialize call_session and active workflow
+    call_id, workflow_id = await create_call(
+        conn=conn,
+        actor_id=actor_id,
+        resident_id=resident_id,
+        property_id=property_id,
+        livekit_room=room,
+    )
+
+    return resident_id, call_id, workflow_id
+
+
+async def record_sip_disconnect(
+    conn: asyncpg.Connection,
+    call_id: UUID,
+) -> None:
+    """Mark call_session as DISCONNECTED upon SIP or WebRTC media termination.
+
+    Invariant 12: Closing media does not close durable work. Active workflows,
+    reconciliation, and repair obligations remain active and asynchronous.
+    """
+    if not conn.is_in_transaction():
+        raise RuntimeError(
+            "record_sip_disconnect must be executed within an active transaction block"
+        )
+
+    updated_id = await conn.fetchval(
+        """
+        UPDATE call_sessions
+        SET status = 'DISCONNECTED',
+            ended_at = clock_timestamp(),
+            updated_at = clock_timestamp()
+        WHERE id = $1
+        RETURNING id;
+        """,
+        call_id,
+    )
+    if not updated_id:
+        raise ProblemDetailError(
+            status=404,
+            type_="https://mira.agent/problems/session-not-found",
+            title="Call Session Not Found",
+            detail=f"Call session {call_id} does not exist",
+            instance=f"/v1/telephony/sip-disconnect/{call_id}",
+            trace_id="trace-sip-disconnect",
+        )
 
 
 async def accept_intent_revision(
