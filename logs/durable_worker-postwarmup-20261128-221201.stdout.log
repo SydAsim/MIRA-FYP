@@ -1,0 +1,113 @@
+HTTP Request: GET http://localhost:8010/healthz "HTTP/1.1 200 OK"
+{"event": "provider_simulator_connection_warmed", "logger": "durable_worker", "level": "info", "timestamp": "2026-11-28T17:12:03.993194+00:00"}
+{"poll_interval_ms": 50.0, "provider_url": "http://localhost:8010", "event": "durable_worker_started", "logger": "durable_worker", "level": "info", "timestamp": "2026-11-28T17:12:03.993194+00:00"}
+INFO:     127.0.0.1:65208 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49681 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "2f0314df-bb60-404f-a0f7-7e5f55d30462", "job_type": "DISPATCH_OPERATION", "workflow_id": "2539d823-820d-4a09-949e-baa224dd05e1", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T17:46:36.810315+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "2f0314df-bb60-404f-a0f7-7e5f55d30462", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T17:46:37.407697+00:00"}
+{"job_id": "47e50196-611f-4446-b25c-4b67a7e6c15b", "job_type": "VERIFY_OPERATION", "workflow_id": "2539d823-820d-4a09-949e-baa224dd05e1", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T17:46:37.418981+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-2539d823-820d-4a09-949e-baa224dd05e1-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "47e50196-611f-4446-b25c-4b67a7e6c15b", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T17:46:37.635323+00:00"}
+{"job_id": "51f0d9a3-4755-4197-b676-6defb4d28fe4", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "2539d823-820d-4a09-949e-baa224dd05e1", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T17:46:37.646777+00:00"}
+{"job_id": "51f0d9a3-4755-4197-b676-6defb4d28fe4", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T17:46:37.699268+00:00"}
+{"job_id": "a8199c68-35a6-4014-b02b-96d416dd56ba", "job_type": "DISPATCH_OPERATION", "workflow_id": "aba35d6b-1866-432c-bf39-0b65b4de4839", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:38.934978+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "a8199c68-35a6-4014-b02b-96d416dd56ba", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:39.593296+00:00"}
+{"job_id": "3af14cd9-4d19-470a-a9f8-1251a2bfac54", "job_type": "VERIFY_OPERATION", "workflow_id": "aba35d6b-1866-432c-bf39-0b65b4de4839", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:39.601354+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-aba35d6b-1866-432c-bf39-0b65b4de4839-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "3af14cd9-4d19-470a-a9f8-1251a2bfac54", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:39.717109+00:00"}
+{"job_id": "8f46fbc2-3d98-4b4b-b1bd-dd7c91c45054", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "aba35d6b-1866-432c-bf39-0b65b4de4839", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:39.724870+00:00"}
+{"job_id": "8f46fbc2-3d98-4b4b-b1bd-dd7c91c45054", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:39.774962+00:00"}
+INFO:     127.0.0.1:58613 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "b2acabc7-74e4-48be-a5d6-f97dbe9b85af", "job_type": "DISPATCH_OPERATION", "workflow_id": "8c6c4ad7-bbfb-477f-97ab-b10c14996271", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:41.573067+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments/363b77cf-924d-4058-8fce-51c227917482/reschedule "HTTP/1.1 200 OK"
+{"job_id": "b2acabc7-74e4-48be-a5d6-f97dbe9b85af", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:41.717921+00:00"}
+{"job_id": "baf3811b-60f8-492d-845b-ccf51bf2c251", "job_type": "VERIFY_OPERATION", "workflow_id": "8c6c4ad7-bbfb-477f-97ab-b10c14996271", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:41.726457+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-8c6c4ad7-bbfb-477f-97ab-b10c14996271-rev1-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "baf3811b-60f8-492d-845b-ccf51bf2c251", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:41.851054+00:00"}
+{"job_id": "20615743-aa5f-4e99-b190-7ff96923d340", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "8c6c4ad7-bbfb-477f-97ab-b10c14996271", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:41.860833+00:00"}
+{"job_id": "20615743-aa5f-4e99-b190-7ff96923d340", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:37:41.925127+00:00"}
+{"job_id": "463061ef-b2ce-4997-9545-ceb3a9610183", "job_type": "DISPATCH_OPERATION", "workflow_id": "7b3394c3-b5a0-4e2f-8298-f30a9a9c69b3", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:39.281308+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55869 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "463061ef-b2ce-4997-9545-ceb3a9610183", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:39.581498+00:00"}
+{"job_id": "9632fccb-75e2-44ef-87c6-007ba87e52c4", "job_type": "VERIFY_OPERATION", "workflow_id": "7b3394c3-b5a0-4e2f-8298-f30a9a9c69b3", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:39.586605+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-7b3394c3-b5a0-4e2f-8298-f30a9a9c69b3-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "9632fccb-75e2-44ef-87c6-007ba87e52c4", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:39.624544+00:00"}
+{"job_id": "935a6c6f-09e5-42af-8247-877ffd2a7f7a", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "7b3394c3-b5a0-4e2f-8298-f30a9a9c69b3", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:39.628418+00:00"}
+{"job_id": "935a6c6f-09e5-42af-8247-877ffd2a7f7a", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:39.642395+00:00"}
+{"job_id": "bc12a81b-9af8-4273-93ca-eb7f994a7294", "job_type": "DISPATCH_OPERATION", "workflow_id": "7b3394c3-b5a0-4e2f-8298-f30a9a9c69b3", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.039155+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "bc12a81b-9af8-4273-93ca-eb7f994a7294", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.063749+00:00"}
+{"job_id": "41b1cfe6-90ea-4abf-ac95-28fef8463d27", "job_type": "VERIFY_OPERATION", "workflow_id": "7b3394c3-b5a0-4e2f-8298-f30a9a9c69b3", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.066976+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-7b3394c3-b5a0-4e2f-8298-f30a9a9c69b3-rev2-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "41b1cfe6-90ea-4abf-ac95-28fef8463d27", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.099417+00:00"}
+{"job_id": "71b57d4b-8c22-4def-b572-eaad6ab77cec", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "7b3394c3-b5a0-4e2f-8298-f30a9a9c69b3", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.103133+00:00"}
+{"job_id": "71b57d4b-8c22-4def-b572-eaad6ab77cec", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.119798+00:00"}
+{"job_id": "fba4fd2f-e69f-4ff3-9195-e478ccb9e6be", "job_type": "DISPATCH_OPERATION", "workflow_id": "bea5a953-882d-4716-acf4-e8476a798815", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.476825+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments/adb14c87-c9d3-466b-b0be-345ba9b6d880/reschedule "HTTP/1.1 200 OK"
+{"job_id": "fba4fd2f-e69f-4ff3-9195-e478ccb9e6be", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.499330+00:00"}
+{"job_id": "114e83d8-c2bc-442f-ba5f-7d727c5adae1", "job_type": "VERIFY_OPERATION", "workflow_id": "bea5a953-882d-4716-acf4-e8476a798815", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.503092+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-bea5a953-882d-4716-acf4-e8476a798815-rev1-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "114e83d8-c2bc-442f-ba5f-7d727c5adae1", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.523524+00:00"}
+{"job_id": "63754be0-faec-4444-a990-24f0a39372c5", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "bea5a953-882d-4716-acf4-e8476a798815", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.526524+00:00"}
+{"job_id": "63754be0-faec-4444-a990-24f0a39372c5", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:39:40.543525+00:00"}
+{"job_id": "21e7d62c-91f0-46e9-b987-fa4a9644ef20", "job_type": "DISPATCH_OPERATION", "workflow_id": "1f721d94-3d56-4574-8fab-9bd122578312", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.381605+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "21e7d62c-91f0-46e9-b987-fa4a9644ef20", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.669332+00:00"}
+{"job_id": "57244dd2-826a-430c-8c78-004a6c895719", "job_type": "VERIFY_OPERATION", "workflow_id": "1f721d94-3d56-4574-8fab-9bd122578312", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.669332+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-1f721d94-3d56-4574-8fab-9bd122578312-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "57244dd2-826a-430c-8c78-004a6c895719", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.705868+00:00"}
+{"job_id": "4340cb64-390f-49a1-9fb9-76c695cb4a90", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "1f721d94-3d56-4574-8fab-9bd122578312", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.705868+00:00"}
+{"job_id": "4340cb64-390f-49a1-9fb9-76c695cb4a90", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.727247+00:00"}
+INFO:     127.0.0.1:56204 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "14196186-b150-44f6-93b5-a877a8a1786d", "job_type": "DISPATCH_OPERATION", "workflow_id": "1f721d94-3d56-4574-8fab-9bd122578312", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.964454+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "14196186-b150-44f6-93b5-a877a8a1786d", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.990681+00:00"}
+{"job_id": "9d109c78-65f0-47d9-986d-6c6786e6d2d3", "job_type": "VERIFY_OPERATION", "workflow_id": "1f721d94-3d56-4574-8fab-9bd122578312", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:29.993031+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-1f721d94-3d56-4574-8fab-9bd122578312-rev2-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "9d109c78-65f0-47d9-986d-6c6786e6d2d3", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.019933+00:00"}
+{"job_id": "e702e7f7-5fb2-4c68-8c2a-82bbcf59eb02", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "1f721d94-3d56-4574-8fab-9bd122578312", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.025365+00:00"}
+{"job_id": "e702e7f7-5fb2-4c68-8c2a-82bbcf59eb02", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.037624+00:00"}
+{"job_id": "34f97926-9800-46dc-a24e-8ffe2b9b3f93", "job_type": "DISPATCH_OPERATION", "workflow_id": "f7012b86-c034-4cf3-9826-bcd913a2ff94", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.432781+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments/20be5489-559c-4cdc-8e1b-8f216708e331/reschedule "HTTP/1.1 200 OK"
+{"job_id": "34f97926-9800-46dc-a24e-8ffe2b9b3f93", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.463677+00:00"}
+{"job_id": "152f97c8-20ec-441c-b4e3-989af07ece0b", "job_type": "VERIFY_OPERATION", "workflow_id": "f7012b86-c034-4cf3-9826-bcd913a2ff94", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.466690+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-f7012b86-c034-4cf3-9826-bcd913a2ff94-rev1-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "152f97c8-20ec-441c-b4e3-989af07ece0b", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.490972+00:00"}
+{"job_id": "17ab2d17-0e8f-411c-8d8c-b75e28e145f4", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "f7012b86-c034-4cf3-9826-bcd913a2ff94", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.495493+00:00"}
+{"job_id": "17ab2d17-0e8f-411c-8d8c-b75e28e145f4", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:30.505822+00:00"}
+{"job_id": "9e59ffa4-3c76-4699-94ad-13e0e9030b00", "job_type": "DISPATCH_OPERATION", "workflow_id": "83cdde90-3630-41f4-b3bd-8bc2d220fa82", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.047886+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "9e59ffa4-3c76-4699-94ad-13e0e9030b00", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.314892+00:00"}
+{"job_id": "1bfcaad4-0541-4fcc-a7e7-92d2c2c999ba", "job_type": "DISPATCH_OPERATION", "workflow_id": "13d42c9a-e3e5-4527-8b9c-8f34c40fb284", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.317582+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "1bfcaad4-0541-4fcc-a7e7-92d2c2c999ba", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.342655+00:00"}
+{"job_id": "be636802-843e-4f0c-97eb-dc209b4a2390", "job_type": "VERIFY_OPERATION", "workflow_id": "83cdde90-3630-41f4-b3bd-8bc2d220fa82", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.345435+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-83cdde90-3630-41f4-b3bd-8bc2d220fa82-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "be636802-843e-4f0c-97eb-dc209b4a2390", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.372569+00:00"}
+{"job_id": "d56e8944-0af4-4ff9-992d-248d9c27281b", "job_type": "VERIFY_OPERATION", "workflow_id": "13d42c9a-e3e5-4527-8b9c-8f34c40fb284", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.372569+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-13d42c9a-e3e5-4527-8b9c-8f34c40fb284-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "d56e8944-0af4-4ff9-992d-248d9c27281b", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.399134+00:00"}
+{"job_id": "4c3d1a25-9b93-4a30-b34b-589e3c2b3c76", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "83cdde90-3630-41f4-b3bd-8bc2d220fa82", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.399134+00:00"}
+{"job_id": "4c3d1a25-9b93-4a30-b34b-589e3c2b3c76", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.414804+00:00"}
+{"job_id": "e952fcbb-73c3-4045-a216-b90b3966084b", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "13d42c9a-e3e5-4527-8b9c-8f34c40fb284", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.414804+00:00"}
+{"job_id": "e952fcbb-73c3-4045-a216-b90b3966084b", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:58.426664+00:00"}
+INFO:     127.0.0.1:50394 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "e4bd1e15-602f-4e42-82fe-733101cf9cb6", "job_type": "DISPATCH_OPERATION", "workflow_id": "13d42c9a-e3e5-4527-8b9c-8f34c40fb284", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.072577+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "e4bd1e15-602f-4e42-82fe-733101cf9cb6", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.106126+00:00"}
+{"job_id": "93c2f5e1-5b45-4546-b129-cad17391567d", "job_type": "VERIFY_OPERATION", "workflow_id": "13d42c9a-e3e5-4527-8b9c-8f34c40fb284", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.110139+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-13d42c9a-e3e5-4527-8b9c-8f34c40fb284-rev2-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "93c2f5e1-5b45-4546-b129-cad17391567d", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.138251+00:00"}
+{"job_id": "a026f8b1-185a-45ff-97d1-d43caac26d44", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "13d42c9a-e3e5-4527-8b9c-8f34c40fb284", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.140632+00:00"}
+{"job_id": "a026f8b1-185a-45ff-97d1-d43caac26d44", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.150729+00:00"}
+{"job_id": "3bc03f22-2937-4f57-9ab5-1ea6f2a975fa", "job_type": "DISPATCH_OPERATION", "workflow_id": "001f7d91-25c8-4732-99db-dedd84e4e5ab", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.562521+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments/d8fc757b-2d24-4855-ab20-cbee49c2771d/reschedule "HTTP/1.1 200 OK"
+{"job_id": "3bc03f22-2937-4f57-9ab5-1ea6f2a975fa", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.587334+00:00"}
+{"job_id": "5fe3fcdd-cea2-4ce8-800c-8def6348430f", "job_type": "VERIFY_OPERATION", "workflow_id": "001f7d91-25c8-4732-99db-dedd84e4e5ab", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.590537+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-001f7d91-25c8-4732-99db-dedd84e4e5ab-rev1-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "5fe3fcdd-cea2-4ce8-800c-8def6348430f", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.611672+00:00"}
+{"job_id": "46a3e325-98e9-413f-8848-d67137909938", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "001f7d91-25c8-4732-99db-dedd84e4e5ab", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.615048+00:00"}
+{"job_id": "46a3e325-98e9-413f-8848-d67137909938", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:41:59.627830+00:00"}

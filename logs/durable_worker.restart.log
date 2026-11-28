@@ -1,0 +1,876 @@
+{"poll_interval_ms": 50.0, "provider_url": "http://localhost:8010", "event": "durable_worker_started", "logger": "durable_worker", "level": "info", "timestamp": "2026-11-27T20:53:01.358557+00:00"}
+INFO:     127.0.0.1:58748 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "b9a013c1-8ca7-4976-929c-74618d0a17bf", "job_type": "DISPATCH_OPERATION", "workflow_id": "fe650238-3946-4f38-97dc-53bef30c0c08", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:54:24.962274+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "b9a013c1-8ca7-4976-929c-74618d0a17bf", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:54:25.629418+00:00"}
+{"job_id": "179916a8-ad73-4337-b633-2a0c040f5c3b", "job_type": "VERIFY_OPERATION", "workflow_id": "fe650238-3946-4f38-97dc-53bef30c0c08", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:54:25.638986+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-fe650238-3946-4f38-97dc-53bef30c0c08-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "179916a8-ad73-4337-b633-2a0c040f5c3b", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:54:25.894977+00:00"}
+{"job_id": "79abb22f-1c72-48ac-a3bd-df589fa804b7", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "fe650238-3946-4f38-97dc-53bef30c0c08", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:54:25.912469+00:00"}
+{"job_id": "79abb22f-1c72-48ac-a3bd-df589fa804b7", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:54:26.015711+00:00"}
+INFO:     127.0.0.1:57805 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "56140dc3-b5f8-45b4-8c6b-33ae55d9529f", "job_type": "DISPATCH_OPERATION", "workflow_id": "b94a31ad-ec0e-4e77-be7d-4e5d3f031c75", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:41.071412+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "56140dc3-b5f8-45b4-8c6b-33ae55d9529f", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:41.577641+00:00"}
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "job_type": "VERIFY_OPERATION", "workflow_id": "b94a31ad-ec0e-4e77-be7d-4e5d3f031c75", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:41.589453+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-b94a31ad-ec0e-4e77-be7d-4e5d3f031c75-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T20:58:41.757785+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T20:58:41.774602+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:58:40.867975+00","2026-11-29 21:58:40.867975+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "job_type": "VERIFY_OPERATION", "workflow_id": "b94a31ad-ec0e-4e77-be7d-4e5d3f031c75", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:41.912341+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-b94a31ad-ec0e-4e77-be7d-4e5d3f031c75-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T20:58:42.019164+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T20:58:42.025403+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:58:40.867975+00","2026-11-29 21:58:40.867975+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+{"job_id": "4411cbda-c8ef-4a17-beeb-e5df5fe1322f", "job_type": "DISPATCH_OPERATION", "workflow_id": "29fdfea6-8eee-4d9a-b11a-194fcb945c36", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.089205+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "4411cbda-c8ef-4a17-beeb-e5df5fe1322f", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.223024+00:00"}
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "job_type": "VERIFY_OPERATION", "workflow_id": "b94a31ad-ec0e-4e77-be7d-4e5d3f031c75", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.229512+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-b94a31ad-ec0e-4e77-be7d-4e5d3f031c75-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T20:58:42.329418+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T20:58:42.339340+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:58:40.867975+00","2026-11-29 21:58:40.867975+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+{"job_id": "5d6710c9-f384-426e-976b-3cc7622b1e48", "job_type": "VERIFY_OPERATION", "workflow_id": "29fdfea6-8eee-4d9a-b11a-194fcb945c36", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.409408+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-29fdfea6-8eee-4d9a-b11a-194fcb945c36-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "5d6710c9-f384-426e-976b-3cc7622b1e48", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.592249+00:00"}
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "job_type": "VERIFY_OPERATION", "workflow_id": "b94a31ad-ec0e-4e77-be7d-4e5d3f031c75", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.597579+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-b94a31ad-ec0e-4e77-be7d-4e5d3f031c75-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T20:58:42.672597+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T20:58:42.677224+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:58:40.867975+00","2026-11-29 21:58:40.867975+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+{"job_id": "b64f46c8-52b4-425e-a330-a1978128af34", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "29fdfea6-8eee-4d9a-b11a-194fcb945c36", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.737994+00:00"}
+{"job_id": "b64f46c8-52b4-425e-a330-a1978128af34", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.769167+00:00"}
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "job_type": "VERIFY_OPERATION", "workflow_id": "b94a31ad-ec0e-4e77-be7d-4e5d3f031c75", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T20:58:42.829367+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-b94a31ad-ec0e-4e77-be7d-4e5d3f031c75-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "87eedf30-1a40-43a5-bdc0-14b45998d5f8", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T20:58:42.914269+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T20:58:42.922666+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:58:40.867975+00\",\"2026-11-29 21:58:40.867975+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:58:40.867975+00","2026-11-29 21:58:40.867975+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+INFO:     127.0.0.1:58494 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "6593752d-3789-45da-a958-fbc814ddc819", "job_type": "DISPATCH_OPERATION", "workflow_id": "4d283b61-4c28-465d-976a-a46f6902ebc9", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:00.638963+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "6593752d-3789-45da-a958-fbc814ddc819", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.042570+00:00"}
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "job_type": "VERIFY_OPERATION", "workflow_id": "4d283b61-4c28-465d-976a-a46f6902ebc9", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.050678+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-4d283b61-4c28-465d-976a-a46f6902ebc9-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T21:00:01.139210+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:00:01.146288+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 21:00:00.466372+00","2026-11-29 22:00:00.466372+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+{"job_id": "54122913-d37e-4f89-ae75-07f5291e5f1f", "job_type": "DISPATCH_OPERATION", "workflow_id": "0e204dd6-1ed8-4d2f-a447-9ad82386ac43", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.277651+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "54122913-d37e-4f89-ae75-07f5291e5f1f", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.392015+00:00"}
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "job_type": "VERIFY_OPERATION", "workflow_id": "4d283b61-4c28-465d-976a-a46f6902ebc9", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.399319+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-4d283b61-4c28-465d-976a-a46f6902ebc9-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T21:00:01.498311+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:00:01.505898+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 21:00:00.466372+00","2026-11-29 22:00:00.466372+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+{"job_id": "68594bee-8d66-4f98-972d-aa21a845406d", "job_type": "VERIFY_OPERATION", "workflow_id": "0e204dd6-1ed8-4d2f-a447-9ad82386ac43", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.567024+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-0e204dd6-1ed8-4d2f-a447-9ad82386ac43-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "68594bee-8d66-4f98-972d-aa21a845406d", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.705249+00:00"}
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "job_type": "VERIFY_OPERATION", "workflow_id": "4d283b61-4c28-465d-976a-a46f6902ebc9", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.709613+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-4d283b61-4c28-465d-976a-a46f6902ebc9-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T21:00:01.820710+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:00:01.829986+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 21:00:00.466372+00","2026-11-29 22:00:00.466372+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+{"job_id": "65031f17-2bd1-486c-a281-b081abbdde12", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "0e204dd6-1ed8-4d2f-a447-9ad82386ac43", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:01.905903+00:00"}
+{"job_id": "65031f17-2bd1-486c-a281-b081abbdde12", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:02.001761+00:00"}
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "job_type": "VERIFY_OPERATION", "workflow_id": "4d283b61-4c28-465d-976a-a46f6902ebc9", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:02.007312+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-4d283b61-4c28-465d-976a-a46f6902ebc9-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T21:00:02.109793+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:00:02.119398+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 21:00:00.466372+00","2026-11-29 22:00:00.466372+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "job_type": "VERIFY_OPERATION", "workflow_id": "4d283b61-4c28-465d-976a-a46f6902ebc9", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-27T21:00:02.239754+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-4d283b61-4c28-465d-976a-a46f6902ebc9-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "202da07b-3e96-4338-b8d0-8e81f07eae51", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-27T21:00:02.327118+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:00:02.354969+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 979, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 21:00:00.466372+00\",\"2026-11-29 22:00:00.466372+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 20:24:52.451077+00\",\"2026-11-29 21:24:52.451077+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 979, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 21:00:00.466372+00","2026-11-29 22:00:00.466372+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 20:24:52.451077+00","2026-11-29 21:24:52.451077+00")).
+INFO:     127.0.0.1:55442 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52955 - "GET /healthz HTTP/1.1" 200 OK
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.001049+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 43, in _run_worker\n    job = await lease_next_job(conn, lease_owner)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\leasing.py\", line 15, in lease_next_job\n    row = await conn.fetchrow(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 775, in fetchrow\n    data = await self._execute(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\n  File \"asyncpg/protocol/protocol.pyx\", line 183, in asyncpg.protocol.protocol.BaseProtocol.bind_execute\n  File \"asyncpg/protocol/coreproto.pyx\", line 1022, in asyncpg.protocol.protocol.CoreProtocol._bind_execute\n  File \"asyncpg/protocol/coreproto.pyx\", line 875, in asyncpg.protocol.protocol.CoreProtocol._set_state\nasyncpg.exceptions._base.InternalClientError: cannot switch to state 12; another operation (2) is in progress"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 43, in _run_worker
+    job = await lease_next_job(conn, lease_owner)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\leasing.py", line 15, in lease_next_job
+    row = await conn.fetchrow(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 775, in fetchrow
+    data = await self._execute(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+  File "asyncpg/protocol/protocol.pyx", line 183, in asyncpg.protocol.protocol.BaseProtocol.bind_execute
+  File "asyncpg/protocol/coreproto.pyx", line 1022, in asyncpg.protocol.protocol.CoreProtocol._bind_execute
+  File "asyncpg/protocol/coreproto.pyx", line 875, in asyncpg.protocol.protocol.CoreProtocol._set_state
+asyncpg.exceptions._base.InternalClientError: cannot switch to state 12; another operation (2) is in progress
+Failed to restore the pool connection floor; retrying
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 564, in _maintain_min_size
+    await holder.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.CannotConnectNowError: the database system is shutting down
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.160061+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.234723+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.307372+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.357027+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.440889+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.603523+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.676180+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.753598+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:24.847933+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+Failed to restore the pool connection floor; retrying
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 564, in _maintain_min_size
+    await holder.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:29.024978+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1004, in _create_ssl_connection\n    do_ssl_upgrade = await pr.on_data\n                     ^^^^^^^^^^^^^^^^\nConnectionError: unexpected connection_lost() call"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+Failed to restore the pool connection floor; retrying
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 462, in finish_socket_func
+    return ov.getresult()
+           ^^^^^^^^^^^^^^
+OSError: [WinError 64] The specified network name is no longer available
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 564, in _maintain_min_size
+    await holder.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 286, in _loop_reading
+    length = fut.result()
+             ^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 803, in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 466, in finish_socket_func
+    raise ConnectionResetError(*exc.args)
+ConnectionResetError: [WinError 64] The specified network name is no longer available
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-27T21:41:33.154463+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 42, in _run_worker\n    async with pool.acquire() as conn:\n               ^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1182, in __aenter__\n    self.connection = await self.pool._acquire(self.timeout)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 1014, in _acquire\n    return await _acquire_impl()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 998, in _acquire_impl\n    proxy = await ch.acquire()  # type: PoolConnectionProxy\n            ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 189, in acquire\n    await self.connect()\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 172, in connect\n    con = await self._pool._get_new_connection()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\pool.py\", line 655, in _get_new_connection\n    con = await self._connect(\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2498, in connect\n    return await connect_utils._connect(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1307, in _connect\n    raise last_error or exceptions.TargetServerAttributeNotMatched(\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1278, in _connect\n    conn = await _connect_addr(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1092, in _connect_addr\n    return await __connect_addr(params, True, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 1162, in __connect_addr\n    tr, pr = await connector\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connect_utils.py\", line 996, in _create_ssl_connection\n    tr, pr = await loop.create_connection(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\base_events.py\", line 1137, in create_connection\n    raise exceptions[0]\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\base_events.py\", line 1107, in create_connection\n    sock = await self._connect_sock(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\base_events.py\", line 1010, in _connect_sock\n    await self.sock_connect(sock, address)\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\proactor_events.py\", line 729, in sock_connect\n    return await self._proactor.connect(sock, address)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\windows_events.py\", line 803, in _poll\n    value = callback(transferred, key, ov)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\windows_events.py\", line 599, in finish_connect\n    ov.getresult()\nConnectionRefusedError: [WinError 1225] The remote computer refused the network connection"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 42, in _run_worker
+    async with pool.acquire() as conn:
+               ^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 189, in acquire
+    await self.connect()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connect_utils.py", line 996, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1137, in create_connection
+    raise exceptions[0]
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1107, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1010, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 729, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 803, in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 599, in finish_connect
+    ov.getresult()
+ConnectionRefusedError: [WinError 1225] The remote computer refused the network connection

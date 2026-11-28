@@ -163,6 +163,16 @@ def test_deterministic_speech_templates_and_classifier() -> None:
         render_speech_template(SpeechTemplateId.UNKNOWN_V1)
         == "I cannot yet determine whether the earlier request completed. I am continuing to check."
     )
+    assert render_speech_template(SpeechTemplateId.PROGRESS_UR_V1).startswith("جی،")
+    assert render_speech_template(SpeechTemplateId.PROGRESS_ROMAN_UR_V1).startswith("Ji,")
+    assert (
+        render_speech_template(SpeechTemplateId.CANCELLED_UR_V1)
+        == "آپ کی اپائنٹمنٹ منسوخ ہو گئی ہے۔"
+    )
+    assert (
+        render_speech_template(SpeechTemplateId.CANCELLED_ROMAN_UR_V1)
+        == "Aap ki appointment cancel ho gayi hai."
+    )
     assert (
         render_speech_template(
             SpeechTemplateId.SATISFIED_V1,

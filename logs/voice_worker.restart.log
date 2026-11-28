@@ -1,0 +1,1040 @@
+2026-11-28 01:53:19 [info     ] background_health_server_started port=8001
+{"port": 8001, "agent_name": "mira-voice-receptionist", "event": "voice_worker_starting", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T20:53:19.418069+00:00"}
+dev mode is deprecated and will be removed in a future release; use `lk agent dev` instead (https://docs.livekit.io/reference/developer-tools/livekit-cli/#setup)
+in-process auto-reload has been removed from the Python CLI; use `lk agent dev` for hot-reload
+Using proactor: IocpProactor
+2026-11-28 01:53:19,559 - [36mDEBUG[0m asyncio - Using proactor: IocpProactor [90m[0m
+no system trust store found, setting SSL_CERT_FILE to the certifi bundle
+2026-11-28 01:53:19,569 - [36mDEBUG[0m livekit.agents - no system trust store found, setting SSL_CERT_FILE to the certifi bundle [90m[0m
+starting worker
+2026-11-28 01:53:19,572 - [32mINFO[0m livekit.agents - starting worker [90m{"version": "1.9.0", "rtc-version": "1.2.1"}[0m
+plugin registered
+2026-11-28 01:53:19,573 - [32mINFO[0m livekit.agents - plugin registered [90m{"plugin": "livekit.plugins.google", "version": "1.9.0"}[0m
+HTTP server listening on :58799
+2026-11-28 01:53:19,579 - [32mINFO[0m livekit.agents - HTTP server listening on :58799 [90m[0m
+event loop blocked for 917ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 01:53:20,509 - [33mWARNING[0m livekit.agents - event loop blocked for 917ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.917, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.8594, "task": "worker_main_task_cli", "stack": "# loop thread sampled 89ms into the stall\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 659, in <module>\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\cli.py\", line 444, in run_app\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\_legacy.py\", line 1994, in run_app\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\main.py\", line 1126, in __call__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 809, in __call__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 1305, in main\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 332, in _main\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 1227, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 748, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 490, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\main.py\", line 1445, in wrapper\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\_legacy.py\", line 1840, in dev\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\cli.py\", line 379, in _run_worker\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\cli.py\", line 359, in _worker_run\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\worker.py\", line 837, in run\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\http_context.py\", line 61, in _create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\http_context.py\", line 67, in _ssl_context_for\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+registered worker
+2026-11-28 01:53:20,950 - [32mINFO[0m livekit.agents - registered worker [90m{"agent_name": "mira-voice-receptionist", "deployment": "", "id": "AW_eUJFPzGJp3cX", "url": "wss://mira-xelv4t1y.livekit.cloud", "region": "UAE", "protocol": 19}[0m
+received job request
+2026-11-28 02:10:41,729 - [32mINFO[0m livekit.agents - received job request [90m{"job_id": "AJ_zMKmH7Jz4r6q", "dispatch_id": "AD_TbNZxNuSVRhQ", "room": "mira-call-_+923131935528_87Dpdy9E2qaH", "room_id": "RM_eabc4Fr62noH", "agent_name": "mira-voice-receptionist", "resuming": false, "enable_recording": true}[0m
+received assignment
+2026-11-28 02:10:41,784 - [36mDEBUG[0m livekit.agents - received assignment [90m{"agent_name": "mira-voice-receptionist", "room_id": "RM_eabc4Fr62noH", "room": "mira-call-_+923131935528_87Dpdy9E2qaH", "job_id": "AJ_zMKmH7Jz4r6q", "dispatch_id": "AD_TbNZxNuSVRhQ", "enable_recording": true}[0m
+no warmed process available for job, waiting for one to be created
+2026-11-28 02:10:41,792 - [33mWARNING[0m livekit.agents - no warmed process available for job, waiting for one to be created [90m{"job_id": "AJ_zMKmH7Jz4r6q"}[0m
+initializing job runner
+2026-11-28 02:10:41,800 - [32mINFO[0m livekit.agents - initializing job runner [90m{"tid": 23944}[0m
+preloaded av
+2026-11-28 02:10:41,817 - [36mDEBUG[0m livekit.agents - preloaded av [90m{"elapsed": 0.0}[0m
+preloaded the local inference models
+2026-11-28 02:10:42,446 - [36mDEBUG[0m livekit.agents - preloaded the local inference models [90m{"elapsed": 0.629}[0m
+preloaded the livekit-rtc native library
+2026-11-28 02:10:42,464 - [36mDEBUG[0m livekit.agents - preloaded the livekit-rtc native library [90m{"elapsed": 0.016}[0m
+preloaded the openai SDK resources
+2026-11-28 02:10:42,471 - [36mDEBUG[0m livekit.agents - preloaded the openai SDK resources [90m{"elapsed": 0.004}[0m
+preloaded the livekit.agents.inference exports
+2026-11-28 02:10:47,865 - [36mDEBUG[0m livekit.agents - preloaded the livekit.agents.inference exports [90m{"elapsed": 5.397}[0m
+preloaded the httpx client
+2026-11-28 02:10:48,752 - [36mDEBUG[0m livekit.agents - preloaded the httpx client [90m{"elapsed": 0.883}[0m
+Using proactor: IocpProactor
+2026-11-28 02:10:48,758 - [36mDEBUG[0m asyncio - Using proactor: IocpProactor [90m[0m
+job runner initialized
+2026-11-28 02:10:48,760 - [32mINFO[0m livekit.agents - job runner initialized [90m{"tid": 23944, "elapsed_time": 6.95}[0m
+{"room_name": "mira-call-_+923131935528_87Dpdy9E2qaH", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:48.768818+00:00"}
+2026-11-28 02:10:48,768 - [32mINFO[0m voice_worker - {"room_name": "mira-call-_+923131935528_87Dpdy9E2qaH", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:48.768818+00:00"} [90m[0m
+{"participant_identity": "sip_+923131935528", "attributes": {"sip.callID": "SCL_i2UgdHKh959t", "sip.callTag": "as50ba9dce", "sip.hostname": "162.251.181.136", "sip.callIDFull": "4808935d646f549133e57af2225bff9c@162.251.181.136", "sip.ruleID": "SDR_mafPSQ76v8SF", "sip.callStatus": "ringing", "lk.sip.inviteTime": "1795813841374", "sip.trunkID": "PN_PPN_Y4e37jEAfubQ", "sip.trunkPhoneNumber": "14842079189", "sip.phoneNumber": "+923131935528"}, "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:49.869706+00:00"}
+2026-11-28 02:10:49,869 - [32mINFO[0m voice_worker - {"participant_identity": "sip_+923131935528", "attributes": {"sip.callID": "SCL_i2UgdHKh959t", "sip.callTag": "as50ba9dce", "sip.hostname": "162.251.181.136", "sip.callIDFull": "4808935d646f549133e57af2225bff9c@162.251.181.136", "sip.ruleID": "SDR_mafPSQ76v8SF", "sip.callStatus": "ringing", "lk.sip.inviteTime": "1795813841374", "sip.trunkID": "PN_PPN_Y4e37jEAfubQ", "sip.trunkPhoneNumber": "14842079189", "sip.phoneNumber": "+923131935528"}, "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:49.869706+00:00"} [90m[0m
+event loop blocked for 1668ms importing httpcore._exceptions at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; import it at process warm-up (prewarm) instead of on first use
+2026-11-28 02:10:51,552 - [33mWARNING[0m livekit.agents - event loop blocked for 1668ms importing httpcore._exceptions at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; import it at process warm-up (prewarm) instead of on first use [90m{"duration": 1.668, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 1.4688, "task": "job_user_entrypoint", "stack": "# loop thread sampled 1043ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 118, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context", "import": "httpcore._exceptions"}[0m
+{"session_data": {"resident_id": "dfded212-90c0-4d52-8ba1-95cb94f89851", "call_session_id": "b2ab72f5-e8b5-49f1-9f6f-602d86bd153f", "workflow_id": "c0f2a60b-e4b6-4f7c-8d0a-b9357cfe1435", "normalized_caller_phone": "+923131935528", "livekit_room": "mira-call-_+923131935528_87Dpdy9E2qaH", "resident_profile": {"name": "Inbound Caller 5528", "unit_number": "SIP-1A", "profile_complete": false}, "active_appointments": [], "status": "ACTIVE"}, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:52.107483+00:00"}
+2026-11-28 02:10:52,107 - [32mINFO[0m voice_worker - {"session_data": {"resident_id": "dfded212-90c0-4d52-8ba1-95cb94f89851", "call_session_id": "b2ab72f5-e8b5-49f1-9f6f-602d86bd153f", "workflow_id": "c0f2a60b-e4b6-4f7c-8d0a-b9357cfe1435", "normalized_caller_phone": "+923131935528", "livekit_room": "mira-call-_+923131935528_87Dpdy9E2qaH", "resident_profile": {"name": "Inbound Caller 5528", "unit_number": "SIP-1A", "profile_complete": false}, "active_appointments": [], "status": "ACTIVE"}, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:52.107483+00:00"} [90m[0m
+{"voice_adapter": "gemini_live", "gemini_model": "gemini-2.5-flash-native-audio-preview-12-2025", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:52.112373+00:00"}
+2026-11-28 02:10:52,112 - [32mINFO[0m voice_worker - {"voice_adapter": "gemini_live", "gemini_model": "gemini-2.5-flash-native-audio-preview-12-2025", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:52.112373+00:00"} [90m[0m
+{"model": "gemini-2.5-flash-native-audio-preview-12-2025", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:53.302628+00:00"}
+2026-11-28 02:10:53,302 - [32mINFO[0m voice_worker - {"model": "gemini-2.5-flash-native-audio-preview-12-2025", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:10:53.302628+00:00"} [90m[0m
+configuring session recording
+2026-11-28 02:10:53,311 - [36mDEBUG[0m livekit.agents - configuring session recording [90m[0m
+input stream attached
+2026-11-28 02:10:53,325 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream detached
+2026-11-28 02:10:53,327 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream attached
+2026-11-28 02:10:53,330 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+event loop blocked for 1214ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:10:53,332 - [33mWARNING[0m livekit.agents - event loop blocked for 1214ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 1.214, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 1.1562, "task": "job_user_entrypoint", "stack": "# loop thread sampled 1027ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 177, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+RoomIO linked to participant
+2026-11-28 02:10:53,337 - [32mINFO[0m livekit.agents - RoomIO linked to participant [90m{"lk.pii.participant_identity": "sip_+923131935528", "lk.pii.room_name": "mira-call-_+923131935528_87Dpdy9E2qaH"}[0m
+created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000210CDC70DD0>
+2026-11-28 02:10:56,885 - [36mDEBUG[0m livekit.agents - created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000210CDC70DD0> [90m[0m
+start reading stream
+2026-11-28 02:10:56,901 - [36mDEBUG[0m livekit.agents - start reading stream [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+connecting to Gemini Realtime API...
+2026-11-28 02:10:57,307 - [36mDEBUG[0m livekit.plugins.google - connecting to Gemini Realtime API... [90m[0m
+event loop blocked for 3965ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:10:57,321 - [33mWARNING[0m livekit.agents - event loop blocked for 3965ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 3.965, "threshold": 0.1, "gc_time": 0.016, "cpu_time": 3.6406, "task": "Task-50", "stack": "# loop thread sampled 1011ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_session.py\", line 2176, in _update_activity_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_session.py\", line 2144, in _update_activity\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1083, in start\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1255, in _start_session\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1306, in _start_session_impl\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 473, in session\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 550, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\client.py\", line 426, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\client.py\", line 482, in _get_api_client\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\_api_client.py\", line 1358, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\_api_client.py\", line 1687, in _ensure_httpx_ssl_ctx\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO`
+2026-11-28 02:10:57,376 - [36mDEBUG[0m livekit.agents - using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO` [90m[0m
+using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO`
+2026-11-28 02:10:57,378 - [36mDEBUG[0m livekit.agents - using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO` [90m[0m
+event loop blocked for 152ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\opentelemetry\sdk\metrics\_internal\aggregation.py", line 85, in __init__; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:10:58,350 - [33mWARNING[0m livekit.agents - event loop blocked for 152ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\opentelemetry\sdk\metrics\_internal\aggregation.py", line 85, in __init__; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.152, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.1406, "task": "gemini-realtime-session", "stack": "# loop thread sampled 89ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 1071, in _main_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\llm\\realtime.py\", line 219, in _report_connection_acquired\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\rtc\\event_emitter.py\", line 70, in emit\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 2334, in _on_metrics_collected\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\telemetry\\otel_metrics.py\", line 307, in collect_usage\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\metrics\\_internal\\instrument.py\", line 429, in record\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\instrument.py\", line 321, in record\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\measurement_consumer.py\", line 74, in consume_measurement\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\metric_reader_storage.py\", line 120, in consume_measurement\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\metric_reader_storage.py\", line 114, in _get_or_init_view_instrument_match\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\metric_reader_storage.py\", line 87, in _new_view_instrument_match\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\_view_instrument_match.py\", line 103, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\aggregation.py\", line 1284, in _create_aggregation\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\aggregation.py\", line 450, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\opentelemetry\\sdk\\metrics\\_internal\\aggregation.py\", line 85, in __init__"}[0m
+aec warmup active, disabling interruptions for 3.00s
+2026-11-28 02:11:00,177 - [36mDEBUG[0m livekit.agents - aec warmup active, disabling interruptions for 3.00s [90m[0m
+event loop blocked for 121ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 858, in read; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:11:00,322 - [33mWARNING[0m livekit.agents - event loop blocked for 121ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 858, in read; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.121, "threshold": 0.1, "gc_time": 0.016, "cpu_time": 0.125, "stack": "# loop thread sampled 105ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 858, in read"}[0m
+legacy transcription publishing disabled
+2026-11-28 02:11:00,558 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "agent-AJ_zMKmH7Jz4r6q"}[0m
+aec warmup expired, re-enabling interruptions
+2026-11-28 02:11:03,186 - [36mDEBUG[0m livekit.agents - aec warmup expired, re-enabling interruptions [90m[0m
+conversation_item_added
+2026-11-28 02:11:04,879 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Hello, thank you for calling Oakwood Residential Properties, this is MIRA. How may I help you today?"}[0m
+legacy transcription publishing disabled
+2026-11-28 02:11:09,772 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "sip_+923131935528"}[0m
+conversation_item_added
+2026-11-28 02:11:21,045 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0d39\u0d47 \u0d24\u0d3e\u0d19\u0d4d\u0d15\u0d4d\u0d2f\u0d42 \u0d2e\u0d48 \u0d28\u0d46\u0d2f\u0d3f\u0d02 \u0d08\u0d38\u0d4d \u0d06\u0d38\u0d3f\u0d02 \u0d07\u0d38\u0d4d \u0d30\u0d28\u0d3f \u0d35\u0d7a \u0d05\u0d32\u0d2c\u0d3f\u0d7e"}[0m
+conversation_item_added
+2026-11-28 02:11:21,102 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Thank you for providing your name, Asim. Available for what specifically? Are you requesting maintenance service?"}[0m
+conversation_item_added
+2026-11-28 02:11:38,994 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "I need a plumber at 3:00 p.m."}[0m
+conversation_item_added
+2026-11-28 02:11:39,441 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Sure, I can help with that. Could you please confirm your unit number and what specific maintenance issue you are facing? Also, what preferred date works for you for 3 PM?"}[0m
+conversation_item_added
+2026-11-28 02:12:07,717 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "I will make it 29 of November and I need a bid apartment number at two."}[0m
+conversation_item_added
+2026-11-28 02:12:07,753 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "I have your preferred date of November 29th at 3 PM for a plumber. Could you please clarify the exact unit number? Also, what is the specific maintenance issue?"}[0m
+conversation_item_added
+2026-11-28 02:12:17,049 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "291 and the specific issue is"}[0m
+conversation_item_added
+2026-11-28 02:12:17,098 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "And the specific"}[0m
+conversation_item_added
+2026-11-28 02:12:19,589 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "is synk is broken."}[0m
+executing tool
+2026-11-28 02:12:19,610 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "schedule_appointment", "lk.pii.arguments": "{\"maintenance_issue\": \"sink repair\", \"slot_end\": \"15:00\", \"unit_number\": \"291\", \"preferred_time\": \"3:00 PM\", \"preferred_date\": \"November 29th\", \"slot_start\": \"15:00\", \"full_name\": \"Asim\"}", "speech_id": "speech_1cb700e15315"}[0m
+tools execution completed
+2026-11-28 02:12:19,670 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_1cb700e15315"}[0m
+conversation_item_added
+2026-11-28 02:12:26,090 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "I'm checking the availability for November 29th at 3 PM for you."}[0m
+conversation_item_added
+2026-11-28 02:12:57,456 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Hello."}[0m
+conversation_item_added
+2026-11-28 02:12:57,504 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Hello Asim, I just need to confirm your full name to proceed with the booking."}[0m
+conversation_item_added
+2026-11-28 02:13:07,589 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "My name is Asim."}[0m
+conversation_item_added
+2026-11-28 02:13:07,677 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Thank you, is Asim your complete full name?"}[0m
+conversation_item_added
+2026-11-28 02:13:22,965 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0633\u06cc\u062f \u0639\u0627\u0633\u0645 \u0628\u0627\u0686\u0627"}[0m
+conversation_item_added
+2026-11-28 02:13:23,040 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Thank you for confirming your full name, Syed Asim Bacha. I am proceeding with booking a plumber for November 29th at 3:00 PM for a sink repair at unit 291."}[0m
+conversation_item_added
+2026-11-28 02:13:31,233 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Can you make it 4 pm"}[0m
+executing tool
+2026-11-28 02:13:31,244 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "reschedule_appointment", "lk.pii.arguments": "{\"preferred_time\": \"4:00 PM\", \"preferred_date\": \"November 29th\", \"slot_start\": \"16:00\"}", "speech_id": "speech_409c4820a878"}[0m
+conversation_item_added
+2026-11-28 02:13:33,222 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Certainly, I am checking the availability for 4:00 PM on November 29th."}[0m
+the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly.
+2026-11-28 02:13:33,241 - [33mWARNING[0m livekit.plugins.google - the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly. [90m[0m
+failed to generate a reply
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+2026-11-28 02:13:38,257 - [31mERROR[0m livekit.agents - failed to generate a reply [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly.
+2026-11-28 02:13:38,281 - [33mWARNING[0m livekit.plugins.google - the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly. [90m[0m
+failed to generate a reply
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+2026-11-28 02:13:43,275 - [31mERROR[0m livekit.agents - failed to generate a reply [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+tools execution completed
+2026-11-28 02:13:43,285 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_409c4820a878"}[0m
+conversation_item_added
+2026-11-28 02:13:51,319 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "I am having some trouble confirming the availability for that time. Could you please re-confirm the preferred date?"}[0m
+conversation_item_added
+2026-11-28 02:13:54,230 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "May I have the preferred date?"}[0m
+conversation_item_added
+2026-11-28 02:13:59,737 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "29 november"}[0m
+executing tool
+2026-11-28 02:13:59,755 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "reschedule_appointment", "lk.pii.arguments": "{\"slot_start\": \"16:00\", \"preferred_time\": \"4:00 PM\", \"preferred_date\": \"November 29th\"}", "speech_id": "speech_e4d78b1f5b1b"}[0m
+the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly.
+2026-11-28 02:13:59,828 - [33mWARNING[0m livekit.plugins.google - the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly. [90m[0m
+failed to generate a reply
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+2026-11-28 02:14:04,831 - [31mERROR[0m livekit.agents - failed to generate a reply [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly.
+2026-11-28 02:14:04,839 - [33mWARNING[0m livekit.plugins.google - the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly. [90m[0m
+failed to generate a reply
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+2026-11-28 02:14:09,814 - [31mERROR[0m livekit.agents - failed to generate a reply [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+tools execution completed
+2026-11-28 02:14:09,826 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_e4d78b1f5b1b"}[0m
+conversation_item_added
+2026-11-28 02:14:18,001 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "I'm checking the appointment change now. It is not confirmed yet. Could you please re-confirm the preferred date one more time?"}[0m
+conversation_item_added
+2026-11-28 02:14:21,586 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "May I have the preferred date?"}[0m
+conversation_item_added
+2026-11-28 02:14:28,784 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "29 29 november."}[0m
+executing tool
+2026-11-28 02:14:28,795 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "reschedule_appointment", "lk.pii.arguments": "{\"slot_start\": \"16:00\", \"preferred_date\": \"November 29, 2026\", \"preferred_time\": \"4:00 PM\"}", "speech_id": "speech_4962d71ceb62"}[0m
+conversation_item_added
+2026-11-28 02:14:32,268 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Thank you. I am checking the availability for November 29th at 4 PM."}[0m
+the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly.
+2026-11-28 02:14:32,292 - [33mWARNING[0m livekit.plugins.google - the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly. [90m[0m
+failed to generate a reply
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+2026-11-28 02:14:37,296 - [31mERROR[0m livekit.agents - failed to generate a reply [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly.
+2026-11-28 02:14:37,305 - [33mWARNING[0m livekit.plugins.google - the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly. [90m[0m
+failed to generate a reply
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+2026-11-28 02:14:42,326 - [31mERROR[0m livekit.agents - failed to generate a reply [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+tools execution completed
+2026-11-28 02:14:42,339 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_4962d71ceb62"}[0m
+conversation_item_added
+2026-11-28 02:14:51,825 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "I'm checking that appointment change now. It is not confirmed yet. Could you please re-confirm the preferred date?"}[0m
+conversation_item_added
+2026-11-28 02:14:55,566 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "May I have the preferred date?"}[0m
+conversation_item_added
+2026-11-28 02:14:58,093 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "29 \u0c2e\u0c47"}[0m
+Gemini Live does not support removing messages
+2026-11-28 02:14:58,153 - [33mWARNING[0m livekit.plugins.google - Gemini Live does not support removing messages [90m[0m
+conversation_item_added
+2026-11-28 02:15:03,332 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "TWENTY-NINE NOVEMBER."}[0m
+executing tool
+2026-11-28 02:15:03,347 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "reschedule_appointment", "lk.pii.arguments": "{\"preferred_date\": \"November 29, 2026\", \"preferred_time\": \"4:00 PM\", \"slot_start\": \"16:00\"}", "speech_id": "speech_bef3a92afb96"}[0m
+conversation_item_added
+2026-11-28 02:15:05,788 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Thank you. I am checking the availability for November 29th at 4 PM."}[0m
+the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly.
+2026-11-28 02:15:05,817 - [33mWARNING[0m livekit.plugins.google - the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly. [90m[0m
+failed to generate a reply
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+2026-11-28 02:15:10,823 - [31mERROR[0m livekit.agents - failed to generate a reply [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly.
+2026-11-28 02:15:10,840 - [33mWARNING[0m livekit.plugins.google - the Google Realtime API has no tool_choice='none'; tool calls emitted this turn will be rejected so the model replies directly. [90m[0m
+failed to generate a reply
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+2026-11-28 02:15:15,847 - [31mERROR[0m livekit.agents - failed to generate a reply [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\voice\agent_activity.py", line 4574, in _realtime_reply_task
+    generation_ev = await generate_reply_fut
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+livekit.agents.llm.realtime.RealtimeError: generate_reply timed out waiting for generation_created event.
+tools execution completed
+2026-11-28 02:15:15,861 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_bef3a92afb96"}[0m
+closing agent session due to participant disconnect (disable via `RoomInputOptions.close_on_disconnect=False`)
+2026-11-28 02:15:17,265 - [32mINFO[0m livekit.agents - closing agent session due to participant disconnect (disable via `RoomInputOptions.close_on_disconnect=False`) [90m{"room": "mira-call-_+923131935528_87Dpdy9E2qaH", "participant": "sip_+923131935528", "reason": "CLIENT_INITIATED"}[0m
+stream closed
+2026-11-28 02:15:17,283 - [36mDEBUG[0m livekit.agents - stream closed [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+conversation_item_added
+2026-11-28 02:15:17,314 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "I"}[0m
+input stream detached
+2026-11-28 02:15:17,342 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": "sip_+923131935528", "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+send task finished.
+2026-11-28 02:15:17,348 - [36mDEBUG[0m livekit.plugins.google - send task finished. [90m[0m
+{"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:15:17.601601+00:00"}
+2026-11-28 02:15:17,602 - [32mINFO[0m voice_worker - {"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:15:17.601601+00:00"} [90m[0m
+session closed
+2026-11-28 02:15:17,616 - [36mDEBUG[0m livekit.agents - session closed [90m{"reason": "participant_disconnected", "error": null}[0m
+event loop blocked for 777ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:15:18,512 - [33mWARNING[0m livekit.agents - event loop blocked for 777ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.777, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.7344, "task": "job_user_entrypoint", "stack": "# loop thread sampled 105ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 639, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+{"call_session_id": "b2ab72f5-e8b5-49f1-9f6f-602d86bd153f", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:15:18.920028+00:00"}
+2026-11-28 02:15:18,920 - [32mINFO[0m voice_worker - {"call_session_id": "b2ab72f5-e8b5-49f1-9f6f-602d86bd153f", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:15:18.920028+00:00"} [90m[0m
+http_session(): creating a new httpclient ctx
+2026-11-28 02:15:37,355 - [36mDEBUG[0m livekit.agents - http_session(): creating a new httpclient ctx [90m[0m
+uploading session report to LiveKit Cloud
+2026-11-28 02:15:37,427 - [36mDEBUG[0m livekit.agents - uploading session report to LiveKit Cloud [90m[0m
+finished uploading
+2026-11-28 02:15:41,406 - [36mDEBUG[0m livekit.agents - finished uploading [90m[0m
+shutting down job task
+2026-11-28 02:15:41,415 - [36mDEBUG[0m livekit.agents - shutting down job task [90m{"reason": "parent process shutdown", "user_initiated": false}[0m
+job exiting
+2026-11-28 02:15:41,415 - [36mDEBUG[0m livekit.agents - job exiting [90m{"reason": "parent process shutdown", "tid": 23944, "job_id": "AJ_zMKmH7Jz4r6q", "room": "mira-call-_+923131935528_87Dpdy9E2qaH", "room_id": "RM_eabc4Fr62noH", "agent_name": "mira-voice-receptionist"}[0m
+http_session(): closing the httpclient ctx
+2026-11-28 02:15:42,475 - [36mDEBUG[0m livekit.agents - http_session(): closing the httpclient ctx [90m[0m
+received job request
+2026-11-28 02:16:56,247 - [32mINFO[0m livekit.agents - received job request [90m{"job_id": "AJ_qH3wNy8xyLkD", "dispatch_id": "AD_5zjFTu5nz6CK", "room": "mira-call-_+923131935528_XQkxpziFkepi", "room_id": "RM_oRMRRmZVtQfg", "agent_name": "mira-voice-receptionist", "resuming": false, "enable_recording": true}[0m
+received assignment
+2026-11-28 02:16:56,312 - [36mDEBUG[0m livekit.agents - received assignment [90m{"agent_name": "mira-voice-receptionist", "room_id": "RM_oRMRRmZVtQfg", "room": "mira-call-_+923131935528_XQkxpziFkepi", "job_id": "AJ_qH3wNy8xyLkD", "dispatch_id": "AD_5zjFTu5nz6CK", "enable_recording": true}[0m
+no warmed process available for job, waiting for one to be created
+2026-11-28 02:16:56,312 - [33mWARNING[0m livekit.agents - no warmed process available for job, waiting for one to be created [90m{"job_id": "AJ_qH3wNy8xyLkD"}[0m
+initializing job runner
+2026-11-28 02:16:56,317 - [32mINFO[0m livekit.agents - initializing job runner [90m{"tid": 16484}[0m
+job runner initialized
+2026-11-28 02:16:56,322 - [32mINFO[0m livekit.agents - job runner initialized [90m{"tid": 16484, "elapsed_time": 0.0}[0m
+Using proactor: IocpProactor
+2026-11-28 02:16:56,322 - [36mDEBUG[0m asyncio - Using proactor: IocpProactor [90m[0m
+{"room_name": "mira-call-_+923131935528_XQkxpziFkepi", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:56.329500+00:00"}
+2026-11-28 02:16:56,329 - [32mINFO[0m voice_worker - {"room_name": "mira-call-_+923131935528_XQkxpziFkepi", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:56.329500+00:00"} [90m[0m
+{"participant_identity": "sip_+923131935528", "attributes": {"sip.callID": "SCL_3jXjqZj73QHr", "sip.callTag": "as31dbe95d", "sip.callStatus": "ringing", "sip.callIDFull": "3c0684257e3865f4296bd9b408efd00b@162.251.181.136", "sip.ruleID": "SDR_mafPSQ76v8SF", "sip.phoneNumber": "+923131935528", "lk.sip.inviteTime": "1795814216086", "sip.trunkPhoneNumber": "14842079189", "sip.hostname": "162.251.181.136", "sip.trunkID": "PN_PPN_Y4e37jEAfubQ"}, "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:57.081255+00:00"}
+2026-11-28 02:16:57,081 - [32mINFO[0m voice_worker - {"participant_identity": "sip_+923131935528", "attributes": {"sip.callID": "SCL_3jXjqZj73QHr", "sip.callTag": "as31dbe95d", "sip.callStatus": "ringing", "sip.callIDFull": "3c0684257e3865f4296bd9b408efd00b@162.251.181.136", "sip.ruleID": "SDR_mafPSQ76v8SF", "sip.phoneNumber": "+923131935528", "lk.sip.inviteTime": "1795814216086", "sip.trunkPhoneNumber": "14842079189", "sip.hostname": "162.251.181.136", "sip.trunkID": "PN_PPN_Y4e37jEAfubQ"}, "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:57.081255+00:00"} [90m[0m
+event loop blocked for 840ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:16:57,939 - [33mWARNING[0m livekit.agents - event loop blocked for 840ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.84, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.7969, "task": "job_user_entrypoint", "stack": "# loop thread sampled 105ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 118, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+{"session_data": {"resident_id": "dfded212-90c0-4d52-8ba1-95cb94f89851", "call_session_id": "67c5ab65-9591-4f34-a8a3-ee38cbbb8a19", "workflow_id": "31b5fbdb-c6f4-414c-8f00-04663dabd7d3", "normalized_caller_phone": "+923131935528", "livekit_room": "mira-call-_+923131935528_XQkxpziFkepi", "resident_profile": {"name": "Inbound Caller 5528", "unit_number": "SIP-1A", "profile_complete": false}, "active_appointments": [], "status": "ACTIVE"}, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:58.468532+00:00"}
+2026-11-28 02:16:58,468 - [32mINFO[0m voice_worker - {"session_data": {"resident_id": "dfded212-90c0-4d52-8ba1-95cb94f89851", "call_session_id": "67c5ab65-9591-4f34-a8a3-ee38cbbb8a19", "workflow_id": "31b5fbdb-c6f4-414c-8f00-04663dabd7d3", "normalized_caller_phone": "+923131935528", "livekit_room": "mira-call-_+923131935528_XQkxpziFkepi", "resident_profile": {"name": "Inbound Caller 5528", "unit_number": "SIP-1A", "profile_complete": false}, "active_appointments": [], "status": "ACTIVE"}, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:58.468532+00:00"} [90m[0m
+{"voice_adapter": "gemini_live", "gemini_model": "gemini-2.5-flash-native-audio-preview-12-2025", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:58.473918+00:00"}
+2026-11-28 02:16:58,473 - [32mINFO[0m voice_worker - {"voice_adapter": "gemini_live", "gemini_model": "gemini-2.5-flash-native-audio-preview-12-2025", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:58.473918+00:00"} [90m[0m
+{"model": "gemini-2.5-flash-native-audio-preview-12-2025", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:59.290322+00:00"}
+2026-11-28 02:16:59,290 - [32mINFO[0m voice_worker - {"model": "gemini-2.5-flash-native-audio-preview-12-2025", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:16:59.290322+00:00"} [90m[0m
+configuring session recording
+2026-11-28 02:16:59,294 - [36mDEBUG[0m livekit.agents - configuring session recording [90m[0m
+input stream attached
+2026-11-28 02:16:59,302 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream detached
+2026-11-28 02:16:59,304 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream attached
+2026-11-28 02:16:59,307 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+RoomIO linked to participant
+2026-11-28 02:16:59,311 - [32mINFO[0m livekit.agents - RoomIO linked to participant [90m{"lk.pii.participant_identity": "sip_+923131935528", "lk.pii.room_name": "mira-call-_+923131935528_XQkxpziFkepi"}[0m
+created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000210D0378230>
+2026-11-28 02:17:02,027 - [36mDEBUG[0m livekit.agents - created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000210D0378230> [90m[0m
+event loop blocked for 3542ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:17:02,040 - [33mWARNING[0m livekit.agents - event loop blocked for 3542ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 3.542, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 3.375, "task": "job_user_entrypoint", "stack": "# loop thread sampled 1027ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_session.py\", line 2176, in _update_activity_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_session.py\", line 2144, in _update_activity\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1083, in start\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1255, in _start_session\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1306, in _start_session_impl\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 473, in session\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 550, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\client.py\", line 426, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\client.py\", line 482, in _get_api_client\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\_api_client.py\", line 1358, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\_api_client.py\", line 1687, in _ensure_httpx_ssl_ctx\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+start reading stream
+2026-11-28 02:17:02,040 - [36mDEBUG[0m livekit.agents - start reading stream [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+connecting to Gemini Realtime API...
+2026-11-28 02:17:02,069 - [36mDEBUG[0m livekit.plugins.google - connecting to Gemini Realtime API... [90m[0m
+using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO`
+2026-11-28 02:17:02,089 - [36mDEBUG[0m livekit.agents - using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO` [90m[0m
+using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO`
+2026-11-28 02:17:02,097 - [36mDEBUG[0m livekit.agents - using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO` [90m[0m
+aec warmup active, disabling interruptions for 3.00s
+2026-11-28 02:17:04,635 - [36mDEBUG[0m livekit.agents - aec warmup active, disabling interruptions for 3.00s [90m[0m
+legacy transcription publishing disabled
+2026-11-28 02:17:04,894 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "agent-AJ_qH3wNy8xyLkD"}[0m
+aec warmup expired, re-enabling interruptions
+2026-11-28 02:17:07,628 - [36mDEBUG[0m livekit.agents - aec warmup expired, re-enabling interruptions [90m[0m
+conversation_item_added
+2026-11-28 02:17:09,838 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Hello, thank you for calling Oakwood Residential Properties, this is MIRA. How may I help you today?"}[0m
+legacy transcription publishing disabled
+2026-11-28 02:17:13,521 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "sip_+923131935528"}[0m
+conversation_item_added
+2026-11-28 02:17:22,497 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0915\u0948\u0938\u0947 \u0939\u0948\u0902 \u092e\u0947\u0930\u0947 \u092d\u093e\u0908"}[0m
+conversation_item_added
+2026-11-28 02:17:22,649 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "\u0645\u06cc\u06ba \u0679\u06be\u06cc\u06a9 \u06c1\u0648\u06ba\u060c \u0622\u067e \u06a9\u06cc\u0633\u06d2 \u06c1\u06cc\u06ba\u061f Oakwood Residential Properties mein aapka khushamded. \u092c\u0924\u093e\u090f\u0902 main aapki kis madada kar sakta hoon?"}[0m
+conversation_item_added
+2026-11-28 02:17:32,652 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u092e\u0941\u091d\u0947 \u090f\u0915 \u0905\u092a\u0949\u0907\u0902\u091f\u092e\u0947\u0902\u091f \u092c\u0941\u0915 \u0915\u0930\u0928\u093e \u0939\u0948"}[0m
+Gemini Live does not support removing messages
+2026-11-28 02:17:32,662 - [33mWARNING[0m livekit.plugins.google - Gemini Live does not support removing messages [90m[0m
+conversation_item_added
+2026-11-28 02:17:50,029 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u062a\u0642\u0631\u06cc\u0628\u0627 \u0686\u0627\u0631 \u0628\u062c\u06d2 29 \u0646\u0648\u0645\u0628\u0631 \u06a9\u0648"}[0m
+conversation_item_added
+2026-11-28 02:17:50,091 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Theek hai, 29 November ko taqrib an 4 baje. Kya main aapka pura naam aur unit number pooch sakta hoon? Aur kis masle ke liye aap appointment book karna chahte hain?"}[0m
+conversation_item_added
+2026-11-28 02:17:55,359 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u092e\u0947\u0930\u093e \u0928\u093e\u092e \u0906\u0938\u093f\u092e \u0939\u0948"}[0m
+error in receive task: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+2026-11-28 02:18:10,571 - [31mERROR[0m livekit.plugins.google - error in receive task: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration. [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+conversation_item_added
+2026-11-28 02:18:10,747 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0627\u0648\u0631 \u0645\u06cc\u06ba \u062c\u0648 \u06c1\u06d2 \u06cc\u0648\u0646\u0679 \u0646\u0645\u0628\u0631 271 \u0627\u0648\u0631 \u0645\u06cc\u06ba \u062c\u0648 \u06c1\u06d2 \u0633\u0646\u06af \u062c\u0648 \u06c1\u06d2 \u0648\u06c1 \u067e\u0627\u0646\u06cc \u0644\u06cc\u06a9 \u06a9\u0631 \u0631\u06c1\u0627 \u06c1\u06d2\u06d4"}[0m
+send task finished.
+2026-11-28 02:18:10,755 - [36mDEBUG[0m livekit.plugins.google - send task finished. [90m[0m
+event loop blocked for 167ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\tokenize.py", line 457, in open; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:18:10,758 - [33mWARNING[0m livekit.agents - event loop blocked for 167ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\tokenize.py", line 457, in open; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.167, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.0312, "task": "gemini-realtime-recv", "stack": "# loop thread sampled 89ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 1453, in _recv_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1568, in error\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1684, in _log\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1700, in handle\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1762, in callHandlers\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1028, in handle\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1160, in emit\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 999, in format\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 711, in format\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 661, in formatException\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\traceback.py\", line 124, in print_exception\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\traceback.py\", line 733, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\traceback.py\", line 438, in _extract_from_extended_frame_gen\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\traceback.py\", line 323, in line\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\linecache.py\", line 30, in getline\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\linecache.py\", line 46, in getlines\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\linecache.py\", line 141, in updatecache\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\tokenize.py\", line 457, in open"}[0m
+Gemini Realtime API error: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+2026-11-28 02:18:10,767 - [31mERROR[0m livekit.plugins.google - Gemini Realtime API error: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration. [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+Gemini Live closed the session: context exhausted (1007). Reconnecting would replay the same context and fail again; terminating the session.
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+2026-11-28 02:18:10,772 - [31mERROR[0m livekit.plugins.google - Gemini Live closed the session: context exhausted (1007). Reconnecting would replay the same context and fail again; terminating the session. [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+AgentSession is closing due to unrecoverable error
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+2026-11-28 02:18:10,784 - [31mERROR[0m livekit.agents - AgentSession is closing due to unrecoverable error [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+Error in _main_task
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\utils\log.py", line 17, in async_fn_logs
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1265, in _main_task
+    raise APIConnectionError(
+livekit.agents._exceptions.APIConnectionError: Gemini Live session context exhausted (1007) (caused by APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.)
+2026-11-28 02:18:10,796 - [31mERROR[0m livekit.plugins.google - Error in _main_task [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\utils\log.py", line 17, in async_fn_logs
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1265, in _main_task
+    raise APIConnectionError(
+livekit.agents._exceptions.APIConnectionError: Gemini Live session context exhausted (1007) (caused by APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.)
+conversation_item_added
+2026-11-28 02:18:10,882 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Shukriya, Aasim. Toh, aap unit 271 mein sink ke leak hone ke masle ke liye 29 November"}[0m
+input stream detached
+2026-11-28 02:18:10,905 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+{"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:18:11.051130+00:00"}
+2026-11-28 02:18:11,051 - [32mINFO[0m voice_worker - {"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:18:11.051130+00:00"} [90m[0m
+stream closed
+2026-11-28 02:18:11,053 - [36mDEBUG[0m livekit.agents - stream closed [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+session closed
+2026-11-28 02:18:11,061 - [36mDEBUG[0m livekit.agents - session closed [90m{"reason": "error", "error": "type='realtime_model_error' timestamp=1795814290.782606 label='livekit.plugins.google.realtime.realtime_api.RealtimeModel' error=APIError('1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.') recoverable=False"}[0m
+Invalid type `<class 'livekit.agents.llm.realtime.RealtimeModelError'>` for attribute value. Expected one of bool, str, None, bytes, int, float or a Mapping or Sequence of those types. Value's __str__ method will be called if it exists, otherwise the value will be replaced with None.
+2026-11-28 02:18:11,061 - [33mWARNING[0m opentelemetry.attributes - Invalid type `<class 'livekit.agents.llm.realtime.RealtimeModelError'>` for attribute value. Expected one of bool, str, None, bytes, int, float or a Mapping or Sequence of those types. Value's __str__ method will be called if it exists, otherwise the value will be replaced with None. [90m[0m
+event loop blocked for 1120ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:18:12,462 - [33mWARNING[0m livekit.agents - event loop blocked for 1120ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 1.12, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 1.125, "task": "job_user_entrypoint", "stack": "# loop thread sampled 1011ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 639, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+{"call_session_id": "67c5ab65-9591-4f34-a8a3-ee38cbbb8a19", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:18:12.916900+00:00"}
+2026-11-28 02:18:12,916 - [32mINFO[0m voice_worker - {"call_session_id": "67c5ab65-9591-4f34-a8a3-ee38cbbb8a19", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:18:12.916900+00:00"} [90m[0m
+http_session(): creating a new httpclient ctx
+2026-11-28 02:19:07,680 - [36mDEBUG[0m livekit.agents - http_session(): creating a new httpclient ctx [90m[0m
+uploading session report to LiveKit Cloud
+2026-11-28 02:19:07,744 - [36mDEBUG[0m livekit.agents - uploading session report to LiveKit Cloud [90m[0m
+finished uploading
+2026-11-28 02:19:10,657 - [36mDEBUG[0m livekit.agents - finished uploading [90m[0m
+shutting down job task
+2026-11-28 02:19:10,733 - [36mDEBUG[0m livekit.agents - shutting down job task [90m{"reason": "parent process shutdown", "user_initiated": false}[0m
+job exiting
+2026-11-28 02:19:10,741 - [36mDEBUG[0m livekit.agents - job exiting [90m{"reason": "parent process shutdown", "tid": 16484, "job_id": "AJ_qH3wNy8xyLkD", "room": "mira-call-_+923131935528_XQkxpziFkepi", "room_id": "RM_oRMRRmZVtQfg", "agent_name": "mira-voice-receptionist"}[0m
+http_session(): closing the httpclient ctx
+2026-11-28 02:19:12,336 - [36mDEBUG[0m livekit.agents - http_session(): closing the httpclient ctx [90m[0m
+received job request
+2026-11-28 02:19:20,187 - [32mINFO[0m livekit.agents - received job request [90m{"job_id": "AJ_Lpts5um2nB2d", "dispatch_id": "AD_z8a3jVQAVpZr", "room": "mira-call-_+923131935528_XCQeAUSfeq6q", "room_id": "RM_TQgFtzLJCQ5g", "agent_name": "mira-voice-receptionist", "resuming": false, "enable_recording": true}[0m
+received assignment
+2026-11-28 02:19:20,266 - [36mDEBUG[0m livekit.agents - received assignment [90m{"agent_name": "mira-voice-receptionist", "room_id": "RM_TQgFtzLJCQ5g", "room": "mira-call-_+923131935528_XCQeAUSfeq6q", "job_id": "AJ_Lpts5um2nB2d", "dispatch_id": "AD_z8a3jVQAVpZr", "enable_recording": true}[0m
+no warmed process available for job, waiting for one to be created
+2026-11-28 02:19:20,270 - [33mWARNING[0m livekit.agents - no warmed process available for job, waiting for one to be created [90m{"job_id": "AJ_Lpts5um2nB2d"}[0m
+initializing job runner
+2026-11-28 02:19:20,279 - [32mINFO[0m livekit.agents - initializing job runner [90m{"tid": 19440}[0m
+Using proactor: IocpProactor
+2026-11-28 02:19:20,285 - [36mDEBUG[0m asyncio - Using proactor: IocpProactor [90m[0m
+job runner initialized
+2026-11-28 02:19:20,285 - [32mINFO[0m livekit.agents - job runner initialized [90m{"tid": 19440, "elapsed_time": 0.0}[0m
+{"room_name": "mira-call-_+923131935528_XCQeAUSfeq6q", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:20.294713+00:00"}
+2026-11-28 02:19:20,294 - [32mINFO[0m voice_worker - {"room_name": "mira-call-_+923131935528_XCQeAUSfeq6q", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:20.294713+00:00"} [90m[0m
+{"participant_identity": "sip_+923131935528", "attributes": {"sip.callID": "SCL_AbuPjcCqd9xd", "sip.callTag": "as37a87db7", "sip.phoneNumber": "+923131935528", "sip.callIDFull": "3f08474d2f7caa2a4c7e31275816e764@162.251.181.136", "sip.ruleID": "SDR_mafPSQ76v8SF", "sip.callStatus": "ringing", "lk.sip.inviteTime": "1795814359975", "sip.hostname": "162.251.181.136", "sip.trunkPhoneNumber": "14842079189", "sip.trunkID": "PN_PPN_Y4e37jEAfubQ"}, "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:20.940686+00:00"}
+2026-11-28 02:19:20,940 - [32mINFO[0m voice_worker - {"participant_identity": "sip_+923131935528", "attributes": {"sip.callID": "SCL_AbuPjcCqd9xd", "sip.callTag": "as37a87db7", "sip.phoneNumber": "+923131935528", "sip.callIDFull": "3f08474d2f7caa2a4c7e31275816e764@162.251.181.136", "sip.ruleID": "SDR_mafPSQ76v8SF", "sip.callStatus": "ringing", "lk.sip.inviteTime": "1795814359975", "sip.hostname": "162.251.181.136", "sip.trunkPhoneNumber": "14842079189", "sip.trunkID": "PN_PPN_Y4e37jEAfubQ"}, "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:20.940686+00:00"} [90m[0m
+event loop blocked for 1651ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:19:22,621 - [33mWARNING[0m livekit.agents - event loop blocked for 1651ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 1.651, "threshold": 0.1, "gc_time": 0.015, "cpu_time": 1.5625, "task": "job_user_entrypoint", "stack": "# loop thread sampled 1026ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 118, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+{"session_data": {"resident_id": "dfded212-90c0-4d52-8ba1-95cb94f89851", "call_session_id": "0e545632-886e-430d-9cd7-4d5a224026c7", "workflow_id": "8f5028f1-4c9d-4a70-acc8-5462ad04849a", "normalized_caller_phone": "+923131935528", "livekit_room": "mira-call-_+923131935528_XCQeAUSfeq6q", "resident_profile": {"name": "Inbound Caller 5528", "unit_number": "SIP-1A", "profile_complete": false}, "active_appointments": [], "status": "ACTIVE"}, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:23.113299+00:00"}
+2026-11-28 02:19:23,113 - [32mINFO[0m voice_worker - {"session_data": {"resident_id": "dfded212-90c0-4d52-8ba1-95cb94f89851", "call_session_id": "0e545632-886e-430d-9cd7-4d5a224026c7", "workflow_id": "8f5028f1-4c9d-4a70-acc8-5462ad04849a", "normalized_caller_phone": "+923131935528", "livekit_room": "mira-call-_+923131935528_XCQeAUSfeq6q", "resident_profile": {"name": "Inbound Caller 5528", "unit_number": "SIP-1A", "profile_complete": false}, "active_appointments": [], "status": "ACTIVE"}, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:23.113299+00:00"} [90m[0m
+{"voice_adapter": "gemini_live", "gemini_model": "gemini-2.5-flash-native-audio-preview-12-2025", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:23.117500+00:00"}
+2026-11-28 02:19:23,117 - [32mINFO[0m voice_worker - {"voice_adapter": "gemini_live", "gemini_model": "gemini-2.5-flash-native-audio-preview-12-2025", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:23.117500+00:00"} [90m[0m
+{"model": "gemini-2.5-flash-native-audio-preview-12-2025", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:24.566730+00:00"}
+2026-11-28 02:19:24,566 - [32mINFO[0m voice_worker - {"model": "gemini-2.5-flash-native-audio-preview-12-2025", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:19:24.566730+00:00"} [90m[0m
+configuring session recording
+2026-11-28 02:19:24,566 - [36mDEBUG[0m livekit.agents - configuring session recording [90m[0m
+input stream attached
+2026-11-28 02:19:24,577 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream detached
+2026-11-28 02:19:24,581 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream attached
+2026-11-28 02:19:24,581 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+RoomIO linked to participant
+2026-11-28 02:19:24,586 - [32mINFO[0m livekit.agents - RoomIO linked to participant [90m{"lk.pii.participant_identity": "sip_+923131935528", "lk.pii.room_name": "mira-call-_+923131935528_XCQeAUSfeq6q"}[0m
+created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000210D03D7860>
+2026-11-28 02:19:28,145 - [36mDEBUG[0m livekit.agents - created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000210D03D7860> [90m[0m
+event loop blocked for 5012ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:19:28,154 - [33mWARNING[0m livekit.agents - event loop blocked for 5012ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 5.012, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 4.75, "task": "job_user_entrypoint", "stack": "# loop thread sampled 1012ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 177, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+start reading stream
+2026-11-28 02:19:28,156 - [36mDEBUG[0m livekit.agents - start reading stream [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+connecting to Gemini Realtime API...
+2026-11-28 02:19:28,178 - [36mDEBUG[0m livekit.plugins.google - connecting to Gemini Realtime API... [90m[0m
+using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO`
+2026-11-28 02:19:28,261 - [36mDEBUG[0m livekit.agents - using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO` [90m[0m
+using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO`
+2026-11-28 02:19:28,263 - [36mDEBUG[0m livekit.agents - using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO` [90m[0m
+aec warmup active, disabling interruptions for 3.00s
+2026-11-28 02:19:31,253 - [36mDEBUG[0m livekit.agents - aec warmup active, disabling interruptions for 3.00s [90m[0m
+legacy transcription publishing disabled
+2026-11-28 02:19:31,506 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "agent-AJ_Lpts5um2nB2d"}[0m
+event loop blocked for 136ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\fft\_pocketfft.py", line 101, in _raw_fft; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:19:32,754 - [33mWARNING[0m livekit.agents - event loop blocked for 136ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\fft\_pocketfft.py", line 101, in _raw_fft; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.136, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.0156, "task": "Task-1992", "stack": "# loop thread sampled 90ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\transcription\\_speaking_rate.py\", line 161, in _main_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\transcription\\_speaking_rate.py\", line 206, in _compute_speaking_rate\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\transcription\\_speaking_rate.py\", line 238, in _spectral_flux\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\transcription\\_speaking_rate.py\", line 221, in _stft\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\fft\\_pocketfft.py\", line 417, in rfft\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\fft\\_pocketfft.py\", line 101, in _raw_fft"}[0m
+aec warmup expired, re-enabling interruptions
+2026-11-28 02:19:34,262 - [36mDEBUG[0m livekit.agents - aec warmup expired, re-enabling interruptions [90m[0m
+conversation_item_added
+2026-11-28 02:19:36,283 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Hello, thank you for calling Oakwood Residential Properties, this is MIRA. How may I help you today?"}[0m
+legacy transcription publishing disabled
+2026-11-28 02:19:41,140 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "sip_+923131935528"}[0m
+conversation_item_added
+2026-11-28 02:19:45,255 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Hey my name is I want to book an appointment at 4 pm tomorrow."}[0m
+conversation_item_added
+2026-11-28 02:19:58,708 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "29th November"}[0m
+conversation_item_added
+2026-11-28 02:19:58,785 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Hello Asim, I can help with booking an appointment. Just to confirm, tomorrow is November 28th, not the 29th. What is your unit number and what is the maintenance issue?"}[0m
+conversation_item_added
+2026-11-28 02:20:09,385 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "My unit number is 247"}[0m
+conversation_item_added
+2026-11-28 02:20:09,445 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Thank you. And what is the maintenance issue you are experiencing?"}[0m
+conversation_item_added
+2026-11-28 02:20:22,735 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "electricity is not working."}[0m
+executing tool
+2026-11-28 02:20:22,741 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "schedule_appointment", "lk.pii.arguments": "{\"unit_number\": \"247\", \"preferred_time\": \"16:00\", \"full_name\": \"Asim\", \"maintenance_issue\": \"electrician\", \"preferred_date\": \"2026-11-28\"}", "speech_id": "speech_9eb0dbb1ffa0"}[0m
+tools execution completed
+2026-11-28 02:20:22,816 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_9eb0dbb1ffa0"}[0m
+conversation_item_added
+2026-11-28 02:20:28,716 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "I'm checking on that for you. Could you please provide your full name?"}[0m
+error in receive task: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+2026-11-28 02:20:36,930 - [31mERROR[0m livekit.plugins.google - error in receive task: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration. [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+conversation_item_added
+2026-11-28 02:20:36,958 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "My name is Saya Baja."}[0m
+send task finished.
+2026-11-28 02:20:36,968 - [36mDEBUG[0m livekit.plugins.google - send task finished. [90m[0m
+Gemini Realtime API error: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+2026-11-28 02:20:36,977 - [31mERROR[0m livekit.plugins.google - Gemini Realtime API error: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration. [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+Gemini Live closed the session: context exhausted (1007). Reconnecting would replay the same context and fail again; terminating the session.
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+2026-11-28 02:20:36,986 - [31mERROR[0m livekit.plugins.google - Gemini Live closed the session: context exhausted (1007). Reconnecting would replay the same context and fail again; terminating the session. [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+AgentSession is closing due to unrecoverable error
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+2026-11-28 02:20:36,993 - [31mERROR[0m livekit.agents - AgentSession is closing due to unrecoverable error [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+Error in _main_task
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\utils\log.py", line 17, in async_fn_logs
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1265, in _main_task
+    raise APIConnectionError(
+livekit.agents._exceptions.APIConnectionError: Gemini Live session context exhausted (1007) (caused by APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.)
+2026-11-28 02:20:37,000 - [31mERROR[0m livekit.plugins.google - Error in _main_task [90m[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 611, in _receive
+    raw_response = await self._ws.recv(decode=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.; then sent 1007 (invalid frame payload data) The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1240, in _main_task
+    raise err
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1376, in _recv_task
+    async for response in session.receive():
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 530, in receive
+    while result := await self._receive():
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\live.py", line 621, in _receive
+    errors.APIError.raise_error(code, reason, None)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\google\genai\errors.py", line 220, in raise_error
+    raise cls(status_code, response_json, response)
+google.genai.errors.APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\utils\log.py", line 17, in async_fn_logs
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\plugins\google\realtime\realtime_api.py", line 1265, in _main_task
+    raise APIConnectionError(
+livekit.agents._exceptions.APIConnectionError: Gemini Live session context exhausted (1007) (caused by APIError: 1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.)
+conversation_item_added
+2026-11-28 02:20:37,032 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Thank you, Syed Asim"}[0m
+input stream detached
+2026-11-28 02:20:37,052 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+{"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:20:37.120202+00:00"}
+2026-11-28 02:20:37,120 - [32mINFO[0m voice_worker - {"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:20:37.120202+00:00"} [90m[0m
+stream closed
+2026-11-28 02:20:37,124 - [36mDEBUG[0m livekit.agents - stream closed [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+session closed
+2026-11-28 02:20:37,128 - [36mDEBUG[0m livekit.agents - session closed [90m{"reason": "error", "error": "type='realtime_model_error' timestamp=1795814436.9937282 label='livekit.plugins.google.realtime.realtime_api.RealtimeModel' error=APIError('1007 None. The audio content type (CONTENT_TYPE_AUDIO) is not supported for this model configuration.') recoverable=False"}[0m
+Invalid type `<class 'livekit.agents.llm.realtime.RealtimeModelError'>` for attribute value. Expected one of bool, str, None, bytes, int, float or a Mapping or Sequence of those types. Value's __str__ method will be called if it exists, otherwise the value will be replaced with None.
+2026-11-28 02:20:37,130 - [33mWARNING[0m opentelemetry.attributes - Invalid type `<class 'livekit.agents.llm.realtime.RealtimeModelError'>` for attribute value. Expected one of bool, str, None, bytes, int, float or a Mapping or Sequence of those types. Value's __str__ method will be called if it exists, otherwise the value will be replaced with None. [90m[0m
+event loop blocked for 1245ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 02:20:38,743 - [33mWARNING[0m livekit.agents - event loop blocked for 1245ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 1.245, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 1.125, "task": "job_user_entrypoint", "stack": "# loop thread sampled 1011ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 639, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+{"call_session_id": "0e545632-886e-430d-9cd7-4d5a224026c7", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:20:39.115827+00:00"}
+2026-11-28 02:20:39,115 - [32mINFO[0m voice_worker - {"call_session_id": "0e545632-886e-430d-9cd7-4d5a224026c7", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-27T21:20:39.115827+00:00"} [90m[0m
+http_session(): creating a new httpclient ctx
+2026-11-28 02:21:33,411 - [36mDEBUG[0m livekit.agents - http_session(): creating a new httpclient ctx [90m[0m
+uploading session report to LiveKit Cloud
+2026-11-28 02:21:33,434 - [36mDEBUG[0m livekit.agents - uploading session report to LiveKit Cloud [90m[0m
+finished uploading
+2026-11-28 02:21:35,487 - [36mDEBUG[0m livekit.agents - finished uploading [90m[0m
+shutting down job task
+2026-11-28 02:21:35,487 - [36mDEBUG[0m livekit.agents - shutting down job task [90m{"reason": "parent process shutdown", "user_initiated": false}[0m
+job exiting
+2026-11-28 02:21:35,495 - [36mDEBUG[0m livekit.agents - job exiting [90m{"reason": "parent process shutdown", "tid": 19440, "job_id": "AJ_Lpts5um2nB2d", "room": "mira-call-_+923131935528_XCQeAUSfeq6q", "room_id": "RM_TQgFtzLJCQ5g", "agent_name": "mira-voice-receptionist"}[0m
+http_session(): closing the httpclient ctx
+2026-11-28 02:21:35,575 - [36mDEBUG[0m livekit.agents - http_session(): closing the httpclient ctx [90m[0m

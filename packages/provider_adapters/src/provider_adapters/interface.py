@@ -30,6 +30,7 @@ class ProviderStatusResult:
     slot_end: datetime | None
     version: int | None
     external_id: UUID | None = None
+    resident_id: UUID | None = None
     error_message: str | None = None
 
 
@@ -39,14 +40,17 @@ class ProviderAdapterInterface(Protocol):
     async def dispatch_create(
         self,
         idempotency_key: str,
+        resident_id: UUID,
         contractor_id: UUID,
         slot_start: datetime,
         slot_end: datetime,
+        service_type: str = "PLUMBING",
     ) -> ProviderDispatchResult: ...
 
     async def dispatch_reschedule(
         self,
         idempotency_key: str,
+        resident_id: UUID,
         external_id: UUID,
         new_start: datetime,
         new_end: datetime,
@@ -55,8 +59,11 @@ class ProviderAdapterInterface(Protocol):
     async def dispatch_cancel(
         self,
         idempotency_key: str,
+        resident_id: UUID,
         external_id: UUID,
     ) -> ProviderDispatchResult: ...
+
+    async def lookup_by_resident(self, resident_id: UUID) -> list[ProviderStatusResult]: ...
 
     async def lookup_by_idempotency(
         self,

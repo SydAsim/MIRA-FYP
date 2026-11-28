@@ -1,0 +1,220 @@
+HTTP Request: GET http://localhost:8010/healthz "HTTP/1.1 200 OK"
+{"event": "provider_simulator_connection_warmed", "logger": "durable_worker", "level": "info", "timestamp": "2026-11-28T18:44:40.094097+00:00"}
+{"poll_interval_ms": 50.0, "provider_url": "http://localhost:8010", "event": "durable_worker_started", "logger": "durable_worker", "level": "info", "timestamp": "2026-11-28T18:44:40.094608+00:00"}
+INFO:     127.0.0.1:62928 - "GET /healthz HTTP/1.1" 200 OK
+{"job_id": "0173f44f-8e01-4448-9679-727efd9b3832", "job_type": "DISPATCH_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:31.604924+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments/10c4fe7f-6b22-49a2-b6b9-f35335be16c8/reschedule "HTTP/1.1 200 OK"
+{"job_id": "0173f44f-8e01-4448-9679-727efd9b3832", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:31.962641+00:00"}
+{"job_id": "fe607cb6-fa1e-43a8-a047-dd2f35333952", "job_type": "VERIFY_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:31.966115+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev1-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "fe607cb6-fa1e-43a8-a047-dd2f35333952", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:32.007057+00:00"}
+{"job_id": "82511836-7590-46a6-99c6-7e3f99fce23d", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:32.009331+00:00"}
+{"job_id": "82511836-7590-46a6-99c6-7e3f99fce23d", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:32.033444+00:00"}
+{"job_id": "41748d0c-4858-47ce-bdb7-cb69c4298a16", "job_type": "DISPATCH_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:52.456665+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments/10c4fe7f-6b22-49a2-b6b9-f35335be16c8/reschedule "HTTP/1.1 200 OK"
+{"job_id": "41748d0c-4858-47ce-bdb7-cb69c4298a16", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:52.732889+00:00"}
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "job_type": "VERIFY_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:52.734427+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:49:52.749958+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:49:52.753128+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 1016, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 1016, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")).
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "job_type": "VERIFY_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:52.878040+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:49:52.891266+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:49:52.893267+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 1016, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 1016, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")).
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "job_type": "VERIFY_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:53.020034+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:49:53.048513+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:49:53.054521+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 1016, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 1016, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")).
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "job_type": "VERIFY_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:53.171696+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:49:53.180293+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:49:53.183761+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 1016, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 1016, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")).
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "job_type": "VERIFY_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:49:53.298961+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "1361f50a-af63-4757-99ce-829f19dc44f9", "error": "conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")).", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:49:53.311022+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:49:53.314032+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 56, in execute_job\n    await self._handle_verify(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 1016, in _handle_verify\n    local_appointment_id = await conn.fetchval(\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 741, in fetchval\n    data = await self._execute(query, args, 1, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 1904, in _execute\n    result, _ = await self.__execute(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2003, in __execute\n    result, stmt = await self._do_execute(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\asyncpg\\connection.py\", line 2066, in _do_execute\n    result = await executor(stmt, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"asyncpg/protocol/protocol.pyx\", line 197, in bind_execute\nasyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint \"exclude_overlapping_active_appointments\"\nDETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, [\"2026-11-29 07:00:00+00\",\"2026-11-29 07:30:00+00\"))."}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 56, in execute_job
+    await self._handle_verify(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 1016, in _handle_verify
+    local_appointment_id = await conn.fetchval(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 741, in fetchval
+    data = await self._execute(query, args, 1, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 1904, in _execute
+    result, _ = await self.__execute(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2003, in __execute
+    result, stmt = await self._do_execute(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\asyncpg\connection.py", line 2066, in _do_execute
+    result = await executor(stmt, None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.ExclusionViolationError: conflicting key value violates exclusion constraint "exclude_overlapping_active_appointments"
+DETAIL:  Key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")) conflicts with existing key (contractor_id, tstzrange(slot_start, slot_end))=(00000000-0000-0000-0000-000000000099, ["2026-11-29 07:00:00+00","2026-11-29 07:30:00+00")).
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "job_type": "RECONCILE_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:50:19.114713+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+HTTP Request: POST http://localhost:8010/api/v1/appointments/10c4fe7f-6b22-49a2-b6b9-f35335be16c8/cancel "HTTP/1.1 200 OK"
+HTTP Request: GET http://localhost:8010/api/v1/appointments/10c4fe7f-6b22-49a2-b6b9-f35335be16c8 "HTTP/1.1 200 OK"
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "error": "Superseded booking has no linked maintenance ticket", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:50:19.412316+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:50:19.416560+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 60, in execute_job\n    await self._handle_reconcile(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 455, in _handle_reconcile\n    raise RuntimeError(\"Superseded booking has no linked maintenance ticket\")\nRuntimeError: Superseded booking has no linked maintenance ticket"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 60, in execute_job
+    await self._handle_reconcile(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 455, in _handle_reconcile
+    raise RuntimeError("Superseded booking has no linked maintenance ticket")
+RuntimeError: Superseded booking has no linked maintenance ticket
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "job_type": "RECONCILE_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:50:19.525442+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "error": "Superseded booking has no linked maintenance ticket", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:50:19.561862+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:50:19.568201+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 60, in execute_job\n    await self._handle_reconcile(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 455, in _handle_reconcile\n    raise RuntimeError(\"Superseded booking has no linked maintenance ticket\")\nRuntimeError: Superseded booking has no linked maintenance ticket"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 60, in execute_job
+    await self._handle_reconcile(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 455, in _handle_reconcile
+    raise RuntimeError("Superseded booking has no linked maintenance ticket")
+RuntimeError: Superseded booking has no linked maintenance ticket
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "job_type": "RECONCILE_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:50:19.691469+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "error": "Superseded booking has no linked maintenance ticket", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:50:19.717287+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:50:19.722147+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 60, in execute_job\n    await self._handle_reconcile(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 455, in _handle_reconcile\n    raise RuntimeError(\"Superseded booking has no linked maintenance ticket\")\nRuntimeError: Superseded booking has no linked maintenance ticket"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 60, in execute_job
+    await self._handle_reconcile(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 455, in _handle_reconcile
+    raise RuntimeError("Superseded booking has no linked maintenance ticket")
+RuntimeError: Superseded booking has no linked maintenance ticket
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "job_type": "RECONCILE_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:50:19.836049+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "error": "Superseded booking has no linked maintenance ticket", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:50:19.869055+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:50:19.873790+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 60, in execute_job\n    await self._handle_reconcile(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 455, in _handle_reconcile\n    raise RuntimeError(\"Superseded booking has no linked maintenance ticket\")\nRuntimeError: Superseded booking has no linked maintenance ticket"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 60, in execute_job
+    await self._handle_reconcile(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 455, in _handle_reconcile
+    raise RuntimeError("Superseded booking has no linked maintenance ticket")
+RuntimeError: Superseded booking has no linked maintenance ticket
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "job_type": "RECONCILE_OPERATION", "workflow_id": "ff239f7f-db54-4663-8a3c-ae592eeeac95", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:50:20.019452+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment "HTTP/1.1 200 OK"
+{"job_id": "aeb0d2b9-499d-4396-949b-ee308621af37", "error": "Superseded booking has no linked maintenance ticket", "event": "job_execution_failed", "logger": "durable_worker.engine", "level": "error", "timestamp": "2026-11-28T18:50:20.040564+00:00"}
+{"event": "durable_worker_iteration_failed", "logger": "durable_worker", "level": "error", "timestamp": "2026-11-28T18:50:20.045098+00:00", "exception": "Traceback (most recent call last):\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\main.py\", line 45, in _run_worker\n    await engine.execute_job(conn, job)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 60, in execute_job\n    await self._handle_reconcile(conn, wf_id, op_id)\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\durable_worker\\src\\durable_worker\\engine.py\", line 455, in _handle_reconcile\n    raise RuntimeError(\"Superseded booking has no linked maintenance ticket\")\nRuntimeError: Superseded booking has no linked maintenance ticket"}
+Traceback (most recent call last):
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\main.py", line 45, in _run_worker
+    await engine.execute_job(conn, job)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 60, in execute_job
+    await self._handle_reconcile(conn, wf_id, op_id)
+  File "E:\FYP Project\final Fyp\Commit_Aware_Voice_Agent_Antigravity_Pack\apps\durable_worker\src\durable_worker\engine.py", line 455, in _handle_reconcile
+    raise RuntimeError("Superseded booking has no linked maintenance ticket")
+RuntimeError: Superseded booking has no linked maintenance ticket
+{"job_id": "20cb58f9-6c1e-4828-ae3d-171347c252ca", "job_type": "DISPATCH_OPERATION", "workflow_id": "7948c495-6ae4-4246-9181-86462c8be9ad", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:52:50.148405+00:00"}
+HTTP Request: POST http://localhost:8010/api/v1/appointments "HTTP/1.1 200 OK"
+{"job_id": "20cb58f9-6c1e-4828-ae3d-171347c252ca", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:52:50.449440+00:00"}
+{"job_id": "6766bf6b-b5c0-484d-8da4-49077dd486ed", "job_type": "VERIFY_OPERATION", "workflow_id": "7948c495-6ae4-4246-9181-86462c8be9ad", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:52:50.465174+00:00"}
+HTTP Request: GET http://localhost:8010/api/v1/appointments/by-idempotency/op-7948c495-6ae4-4246-9181-86462c8be9ad-rev1-create_appointment "HTTP/1.1 200 OK"
+{"job_id": "6766bf6b-b5c0-484d-8da4-49077dd486ed", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:52:50.489802+00:00"}
+{"job_id": "a19425bb-8f5c-425b-8cf7-2afe5b8628a9", "job_type": "AUTHORIZE_CLAIM", "workflow_id": "7948c495-6ae4-4246-9181-86462c8be9ad", "event": "executing_job", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:52:50.496805+00:00"}
+{"job_id": "a19425bb-8f5c-425b-8cf7-2afe5b8628a9", "event": "job_completed", "logger": "durable_worker.engine", "level": "info", "timestamp": "2026-11-28T18:52:50.503870+00:00"}

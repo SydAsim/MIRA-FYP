@@ -16,7 +16,7 @@ Proves:
 5. Unified timeline endpoint captures all session events chronologically.
 """
 
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import asyncpg
 import httpx
@@ -732,6 +732,18 @@ async def test_completed_stale_playback_creates_repair_obligation(
             {"slot_start": "2026-11-27T16:00:00+05:00"},
         )
 
+        # Live telephony has server playout but no remote client ACK; conservatively
+        # record unknown exposure if the caller interrupts stale decisive audio.
+        await record_playback_event(
+            conn=app_conn,
+            call_session_id=call_id,
+            audio_segment_id=seg_id,
+            event_type="INTERRUPTED",
+            played_ms=0,
+            event_id="evt-interrupted-stale-unknown",
+            exposure_unknown=True,
+        )
+
         # Ingest COMPLETED event for Revision 1 audio
         await record_playback_event(
             conn=app_conn,
@@ -793,6 +805,18 @@ async def test_decisive_audio_segment_requires_claim_permit(
             },
         )
         assert res2.status_code == 422
+
+        # A caller-supplied decisive transcript cannot be attached to a permit.
+        res_decisive = await client.post(
+            f"/v1/calls/{call_id}/audio-segments",
+            json={
+                "segment_type": "DECISIVE_OUTCOME",
+                "claim_permit_id": str(uuid4()),
+                "rendered_text": "Your appointment is confirmed.",
+                "duration_ms": 1000,
+            },
+        )
+        assert res_decisive.status_code == 409
 
         # Non-decisive PROGRESS with null claim_permit_id -> 201
         res3 = await client.post(

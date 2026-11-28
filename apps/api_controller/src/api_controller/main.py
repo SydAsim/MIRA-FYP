@@ -8,15 +8,23 @@ from typing import Any
 from uuid import UUID
 
 import asyncpg
+from domain.appointment_time import (
+    AppointmentSlotInputError,
+    normalize_appointment_slot,
+    normalize_residential_service_type,
+)
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 from observability.logging import get_logger, setup_logging
 
+from .claims import PermitDeniedError, consume_claim_permit_for_playback
 from .commands import (
-    accept_intent_revision,
+    accept_live_intent_revision,
     create_call,
+    get_reception_context,
     record_sip_disconnect,
     resolve_or_create_sip_caller,
+    update_resident_profile_for_call,
 )
 from .errors import ProblemDetailError
 from .playback import get_call_timeline, record_playback_event
@@ -84,6 +92,7 @@ async def get_db_conn() -> AsyncGenerator[asyncpg.Connection, None]:
         await conn.close()
 
 
+@app.get("/health")
 @app.get("/healthz")
 async def healthz() -> JSONResponse:
     """Service health check endpoint."""
@@ -177,24 +186,100 @@ async def handle_accept_revision(
     intent_type = req.get("intent_type", "BOOK_APPOINTMENT")
     parameters = req.get("parameters", {})
     change_category = req.get("change_category", "PARAMETER_CORRECTION")
-    trace_id = req.get("trace_id", "trace-default")
-
-    async with conn.transaction():
-        new_revision = await accept_intent_revision(
-            conn,
-            workflow_id=UUID(workflow_id),
-            expected_intent_revision=expected_revision,
-            intent_type=intent_type,
-            parameters=parameters,
-            change_category=change_category,
-            trace_id=trace_id,
+    speech_language = req.get("speech_language", "ENGLISH")
+    if not isinstance(parameters, dict):
+        return JSONResponse(
+            status_code=200,
+            content={
+                "status": "NEEDS_CLARIFICATION",
+                "missing_fields": ["appointment_details"],
+                "message": "Please provide the appointment details.",
+            },
         )
+
+    if intent_type in {"BOOK_APPOINTMENT", "RESCHEDULE_APPOINTMENT"}:
+        normalized_parameters = dict(parameters)
+        timezone_name = str(normalized_parameters.get("iana_timezone", "Asia/Karachi"))
+        try:
+            slot_start, slot_end = normalize_appointment_slot(
+                normalized_parameters.get(
+                    "slot_start", normalized_parameters.get("new_slot_start")
+                ),
+                normalized_parameters.get("slot_end", normalized_parameters.get("new_slot_end")),
+                preferred_date=normalized_parameters.get("preferred_date"),
+                preferred_time=normalized_parameters.get("preferred_time"),
+                timezone_name=timezone_name,
+            )
+        except AppointmentSlotInputError as exc:
+            return JSONResponse(
+                status_code=200,
+                content={
+                    "status": "NEEDS_CLARIFICATION",
+                    "missing_fields": list(exc.missing_fields),
+                    "message": str(exc),
+                },
+            )
+        except (TypeError, ValueError):
+            return JSONResponse(
+                status_code=200,
+                content={
+                    "status": "NEEDS_CLARIFICATION",
+                    "missing_fields": ["preferred_date", "preferred_time"],
+                    "message": "Please provide a valid future appointment date and time.",
+                },
+            )
+        normalized_parameters["slot_start"] = slot_start.isoformat()
+        normalized_parameters["slot_end"] = slot_end.isoformat()
+        normalized_parameters["iana_timezone"] = timezone_name
+        if intent_type == "BOOK_APPOINTMENT":
+            try:
+                normalized_parameters["category"] = normalize_residential_service_type(
+                    str(
+                        normalized_parameters.get(
+                            "category", normalized_parameters.get("maintenance_issue", "")
+                        )
+                    )
+                )
+            except ValueError:
+                return JSONResponse(
+                    status_code=200,
+                    content={
+                        "status": "NEEDS_CLARIFICATION",
+                        "missing_fields": ["maintenance_issue"],
+                        "message": "Please describe the residential maintenance issue.",
+                    },
+                )
+        parameters = normalized_parameters
+
+    try:
+        async with conn.transaction():
+            new_revision, operation_id = await accept_live_intent_revision(
+                conn,
+                workflow_id=UUID(workflow_id),
+                expected_intent_revision=expected_revision,
+                intent_type=intent_type,
+                parameters=parameters,
+                change_category=change_category,
+                speech_language=speech_language,
+            )
+    except asyncpg.UniqueViolationError as exc:
+        if exc.constraint_name == "uq_operations_active_target_appointment":
+            raise ProblemDetailError(
+                status=409,
+                type_="https://mira.agent/problems/appointment-operation-in-progress",
+                title="Appointment update already in progress",
+                detail="Another accepted request is already changing this appointment.",
+                instance=f"/v1/workflows/{workflow_id}/revisions",
+                trace_id="trace-live-intent",
+            ) from exc
+        raise
 
     return JSONResponse(
         status_code=200,
         content={
             "workflow_id": workflow_id,
             "revision_no": new_revision,
+            "operation_id": str(operation_id) if operation_id else None,
             "status": "ACCEPTED",
         },
     )
@@ -231,6 +316,93 @@ async def get_operation(
             "applicability": row["applicability"],
             "speech_eligibility": row["speech_eligibility"],
             "reconciliation_required": row["reconciliation_required"],
+        },
+    )
+
+
+@app.get("/v1/operations/{operation_id}/resolution")
+async def get_operation_resolution(
+    operation_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """Expose current operation, receipt, and an applicable unconsumed claim permit."""
+    row = await conn.fetchrow(
+        """
+        SELECT o.id, o.workflow_id, o.intent_revision, o.processing_phase,
+               o.effect_knowledge, o.applicability, o.speech_eligibility,
+               w.current_revision,
+               vr.id AS receipt_id, vr.result AS receipt_result,
+               vr.created_at AS receipt_created_at, vr.valid_until AS receipt_valid_until,
+               vr.invalidated_at AS receipt_invalidated_at,
+               cp.id AS permit_id, cp.template_id, cp.allowed_variables,
+               cp.expires_at AS permit_expires_at
+        FROM operations o
+        JOIN workflows w ON w.id = o.workflow_id
+        LEFT JOIN LATERAL (
+            SELECT id, result, created_at, valid_until, invalidated_at
+            FROM verification_receipts
+            WHERE operation_id = o.id
+            ORDER BY created_at DESC
+            LIMIT 1
+        ) vr ON true
+        LEFT JOIN LATERAL (
+            SELECT id, template_id, allowed_variables, expires_at
+            FROM claim_permits
+            WHERE receipt_id = vr.id
+              AND state = 'AUTHORIZED'
+              AND expires_at > clock_timestamp()
+            ORDER BY created_at DESC
+            LIMIT 1
+        ) cp ON true
+        WHERE o.id = $1;
+        """,
+        UUID(operation_id),
+    )
+    if not row:
+        raise HTTPException(status_code=404, detail="Operation not found")
+
+    receipt_applicable = (
+        row["receipt_id"] is not None
+        and row["receipt_result"] == "SATISFIED"
+        and row["receipt_invalidated_at"] is None
+        and row["receipt_valid_until"] is not None
+        and row["receipt_valid_until"]
+        > datetime.now().astimezone(row["receipt_valid_until"].tzinfo)
+        and row["intent_revision"] == row["current_revision"]
+        and row["applicability"] == "CURRENT"
+    )
+    permit_available = receipt_applicable and row["permit_id"] is not None
+    return JSONResponse(
+        status_code=200,
+        content={
+            "operation_id": str(row["id"]),
+            "intent_revision": row["intent_revision"],
+            "current_revision": row["current_revision"],
+            "processing_phase": row["processing_phase"],
+            "effect_knowledge": row["effect_knowledge"],
+            "applicability": row["applicability"],
+            "speech_eligibility": row["speech_eligibility"],
+            "receipt_applicable": receipt_applicable,
+            "receipt": (
+                {
+                    "id": str(row["receipt_id"]),
+                    "result": row["receipt_result"],
+                    "created_at": row["receipt_created_at"].isoformat(),
+                    "valid_until": row["receipt_valid_until"].isoformat(),
+                }
+                if row["receipt_id"] is not None
+                else None
+            ),
+            "claim_permit": (
+                {
+                    "id": str(row["permit_id"]),
+                    "template_id": row["template_id"],
+                    "allowed_variables": row["allowed_variables"],
+                    "expires_at": row["permit_expires_at"].isoformat(),
+                }
+                if permit_available
+                else None
+            ),
         },
     )
 
@@ -288,6 +460,59 @@ async def list_handoffs(
 # ---------------------------------------------------------------------------
 
 
+@app.post("/v1/calls/{call_id}/utterances")
+async def create_call_utterance(
+    call_id: str,
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """Persist a final caller or assistant transcript, deduplicated by provider event ID."""
+    speaker = str(req.get("speaker", ""))
+    transcript = str(req.get("transcript", "")).strip()
+    provider_event_id = str(req.get("provider_event_id", "")).strip()
+    if speaker not in {"CALLER", "ASSISTANT", "SYSTEM"}:
+        raise HTTPException(status_code=422, detail="speaker must be CALLER, ASSISTANT, or SYSTEM")
+    if not transcript or len(transcript) > 10_000:
+        raise HTTPException(status_code=422, detail="transcript must contain 1 to 10000 characters")
+    if not provider_event_id or len(provider_event_id) > 255:
+        raise HTTPException(
+            status_code=422, detail="provider_event_id is required and limited to 255 characters"
+        )
+
+    async with conn.transaction():
+        row = await conn.fetchrow(
+            """
+            INSERT INTO utterances (
+                call_session_id, speaker, transcript, is_final, provider_event_id
+            )
+            SELECT cs.id, $2, $3, true, $4
+            FROM call_sessions cs
+            WHERE cs.id = $1
+            ON CONFLICT (call_session_id, provider_event_id)
+                WHERE provider_event_id IS NOT NULL
+            DO UPDATE SET transcript = EXCLUDED.transcript, is_final = true
+            RETURNING id, call_session_id, speaker, transcript, created_at;
+            """,
+            UUID(call_id),
+            speaker,
+            transcript,
+            provider_event_id,
+        )
+    if not row:
+        raise HTTPException(status_code=404, detail="Call session not found")
+
+    return JSONResponse(
+        status_code=200,
+        content={
+            "id": str(row["id"]),
+            "call_session_id": str(row["call_session_id"]),
+            "speaker": row["speaker"],
+            "transcript": row["transcript"],
+            "created_at": row["created_at"].isoformat(),
+        },
+    )
+
+
 @app.post("/v1/calls/{call_id}/audio-segments")
 async def create_audio_segment(
     call_id: str,
@@ -307,21 +532,10 @@ async def create_audio_segment(
                 status_code=422,
                 detail=f"Segment type '{segment_type}' requires an authorized claim_permit_id (Invariant 6)",
             )
-        permit_row = await conn.fetchrow(
-            """
-            SELECT cp.id, cp.state, cp.workflow_id
-            FROM claim_permits cp
-            JOIN workflows w ON cp.workflow_id = w.id
-            WHERE cp.id = $1 AND w.call_session_id = $2;
-            """,
-            claim_permit_id,
-            UUID(call_id),
+        raise HTTPException(
+            status_code=409,
+            detail="Use the ClaimPermit publish endpoint to render and consume decisive speech.",
         )
-        if not permit_row:
-            raise HTTPException(
-                status_code=422,
-                detail="Claim permit not found or does not belong to this call's workflow",
-            )
 
     async with conn.transaction():
         row = await conn.fetchrow(
@@ -354,6 +568,92 @@ async def create_audio_segment(
     )
 
 
+@app.post("/v1/calls/{call_id}/claim-permits/{permit_id}/publish")
+async def publish_permitted_speech(
+    call_id: str,
+    permit_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """Consume a current permit and persist its deterministic segment before publication."""
+    permit_uuid = UUID(permit_id)
+    call_uuid = UUID(call_id)
+    try:
+        async with conn.transaction():
+            row = await conn.fetchrow(
+                """
+                SELECT cp.id, cp.workflow_id, cp.receipt_id, cp.state,
+                       o.target_appointment_id
+                FROM claim_permits cp
+                JOIN workflows w ON w.id = cp.workflow_id
+                JOIN call_sessions cs ON cs.id = w.call_session_id
+                JOIN operations o ON o.id = (
+                    SELECT operation_id FROM verification_receipts WHERE id = cp.receipt_id
+                )
+                WHERE cp.id = $1 AND cs.id = $2;
+                """,
+                permit_uuid,
+                call_uuid,
+            )
+            if not row:
+                raise HTTPException(status_code=404, detail="ClaimPermit not found for this call")
+            await conn.fetchrow(
+                "SELECT id FROM workflows WHERE id = $1 FOR UPDATE;",
+                row["workflow_id"],
+            )
+            call_status = await conn.fetchval(
+                "SELECT status FROM call_sessions WHERE id = $1 FOR UPDATE;",
+                call_uuid,
+            )
+            if call_status != "ACTIVE":
+                raise HTTPException(status_code=409, detail="Call media is no longer active")
+
+            current_resource_version = None
+            if row["target_appointment_id"]:
+                current_resource_version = await conn.fetchval(
+                    "SELECT lock_version FROM appointments WHERE id = $1;",
+                    row["target_appointment_id"],
+                )
+            rendered_text = await consume_claim_permit_for_playback(
+                conn,
+                permit_uuid,
+                current_resource_version=current_resource_version,
+            )
+            duration_ms = max(50, len(rendered_text.split()) * 240)
+            segment = await conn.fetchrow(
+                """
+                INSERT INTO audio_segments (
+                    call_session_id, claim_permit_id, segment_type, rendered_text, duration_ms
+                )
+                VALUES ($1, $2, 'DECISIVE_OUTCOME', $3, $4)
+                RETURNING id, duration_ms;
+                """,
+                call_uuid,
+                permit_uuid,
+                rendered_text,
+                duration_ms,
+            )
+            await record_playback_event(
+                conn=conn,
+                call_session_id=call_uuid,
+                audio_segment_id=segment["id"],
+                event_type="STARTED",
+                played_ms=0,
+                event_id=f"{call_id}:{segment['id']}:started",
+            )
+    except PermitDeniedError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    return JSONResponse(
+        status_code=200,
+        content={
+            "audio_segment_id": str(segment["id"]),
+            "claim_permit_id": permit_id,
+            "rendered_text": rendered_text,
+            "duration_ms": segment["duration_ms"],
+        },
+    )
+
+
 @app.post("/v1/calls/{call_id}/playback-events")
 async def handle_playback_event(
     call_id: str,
@@ -367,6 +667,7 @@ async def handle_playback_event(
     frame_index = int(req["frame_index"]) if req.get("frame_index") is not None else None
     word_index = int(req["word_index"]) if req.get("word_index") is not None else None
     event_id = req.get("event_id")
+    exposure_unknown = bool(req.get("exposure_unknown", False))
 
     try:
         async with conn.transaction():
@@ -379,6 +680,7 @@ async def handle_playback_event(
                 frame_index=frame_index,
                 word_index=word_index,
                 event_id=event_id,
+                exposure_unknown=exposure_unknown,
             )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -394,6 +696,7 @@ async def handle_playback_event(
             "frame_index": res["frame_index"],
             "word_index": res["word_index"],
             "event_id": res["event_id"],
+            "exposure_unknown": res["exposure_unknown"],
         },
     )
 
@@ -683,6 +986,7 @@ async def handle_sip_inbound(
             dialed_trunk=dialed_trunk,
             livekit_room=room,
         )
+        reception_context = await get_reception_context(conn, call_id)
 
     return JSONResponse(
         status_code=201,
@@ -692,8 +996,63 @@ async def handle_sip_inbound(
             "workflow_id": str(workflow_id),
             "normalized_caller_phone": norm_phone,
             "livekit_room": room,
+            **reception_context,
             "status": "ACTIVE",
         },
+    )
+
+
+@app.put("/v1/calls/{call_id}/resident-profile")
+async def handle_update_call_resident_profile(
+    call_id: str,
+    req: dict[str, Any],
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """Persist only name and unit data for the resident owned by this active call."""
+    full_name = req.get("full_name")
+    unit_number = req.get("unit_number")
+    if not isinstance(full_name, str) or not isinstance(unit_number, str):
+        return JSONResponse(
+            status_code=200,
+            content={
+                "status": "NEEDS_INTAKE",
+                "missing_fields": [
+                    field
+                    for field, value in (("full_name", full_name), ("unit_number", unit_number))
+                    if not isinstance(value, str) or not value.strip()
+                ],
+            },
+        )
+    try:
+        async with conn.transaction():
+            profile = await update_resident_profile_for_call(
+                conn,
+                UUID(call_id),
+                full_name,
+                unit_number,
+            )
+    except ValueError as exc:
+        return JSONResponse(
+            status_code=200,
+            content={
+                "status": "NEEDS_INTAKE",
+                "missing_fields": ["full_name", "unit_number"],
+                "message": str(exc),
+            },
+        )
+    return JSONResponse(status_code=200, content={"status": "SAVED", **profile})
+
+
+@app.get("/v1/calls/{call_id}/appointments")
+async def handle_list_call_appointments(
+    call_id: str,
+    conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
+) -> JSONResponse:
+    """List current active appointments for the resident bound to this call."""
+    context = await get_reception_context(conn, UUID(call_id))
+    return JSONResponse(
+        status_code=200,
+        content={"appointments": context["active_appointments"]},
     )
 
 

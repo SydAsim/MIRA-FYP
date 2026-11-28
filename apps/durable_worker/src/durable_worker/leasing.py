@@ -66,7 +66,7 @@ async def fail_or_retry_job(
     job_id: UUID,
     retry_count: int,
     max_retries: int,
-    retry_delay_seconds: int = 5,
+    retry_delay_seconds: float = 5.0,
 ) -> None:
     """Schedule job for retry or mark FAILED if max retries exceeded."""
     if retry_count + 1 >= max_retries:

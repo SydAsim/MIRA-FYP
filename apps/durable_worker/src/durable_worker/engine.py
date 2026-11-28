@@ -4,7 +4,7 @@ import hashlib
 import json
 from datetime import UTC, datetime, timedelta
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import UUID
 from zoneinfo import ZoneInfo
 
 import asyncpg
@@ -76,6 +76,9 @@ class DurableWorkerEngine:
                 job_id,
                 retry_count=job["retry_count"],
                 max_retries=job["max_retries"],
+                retry_delay_seconds=0.1
+                if job_type in {"VERIFY_OPERATION", "RECONCILE_OPERATION"}
+                else 5.0,
             )
             raise
 
@@ -93,18 +96,43 @@ class DurableWorkerEngine:
         async with conn.transaction():
             op_row = await conn.fetchrow(
                 """
-                SELECT id, idempotency_key, request_hash, operation_type, intent_revision,
-                       applicability, processing_phase
-                FROM operations
-                WHERE id = $1
-                FOR UPDATE;
+                SELECT o.id, o.idempotency_key, o.request_hash, o.operation_type,
+                       o.intent_revision, o.applicability, o.processing_phase,
+                       o.target_appointment_id, w.resident_id
+                FROM operations o
+                JOIN workflows w ON w.id = o.workflow_id
+                WHERE o.id = $1
+                FOR UPDATE OF o;
                 """,
                 operation_id,
             )
             if not op_row:
                 return
 
-            # H-01: Guard against dispatching superseded or non-READY operations
+            # A reclaimed DISPATCH_RECORDED operation is ambiguous; reconcile, never resend.
+            if op_row["processing_phase"] == "DISPATCH_RECORDED":
+                await conn.execute(
+                    """
+                    UPDATE operations
+                    SET effect_knowledge = 'UNKNOWN',
+                        processing_phase = 'RECONCILING',
+                        reconciliation_required = true,
+                        updated_at = clock_timestamp()
+                    WHERE id = $1;
+                    """,
+                    operation_id,
+                )
+                await conn.execute(
+                    """
+                    INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
+                    VALUES ('RECONCILE_OPERATION', $1, $2, 'PENDING');
+                    """,
+                    workflow_id,
+                    operation_id,
+                )
+                return
+
+            # Guard against dispatching superseded or non-READY operations.
             if op_row["applicability"] != "CURRENT" or op_row["processing_phase"] != "READY":
                 logger.info(
                     "dispatch_skipped_precondition",
@@ -126,13 +154,48 @@ class DurableWorkerEngine:
                 op_row["intent_revision"],
             )
             params: dict[str, Any] = json.loads(rev_row["parameters"]) if rev_row else {}
+            resident_id: UUID = op_row["resident_id"]
             slot_start = datetime.fromisoformat(
-                params.get("slot_start", "2026-09-24T15:00:00+05:00")
+                params.get("slot_start", params.get("new_slot_start", "2026-09-24T15:00:00+05:00"))
             )
-            slot_end = datetime.fromisoformat(params.get("slot_end", "2026-09-24T15:30:00+05:00"))
+            slot_end = datetime.fromisoformat(
+                params.get("slot_end", params.get("new_slot_end", "2026-09-24T15:30:00+05:00"))
+            )
             contractor_id = UUID(
                 params.get("contractor_id", "00000000-0000-0000-0000-000000000099")
             )
+            external_booking_id: UUID | None = None
+
+            if op_row["operation_type"] != "CREATE_APPOINTMENT":
+                target = await conn.fetchrow(
+                    """
+                    SELECT provider_booking_id, status, lock_version
+                    FROM appointments
+                    WHERE id = $1 AND resident_id = $2
+                    FOR UPDATE;
+                    """,
+                    op_row["target_appointment_id"],
+                    resident_id,
+                )
+                if (
+                    not target
+                    or not target["provider_booking_id"]
+                    or target["status"] != "CONFIRMED"
+                    or target["lock_version"] != params.get("expected_resource_version")
+                ):
+                    await conn.execute(
+                        """
+                        UPDATE operations
+                        SET processing_phase = 'TERMINAL',
+                            effect_knowledge = 'ABSENT',
+                            speech_eligibility = 'BLOCKED',
+                            updated_at = clock_timestamp()
+                        WHERE id = $1;
+                        """,
+                        operation_id,
+                    )
+                    return
+                external_booking_id = target["provider_booking_id"]
 
             await conn.execute(
                 """
@@ -144,29 +207,77 @@ class DurableWorkerEngine:
                 """,
                 operation_id,
             )
-            await conn.execute(
+            endpoint_url = {
+                "CREATE_APPOINTMENT": "/api/v1/appointments",
+                "RESCHEDULE_APPOINTMENT": "/api/v1/appointments/{id}/reschedule",
+                "CANCEL_APPOINTMENT": "/api/v1/appointments/{id}/cancel",
+            }.get(op_row["operation_type"], "/api/v1/appointments")
+            attempt = await conn.fetchrow(
                 """
                 INSERT INTO operation_attempts (operation_id, attempt_no, endpoint_url, request_payload)
-                VALUES ($1, 1, '/api/v1/appointments', $2)
-                ON CONFLICT (operation_id, attempt_no) DO NOTHING;
+                VALUES ($1, 1, $2, $3)
+                ON CONFLICT (operation_id, attempt_no) DO NOTHING
+                RETURNING id, started_at;
                 """,
                 operation_id,
+                endpoint_url,
                 json.dumps(
-                    {"idempotency_key": idempotency_key, "slot_start": slot_start.isoformat()}
+                    {
+                        "idempotency_key": idempotency_key,
+                        "resident_id": str(resident_id),
+                        "provider_booking_id": (
+                            str(external_booking_id) if external_booking_id else None
+                        ),
+                        "slot_start": slot_start.isoformat(),
+                        "slot_end": slot_end.isoformat(),
+                    }
                 ),
             )
         # TX 1 committed; zero DB locks held during HTTP request
 
         # Network I/O (Outside all database transactions/locks)
-        dispatch_res = await self.provider_adapter.dispatch_create(
-            idempotency_key=idempotency_key,
-            contractor_id=contractor_id,
-            slot_start=slot_start,
-            slot_end=slot_end,
-        )
+        operation_type = op_row["operation_type"]
+        if operation_type == "CREATE_APPOINTMENT":
+            dispatch_res = await self.provider_adapter.dispatch_create(
+                idempotency_key=idempotency_key,
+                resident_id=resident_id,
+                contractor_id=contractor_id,
+                slot_start=slot_start,
+                slot_end=slot_end,
+                service_type=str(params.get("category", "PLUMBING")),
+            )
+        elif operation_type == "RESCHEDULE_APPOINTMENT" and external_booking_id:
+            dispatch_res = await self.provider_adapter.dispatch_reschedule(
+                idempotency_key=idempotency_key,
+                resident_id=resident_id,
+                external_id=external_booking_id,
+                new_start=slot_start,
+                new_end=slot_end,
+            )
+        elif operation_type == "CANCEL_APPOINTMENT" and external_booking_id:
+            dispatch_res = await self.provider_adapter.dispatch_cancel(
+                idempotency_key=idempotency_key,
+                resident_id=resident_id,
+                external_id=external_booking_id,
+            )
+        else:
+            raise ValueError(f"Unsupported operation dispatch: {operation_type}")
 
         # TX 2: Persist provider outcome or UNKNOWN recovery state
         async with conn.transaction():
+            if attempt:
+                await conn.execute(
+                    """
+                    UPDATE operation_attempts
+                    SET response_status = $1, response_body = $2,
+                        error_message = $3, finished_at = clock_timestamp()
+                    WHERE id = $4;
+                    """,
+                    200 if dispatch_res.status == "SUCCESS" else 500,
+                    json.dumps(dispatch_res.payload),
+                    dispatch_res.error_message,
+                    attempt["id"],
+                )
             if dispatch_res.effect_knowledge == EffectKnowledge.UNKNOWN:
                 # Invariant 3: UNKNOWN outcome recovery -> schedule RECONCILE_OPERATION
                 await conn.execute(
@@ -207,6 +318,18 @@ class DurableWorkerEngine:
                     workflow_id,
                     operation_id,
                 )
+            elif dispatch_res.effect_knowledge == EffectKnowledge.ABSENT:
+                await conn.execute(
+                    """
+                    UPDATE operations
+                    SET processing_phase = 'TERMINAL',
+                        effect_knowledge = 'ABSENT',
+                        speech_eligibility = 'BLOCKED',
+                        updated_at = clock_timestamp()
+                    WHERE id = $1;
+                    """,
+                    operation_id,
+                )
 
     async def _handle_reconcile(
         self,
@@ -222,9 +345,11 @@ class DurableWorkerEngine:
         async with conn.transaction():
             op_row = await conn.fetchrow(
                 """
-                SELECT id, idempotency_key, applicability, intent_revision
-                FROM operations
-                WHERE id = $1;
+                SELECT o.id, o.idempotency_key, o.applicability, o.intent_revision,
+                       o.operation_type, w.resident_id
+                FROM operations o
+                JOIN workflows w ON w.id = o.workflow_id
+                WHERE o.id = $1;
                 """,
                 operation_id,
             )
@@ -234,19 +359,185 @@ class DurableWorkerEngine:
             idempotency_key: str = op_row["idempotency_key"]
             applicability: str = op_row["applicability"]
             op_intent_revision: int = op_row["intent_revision"]
+            resident_id: UUID = op_row["resident_id"]
 
         # Network I/O 1: Query external provider status (no DB lock)
         status_res = await self.provider_adapter.lookup_by_idempotency(idempotency_key)
 
-        # Network I/O 2: Execute external compensation if found and superseded (no DB lock)
-        if status_res.found and applicability == "SUPERSEDED" and status_res.external_id:
-            await self.provider_adapter.dispatch_cancel(
-                idempotency_key=f"comp-{idempotency_key}",
-                external_id=status_res.external_id,
+        if status_res.error_message:
+            raise RuntimeError(f"Provider reconciliation lookup failed: {status_res.error_message}")
+        if status_res.found and status_res.resident_id != resident_id:
+            raise RuntimeError(
+                "Provider reconciliation returned a booking owned by another resident"
             )
 
-        # TX 2: Persist reconciliation outcome & schedule replacement operation deterministically
+        # Reconcile a superseded commit without resending the original mutation.
+        if (
+            status_res.found
+            and applicability == "SUPERSEDED"
+            and status_res.external_id
+            and status_res.status != "CANCELLED"
+        ):
+            cancel_result = await self.provider_adapter.dispatch_cancel(
+                idempotency_key=f"comp-{idempotency_key}",
+                resident_id=resident_id,
+                external_id=status_res.external_id,
+            )
+            # Always inspect postconditions after compensation, including ambiguous responses.
+            status_res = await self.provider_adapter.lookup_appointment(status_res.external_id)
+            if status_res.error_message or status_res.status != "CANCELLED":
+                raise RuntimeError(
+                    "Provider compensation remains ambiguous; reconciliation will retry safely"
+                )
+            if cancel_result.effect_knowledge == EffectKnowledge.ABSENT:
+                raise RuntimeError("Provider rejected compensation before the effect was applied")
+
         async with conn.transaction():
+            if applicability == "SUPERSEDED":
+                current = await conn.fetchrow(
+                    """
+                    SELECT w.current_revision, ir.intent_type, ir.parameters
+                    FROM workflows w
+                    LEFT JOIN intent_revisions ir
+                      ON ir.workflow_id = w.id AND ir.revision_no = w.current_revision
+                    WHERE w.id = $1
+                    FOR UPDATE OF w;
+                    """,
+                    workflow_id,
+                )
+                if current:
+                    await conn.fetch(
+                        """
+                        SELECT id FROM operations
+                        WHERE workflow_id = $1
+                          AND (
+                              id = $2
+                              OR (
+                                  intent_revision = $3
+                                  AND operation_type IN ('CANCEL_APPOINTMENT', 'CREATE_APPOINTMENT')
+                              )
+                          )
+                        ORDER BY id
+                        FOR UPDATE;
+                        """,
+                        workflow_id,
+                        operation_id,
+                        current["current_revision"],
+                    )
+                await conn.execute(
+                    """
+                    UPDATE operations
+                    SET processing_phase = 'TERMINAL',
+                        effect_knowledge = $1,
+                        speech_eligibility = 'BLOCKED',
+                        reconciliation_required = false,
+                        updated_at = clock_timestamp()
+                    WHERE id = $2;
+                    """,
+                    "COMPENSATED" if status_res.found else "ABSENT",
+                    operation_id,
+                )
+
+                if status_res.found and status_res.external_id and current:
+                    old_params_raw = await conn.fetchval(
+                        """
+                        SELECT parameters FROM intent_revisions
+                        WHERE workflow_id = $1 AND revision_no = $2;
+                        """,
+                        workflow_id,
+                        op_intent_revision,
+                    )
+                    old_params: dict[str, Any] = (
+                        json.loads(old_params_raw) if old_params_raw else {}
+                    )
+                    old_ticket_id = old_params.get("ticket_id")
+                    if not old_ticket_id:
+                        raise RuntimeError("Superseded booking has no linked maintenance ticket")
+                    old_appointment_id: UUID = await conn.fetchval(
+                        """
+                        INSERT INTO appointments (
+                            ticket_id, resident_id, contractor_id, slot_start, slot_end,
+                            iana_timezone, status, provider_booking_id
+                        )
+                        VALUES ($1, $2, $3, $4, $5, $6, 'CANCELLED', $7)
+                        ON CONFLICT (provider_booking_id) WHERE provider_booking_id IS NOT NULL
+                        DO UPDATE SET status = 'CANCELLED',
+                                      lock_version = appointments.lock_version + 1,
+                                      updated_at = clock_timestamp()
+                        RETURNING id;
+                        """,
+                        UUID(old_ticket_id),
+                        resident_id,
+                        status_res.contractor_id,
+                        status_res.slot_start,
+                        status_res.slot_end,
+                        old_params.get("timezone", "Asia/Karachi"),
+                        status_res.external_id,
+                    )
+                    await conn.execute(
+                        """
+                        UPDATE maintenance_tickets
+                        SET status = 'OPEN', updated_at = clock_timestamp()
+                        WHERE id = $1;
+                        """,
+                        UUID(old_ticket_id),
+                    )
+                    await conn.execute(
+                        """
+                        INSERT INTO effect_ledger (
+                            workflow_id, operation_id, entity_type, entity_id,
+                            effect_action, before_state, after_state
+                        )
+                        VALUES ($1, $2, 'PROVIDER_APPOINTMENT', $3, 'COMPENSATED', $4, $5);
+                        """,
+                        workflow_id,
+                        operation_id,
+                        old_appointment_id,
+                        json.dumps({"status": "CONFIRMED"}),
+                        json.dumps({"status": "CANCELLED"}),
+                    )
+                    if current["intent_type"] == "CANCEL_APPOINTMENT":
+                        await self._satisfy_reconciled_cancellation(
+                            conn,
+                            workflow_id,
+                            current["current_revision"],
+                            old_appointment_id,
+                            status_res,
+                        )
+                    elif current["intent_type"] in {"BOOK_APPOINTMENT", "RESCHEDULE_APPOINTMENT"}:
+                        await self._queue_current_replacement(
+                            conn,
+                            workflow_id,
+                            current["current_revision"],
+                            status_res.external_id,
+                        )
+
+                elif not status_res.found and current:
+                    if current["intent_type"] in {"BOOK_APPOINTMENT", "RESCHEDULE_APPOINTMENT"}:
+                        await self._queue_current_replacement(
+                            conn,
+                            workflow_id,
+                            current["current_revision"],
+                            None,
+                        )
+                    elif current["intent_type"] == "CANCEL_APPOINTMENT":
+                        await conn.execute(
+                            """
+                            UPDATE operations
+                            SET processing_phase = 'TERMINAL',
+                                effect_knowledge = 'ABSENT',
+                                applicability = 'CURRENT',
+                                speech_eligibility = 'BLOCKED',
+                                reconciliation_required = false,
+                                updated_at = clock_timestamp()
+                            WHERE workflow_id = $1 AND intent_revision = $2
+                              AND operation_type = 'CANCEL_APPOINTMENT';
+                            """,
+                            workflow_id,
+                            current["current_revision"],
+                        )
+                return
+
             if status_res.found:
                 await conn.execute(
                     """
@@ -258,111 +549,220 @@ class DurableWorkerEngine:
                     operation_id,
                 )
 
-                if applicability == "SUPERSEDED":
-                    await conn.execute(
-                        """
-                        INSERT INTO effect_ledger (
-                            workflow_id, operation_id, entity_type, entity_id, effect_action, before_state, after_state
-                        )
-                        VALUES ($1, $2, 'EXTERNAL_APPOINTMENT', $2, 'COMPENSATED', $3, $4);
-                        """,
-                        workflow_id,
-                        operation_id,
-                        json.dumps({"status": "CONFIRMED"}),
-                        json.dumps({"status": "CANCELLED"}),
-                    )
-
-                    await conn.execute(
-                        """
-                        UPDATE operations
-                        SET processing_phase = 'TERMINAL',
-                            effect_knowledge = 'COMPENSATED',
-                            speech_eligibility = 'BLOCKED',
-                            reconciliation_required = false,
-                            updated_at = clock_timestamp()
-                        WHERE id = $1;
-                        """,
-                        operation_id,
-                    )
-
-                    curr_rev: int | None = await conn.fetchval(
-                        "SELECT current_revision FROM workflows WHERE id = $1;",
-                        workflow_id,
-                    )
-                    if curr_rev and curr_rev > op_intent_revision:
-                        rev_params_raw = await conn.fetchval(
-                            """
-                            SELECT parameters
-                            FROM intent_revisions
-                            WHERE workflow_id = $1 AND revision_no = $2;
-                            """,
-                            workflow_id,
-                            curr_rev,
-                        )
-                        params_str = (
-                            json.dumps(json.loads(rev_params_raw), sort_keys=True)
-                            if rev_params_raw
-                            else "{}"
-                        )
-                        req_hash = hashlib.sha256(params_str.encode("utf-8")).hexdigest()
-                        det_idemp_key = f"op-{workflow_id}-rev{curr_rev}-create"
-
-                        new_op_id: UUID | None = await conn.fetchval(
-                            """
-                            INSERT INTO operations (
-                                id, workflow_id, intent_revision, idempotency_key, request_hash,
-                                operation_type, processing_phase, effect_knowledge, applicability, speech_eligibility
-                            )
-                            VALUES ($1, $2, $3, $4, $5, 'CREATE_APPOINTMENT', 'READY', 'NOT_ATTEMPTED', 'CURRENT', 'BLOCKED')
-                            ON CONFLICT (idempotency_key) DO NOTHING
-                            RETURNING id;
-                            """,
-                            uuid4(),
-                            workflow_id,
-                            curr_rev,
-                            det_idemp_key,
-                            req_hash,
-                        )
-                        if new_op_id:
-                            await conn.execute(
-                                """
-                                INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
-                                VALUES ('DISPATCH_OPERATION', $1, $2, 'PENDING');
-                                """,
-                                workflow_id,
-                                new_op_id,
-                            )
-                else:
-                    await conn.execute(
-                        """
-                        UPDATE operations
-                        SET processing_phase = 'VERIFYING',
-                            updated_at = clock_timestamp()
-                        WHERE id = $1;
-                        """,
-                        operation_id,
-                    )
-                    await conn.execute(
-                        """
-                        INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
-                        VALUES ('VERIFY_OPERATION', $1, $2, 'PENDING');
-                        """,
-                        workflow_id,
-                        operation_id,
-                    )
+                await conn.execute(
+                    """
+                    UPDATE operations
+                    SET processing_phase = 'VERIFYING',
+                        effect_knowledge = 'PRESENT',
+                        updated_at = clock_timestamp()
+                    WHERE id = $1;
+                    """,
+                    operation_id,
+                )
+                await conn.execute(
+                    """
+                    INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
+                    VALUES ('VERIFY_OPERATION', $1, $2, 'PENDING');
+                    """,
+                    workflow_id,
+                    operation_id,
+                )
             else:
-                if applicability == "SUPERSEDED":
-                    await conn.execute(
-                        """
-                        UPDATE operations
-                        SET processing_phase = 'TERMINAL',
-                            effect_knowledge = 'ABSENT',
-                            reconciliation_required = false,
-                            updated_at = clock_timestamp()
-                        WHERE id = $1;
-                        """,
-                        operation_id,
-                    )
+                await conn.execute(
+                    """
+                    UPDATE operations
+                    SET processing_phase = 'READY',
+                        effect_knowledge = 'ABSENT',
+                        reconciliation_required = false,
+                        updated_at = clock_timestamp()
+                    WHERE id = $1;
+                    """,
+                    operation_id,
+                )
+                await conn.execute(
+                    """
+                    INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
+                    VALUES ('DISPATCH_OPERATION', $1, $2, 'PENDING');
+                    """,
+                    workflow_id,
+                    operation_id,
+                )
+
+    async def _queue_current_replacement(
+        self,
+        conn: asyncpg.Connection,
+        workflow_id: UUID,
+        current_revision: int,
+        superseded_booking_id: UUID | None,
+    ) -> UUID:
+        """Reactivate the already-created current revision operation after reconciliation."""
+        new_op_id: UUID | None = await conn.fetchval(
+            """
+            UPDATE operations
+            SET processing_phase = 'READY',
+                effect_knowledge = 'NOT_ATTEMPTED',
+                applicability = 'CURRENT',
+                speech_eligibility = 'BLOCKED',
+                updated_at = clock_timestamp()
+            WHERE workflow_id = $1 AND intent_revision = $2
+              AND operation_type = 'CREATE_APPOINTMENT'
+            RETURNING id;
+            """,
+            workflow_id,
+            current_revision,
+        )
+        if not new_op_id:
+            raise RuntimeError("Current revision has no prepared replacement operation")
+
+        params_raw = await conn.fetchval(
+            """
+            SELECT parameters FROM intent_revisions
+            WHERE workflow_id = $1 AND revision_no = $2;
+            """,
+            workflow_id,
+            current_revision,
+        )
+        params = json.loads(params_raw) if params_raw else {}
+        if superseded_booking_id:
+            params["superseded_provider_booking_id"] = str(superseded_booking_id)
+            await conn.execute(
+                "UPDATE intent_revisions SET parameters = $1 WHERE workflow_id = $2 AND revision_no = $3;",
+                json.dumps(params),
+                workflow_id,
+                current_revision,
+            )
+        await conn.execute(
+            """
+            INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
+            VALUES ('DISPATCH_OPERATION', $1, $2, 'PENDING');
+            """,
+            workflow_id,
+            new_op_id,
+        )
+        return new_op_id
+
+    async def _satisfy_reconciled_cancellation(
+        self,
+        conn: asyncpg.Connection,
+        workflow_id: UUID,
+        current_revision: int,
+        appointment_id: UUID,
+        provider_state: Any,
+    ) -> None:
+        """Record a revision-bound cancellation receipt after provider postcondition inspection."""
+        op_id = await conn.fetchval(
+            """
+            UPDATE operations
+            SET processing_phase = 'TERMINAL',
+                effect_knowledge = 'PRESENT',
+                applicability = 'CURRENT',
+                speech_eligibility = 'CLAIM_PERMITTED',
+                target_appointment_id = $1,
+                updated_at = clock_timestamp()
+            WHERE workflow_id = $2 AND intent_revision = $3
+              AND operation_type = 'CANCEL_APPOINTMENT'
+            RETURNING id;
+            """,
+            appointment_id,
+            workflow_id,
+            current_revision,
+        )
+        if not op_id:
+            raise RuntimeError("Current cancellation operation was not prepared")
+        observed_version = await conn.fetchval(
+            "SELECT lock_version FROM appointments WHERE id = $1;",
+            appointment_id,
+        )
+        now = datetime.now(UTC)
+        receipt_id: UUID = await conn.fetchval(
+            """
+            INSERT INTO verification_receipts (
+                workflow_id, operation_id, intent_revision, result,
+                observed_resource_version, evidence_source, valid_from, valid_until
+            )
+            VALUES ($1, $2, $3, 'SATISFIED', $4, 'PROVIDER_RECONCILIATION', $5, $6)
+            RETURNING id;
+            """,
+            workflow_id,
+            op_id,
+            current_revision,
+            observed_version or provider_state.version or 1,
+            now,
+            now + timedelta(seconds=300),
+        )
+        query_hash = hashlib.sha256(
+            f"provider_booking_cancelled:{provider_state.external_id}".encode()
+        ).hexdigest()
+        await conn.execute(
+            """
+            INSERT INTO evidence_items (
+                receipt_id, predicate_type, query_hash, source_version, observed_state
+            )
+            VALUES ($1, 'PROVIDER_BOOKING_CANCELLED', $2, $3, $4);
+            """,
+            receipt_id,
+            query_hash,
+            provider_state.version or 1,
+            json.dumps(
+                {
+                    "provider_booking_id": str(provider_state.external_id),
+                    "resident_id": str(provider_state.resident_id),
+                    "status": provider_state.status,
+                }
+            ),
+        )
+        await conn.execute(
+            """
+            UPDATE maintenance_tickets
+            SET status = 'CLOSED', updated_at = clock_timestamp()
+            WHERE id = (
+                SELECT ticket_id FROM appointments WHERE id = $1
+            );
+            """,
+            appointment_id,
+        )
+        await conn.execute(
+            """
+            INSERT INTO effect_ledger (
+                workflow_id, operation_id, entity_type, entity_id,
+                effect_action, before_state, after_state
+            )
+            VALUES ($1, $2, 'APPOINTMENT', $3, 'CANCELLED', $4, $5);
+            """,
+            workflow_id,
+            op_id,
+            appointment_id,
+            json.dumps({"status": "CONFIRMED"}),
+            json.dumps({"status": "CANCELLED"}),
+        )
+        await conn.execute(
+            """
+            INSERT INTO workflow_events (
+                workflow_id, workflow_sequence, event_type, intent_revision, operation_id, payload
+            )
+            VALUES (
+                $1,
+                (SELECT COALESCE(MAX(workflow_sequence), 0) + 1
+                 FROM workflow_events WHERE workflow_id = $1),
+                'VERIFICATION_RECEIPT_CREATED',
+                $2,
+                $3,
+                $4
+            );
+            """,
+            workflow_id,
+            current_revision,
+            op_id,
+            json.dumps({"receipt_id": str(receipt_id), "result": "SATISFIED"}),
+        )
+        await conn.execute(
+            """
+            INSERT INTO reconciliation_jobs (job_type, workflow_id, operation_id, status)
+            VALUES ('AUTHORIZE_CLAIM', $1, $2, 'PENDING');
+            """,
+            workflow_id,
+            op_id,
+        )
 
     async def _handle_compensate(
         self,
@@ -423,13 +823,18 @@ class DurableWorkerEngine:
         async with conn.transaction():
             op_row = await conn.fetchrow(
                 """
-                SELECT id, idempotency_key, intent_revision, operation_type, applicability
-                FROM operations
-                WHERE id = $1;
+                SELECT o.id, o.idempotency_key, o.intent_revision, o.operation_type,
+                       o.applicability, o.target_appointment_id, o.processing_phase,
+                       w.resident_id
+                FROM operations o
+                JOIN workflows w ON w.id = o.workflow_id
+                WHERE o.id = $1;
                 """,
                 operation_id,
             )
             if not op_row:
+                return
+            if op_row["processing_phase"] == "TERMINAL":
                 return
 
             rev_row = await conn.fetchrow(
@@ -444,17 +849,46 @@ class DurableWorkerEngine:
 
         idempotency_key: str = op_row["idempotency_key"]
         desired_params: dict[str, Any] = json.loads(rev_row["parameters"]) if rev_row else {}
+        resident_id: UUID = op_row["resident_id"]
 
         # Network I/O outside transaction/locks
         status_res = await self.provider_adapter.lookup_by_idempotency(idempotency_key)
         query_hash = hashlib.sha256(f"lookup_by_idempotency:{idempotency_key}".encode()).hexdigest()
+        superseded_booking_state = None
+        superseded_booking_id = desired_params.get("superseded_provider_booking_id")
+        if superseded_booking_id:
+            superseded_booking_state = await self.provider_adapter.lookup_appointment(
+                UUID(superseded_booking_id)
+            )
 
         # Evaluate postconditions -> SATISFIED | VIOLATED | UNKNOWN
         if status_res.error_message:
             result = VerificationResult.UNKNOWN
             observed_version = status_res.version or 0
             observed_state: dict[str, Any] = {"error": status_res.error_message}
-        elif status_res.found and status_res.status == "CONFIRMED":
+        elif not status_res.found:
+            result = VerificationResult.UNKNOWN
+            observed_version = status_res.version or 0
+            observed_state = {"found": False}
+        elif status_res.resident_id != resident_id:
+            result = VerificationResult.UNKNOWN
+            observed_version = status_res.version or 0
+            observed_state = {"error": "Provider booking owner did not match workflow resident"}
+        elif op_row["operation_type"] == "CANCEL_APPOINTMENT":
+            result = (
+                VerificationResult.SATISFIED
+                if status_res.status == "CANCELLED"
+                else VerificationResult.VIOLATED
+            )
+            observed_version = status_res.version or 0
+            observed_state = {
+                "provider_booking_id": str(status_res.external_id)
+                if status_res.external_id
+                else None,
+                "resident_id": str(status_res.resident_id),
+                "status": status_res.status,
+            }
+        elif status_res.status == "CONFIRMED":
             desired_start = datetime.fromisoformat(
                 desired_params.get("slot_start", "2026-09-24T15:00:00+05:00")
             )
@@ -469,13 +903,31 @@ class DurableWorkerEngine:
                 and status_res.slot_start == desired_start
                 and status_res.slot_end == desired_end
             )
-            result = VerificationResult.SATISFIED if slot_matches else VerificationResult.VIOLATED
+            old_booking_is_cancelled = not superseded_booking_id or (
+                superseded_booking_state is not None
+                and not superseded_booking_state.error_message
+                and superseded_booking_state.status == "CANCELLED"
+                and superseded_booking_state.resident_id == resident_id
+            )
+            result = (
+                VerificationResult.SATISFIED
+                if slot_matches and old_booking_is_cancelled
+                else VerificationResult.UNKNOWN
+                if superseded_booking_id and not old_booking_is_cancelled
+                else VerificationResult.VIOLATED
+            )
             observed_version = status_res.version or 1
             observed_state = {
-                "appointment_id": str(status_res.external_id) if status_res.external_id else None,
+                "provider_booking_id": (
+                    str(status_res.external_id) if status_res.external_id else None
+                ),
+                "resident_id": str(status_res.resident_id),
                 "status": status_res.status,
                 "slot_start": status_res.slot_start.isoformat() if status_res.slot_start else None,
                 "slot_end": status_res.slot_end.isoformat() if status_res.slot_end else None,
+                "superseded_booking_status": (
+                    superseded_booking_state.status if superseded_booking_state else None
+                ),
             }
         else:
             result = VerificationResult.VIOLATED
@@ -492,10 +944,16 @@ class DurableWorkerEngine:
                 workflow_id,
             )
             op_locked = await conn.fetchrow(
-                "SELECT intent_revision, applicability FROM operations WHERE id = $1 FOR UPDATE;",
+                """
+                SELECT intent_revision, applicability, operation_type, target_appointment_id,
+                       processing_phase
+                FROM operations WHERE id = $1 FOR UPDATE;
+                """,
                 operation_id,
             )
             if not wf_row or not op_locked:
+                return
+            if op_locked["processing_phase"] == "TERMINAL":
                 return
 
             superseded = (
@@ -503,6 +961,170 @@ class DurableWorkerEngine:
                 or op_locked["applicability"] != "CURRENT"
             )
             invalidated_at = now if superseded else None
+
+            local_appointment_id = op_locked["target_appointment_id"]
+            if result == VerificationResult.SATISFIED:
+                try:
+                    if status_res.slot_start is None or status_res.slot_end is None:
+                        raise ValueError("Verified booking is missing provider slot details")
+                    verified_slot_start = status_res.slot_start
+                    verified_slot_end = status_res.slot_end
+                    verified_provider_id = status_res.external_id
+                    if verified_provider_id is None:
+                        raise ValueError("Verified booking is missing its provider ID")
+                    if op_locked["operation_type"] == "CREATE_APPOINTMENT":
+                        ticket_raw = desired_params.get("ticket_id")
+                        if not ticket_raw or status_res.contractor_id is None:
+                            raise ValueError("Verified booking is missing its ticket or contractor")
+                        local_appointment_id = await conn.fetchval(
+                            """
+                            INSERT INTO appointments (
+                                ticket_id, resident_id, contractor_id, slot_start, slot_end,
+                                iana_timezone, status, provider_booking_id
+                            )
+                            VALUES ($1, $2, $3, $4, $5, $6, 'CONFIRMED', $7)
+                            ON CONFLICT (provider_booking_id) WHERE provider_booking_id IS NOT NULL
+                            DO UPDATE SET status = 'CONFIRMED',
+                                          slot_start = EXCLUDED.slot_start,
+                                          slot_end = EXCLUDED.slot_end,
+                                          lock_version = appointments.lock_version + CASE
+                                              WHEN appointments.status IS DISTINCT FROM EXCLUDED.status
+                                                OR appointments.slot_start IS DISTINCT FROM EXCLUDED.slot_start
+                                                OR appointments.slot_end IS DISTINCT FROM EXCLUDED.slot_end
+                                              THEN 1 ELSE 0
+                                          END,
+                                          updated_at = clock_timestamp()
+                            RETURNING id;
+                            """,
+                            UUID(ticket_raw),
+                            resident_id,
+                            status_res.contractor_id,
+                            verified_slot_start,
+                            verified_slot_end,
+                            desired_params.get("timezone", "Asia/Karachi"),
+                            verified_provider_id,
+                        )
+                        await conn.execute(
+                            """
+                            UPDATE maintenance_tickets
+                            SET status = 'SCHEDULED', updated_at = clock_timestamp()
+                            WHERE id = $1;
+                            """,
+                            UUID(ticket_raw),
+                        )
+                    elif op_locked["operation_type"] == "RESCHEDULE_APPOINTMENT":
+                        local_appointment_id = await conn.fetchval(
+                            """
+                            UPDATE appointments
+                            SET slot_start = $1, slot_end = $2, status = 'CONFIRMED',
+                                lock_version = lock_version + 1, updated_at = clock_timestamp()
+                            WHERE id = $3 AND resident_id = $4
+                              AND provider_booking_id = $5
+                              AND lock_version = $6
+                            RETURNING id;
+                            """,
+                            verified_slot_start,
+                            verified_slot_end,
+                            op_locked["target_appointment_id"],
+                            resident_id,
+                            verified_provider_id,
+                            desired_params.get("expected_resource_version"),
+                        )
+                    else:
+                        local_appointment_id = await conn.fetchval(
+                            """
+                            UPDATE appointments
+                            SET status = 'CANCELLED',
+                                lock_version = lock_version + 1,
+                                updated_at = clock_timestamp()
+                            WHERE id = $1 AND resident_id = $2
+                              AND provider_booking_id = $3
+                              AND status = 'CONFIRMED'
+                              AND lock_version = $4
+                            RETURNING id;
+                            """,
+                            op_locked["target_appointment_id"],
+                            resident_id,
+                            verified_provider_id,
+                            desired_params.get("expected_resource_version"),
+                        )
+                        if local_appointment_id:
+                            await conn.execute(
+                                """
+                                UPDATE maintenance_tickets
+                                SET status = 'CLOSED', updated_at = clock_timestamp()
+                                WHERE id = (
+                                    SELECT ticket_id FROM appointments WHERE id = $1
+                                );
+                                """,
+                                local_appointment_id,
+                            )
+                    if not local_appointment_id:
+                        raise ValueError(
+                            "Appointment version or ownership changed before verification"
+                        )
+                    before_state: dict[str, Any] | None = None
+                    after_state: dict[str, Any]
+                    if op_locked["operation_type"] == "CREATE_APPOINTMENT":
+                        after_state = {
+                            "status": "CONFIRMED",
+                            "provider_booking_id": str(verified_provider_id),
+                            "slot_start": verified_slot_start.isoformat(),
+                            "slot_end": verified_slot_end.isoformat(),
+                        }
+                        effect_action = "CREATED"
+                    elif op_locked["operation_type"] == "RESCHEDULE_APPOINTMENT":
+                        before_state = {
+                            "status": "CONFIRMED",
+                            "slot_start": desired_params.get("prior_slot_start"),
+                            "slot_end": desired_params.get("prior_slot_end"),
+                        }
+                        after_state = {
+                            "status": "CONFIRMED",
+                            "slot_start": verified_slot_start.isoformat(),
+                            "slot_end": verified_slot_end.isoformat(),
+                        }
+                        effect_action = "MODIFIED"
+                    else:
+                        before_state = {"status": "CONFIRMED"}
+                        after_state = {"status": "CANCELLED"}
+                        effect_action = "CANCELLED"
+                    await conn.execute(
+                        """
+                        INSERT INTO effect_ledger (
+                            workflow_id, operation_id, entity_type, entity_id,
+                            effect_action, before_state, after_state
+                        )
+                        VALUES ($1, $2, 'APPOINTMENT', $3, $4, $5, $6);
+                        """,
+                        workflow_id,
+                        operation_id,
+                        local_appointment_id,
+                        effect_action,
+                        json.dumps(before_state) if before_state else None,
+                        json.dumps(after_state),
+                    )
+                    await conn.execute(
+                        "UPDATE operations SET target_appointment_id = $1 WHERE id = $2;",
+                        local_appointment_id,
+                        operation_id,
+                    )
+                except ValueError as exc:
+                    result = VerificationResult.UNKNOWN
+                    observed_state["local_materialization_error"] = str(exc)
+
+            if result == VerificationResult.SATISFIED and local_appointment_id is not None:
+                local_resource_version = await conn.fetchval(
+                    "SELECT lock_version FROM appointments WHERE id = $1;",
+                    local_appointment_id,
+                )
+                if local_resource_version is None:
+                    result = VerificationResult.UNKNOWN
+                    observed_state["local_materialization_error"] = (
+                        "Verified appointment is missing from the authoritative database"
+                    )
+                else:
+                    observed_version = local_resource_version
 
             receipt_id: UUID = await conn.fetchval(
                 """
@@ -536,6 +1158,50 @@ class DurableWorkerEngine:
                 query_hash,
                 observed_version,
                 json.dumps(observed_state),
+            )
+            if superseded_booking_id and superseded_booking_state:
+                old_query_hash = hashlib.sha256(
+                    f"lookup_appointment:{superseded_booking_id}".encode()
+                ).hexdigest()
+                await conn.execute(
+                    """
+                    INSERT INTO evidence_items (
+                        receipt_id, predicate_type, query_hash, source_version, observed_state
+                    )
+                    VALUES ($1, 'SUPERSEDED_BOOKING_CANCELLED', $2, $3, $4);
+                    """,
+                    receipt_id,
+                    old_query_hash,
+                    superseded_booking_state.version or 0,
+                    json.dumps(
+                        {
+                            "provider_booking_id": superseded_booking_id,
+                            "resident_id": str(superseded_booking_state.resident_id),
+                            "status": superseded_booking_state.status,
+                        }
+                    ),
+                )
+
+            await conn.execute(
+                """
+                INSERT INTO workflow_events (
+                    workflow_id, workflow_sequence, event_type, intent_revision,
+                    operation_id, payload
+                )
+                VALUES (
+                    $1,
+                    (SELECT COALESCE(MAX(workflow_sequence), 0) + 1
+                     FROM workflow_events WHERE workflow_id = $1),
+                    'VERIFICATION_RECEIPT_CREATED',
+                    $2,
+                    $3,
+                    $4
+                );
+                """,
+                workflow_id,
+                op_locked["intent_revision"],
+                operation_id,
+                json.dumps({"receipt_id": str(receipt_id), "result": result.value}),
             )
 
             if superseded:
@@ -596,17 +1262,51 @@ class DurableWorkerEngine:
                     """,
                     operation_id,
                 )
+                await conn.execute(
+                    """
+                    INSERT INTO reconciliation_jobs (
+                        job_type, workflow_id, operation_id, status, next_run_at
+                    )
+                    VALUES (
+                        'RECONCILE_OPERATION', $1, $2, 'PENDING',
+                        clock_timestamp() + interval '100 milliseconds'
+                    );
+                    """,
+                    workflow_id,
+                    operation_id,
+                )
             else:
                 await conn.execute(
                     """
                     UPDATE operations
-                    SET processing_phase = 'RECONCILING',
+                    SET processing_phase = 'TERMINAL',
+                        effect_knowledge = 'PRESENT',
+                        reconciliation_required = false,
                         speech_eligibility = 'BLOCKED',
                         updated_at = clock_timestamp()
                     WHERE id = $1;
                     """,
                     operation_id,
                 )
+                call_id = await conn.fetchval(
+                    "SELECT call_session_id FROM workflows WHERE id = $1;",
+                    workflow_id,
+                )
+                if call_id:
+                    await conn.execute(
+                        """
+                        INSERT INTO handoffs (
+                            workflow_id, call_session_id, reason, status, priority,
+                            known_facts, unknown_facts
+                        )
+                        VALUES ($1, $2, 'Provider postcondition did not match accepted intent',
+                                'PENDING', 'URGENT', $3, $4);
+                        """,
+                        workflow_id,
+                        call_id,
+                        json.dumps(observed_state),
+                        json.dumps({"verification_result": "VIOLATED"}),
+                    )
 
     async def _handle_authorize_claim(
         self,
@@ -622,7 +1322,8 @@ class DurableWorkerEngine:
             )
             op_row = await conn.fetchrow(
                 """
-                SELECT intent_revision, operation_type, effect_knowledge, applicability
+                SELECT intent_revision, operation_type, effect_knowledge, applicability,
+                       target_appointment_id
                 FROM operations
                 WHERE id = $1
                 FOR UPDATE;
@@ -684,23 +1385,12 @@ class DurableWorkerEngine:
                 """
                 SELECT a.lock_version
                 FROM appointments a
-                JOIN workflows w ON w.resident_id = a.resident_id
-                WHERE w.id = $1
-                ORDER BY a.updated_at DESC
-                LIMIT 1;
+                WHERE a.id = $1;
                 """,
-                workflow_id,
+                op_row["target_appointment_id"],
             )
-            latest_rec_ver: int | None = await conn.fetchval(
-                """
-                SELECT MAX(observed_resource_version)
-                FROM verification_receipts
-                WHERE workflow_id = $1 AND invalidated_at IS NULL;
-                """,
-                workflow_id,
-            )
-            current_resource_version = max(
-                v for v in (local_apt_ver, latest_rec_ver, 0) if v is not None
+            current_resource_version = (
+                local_apt_ver if local_apt_ver is not None else receipt.observed_resource_version
             )
 
             now = datetime.now(UTC)
@@ -742,6 +1432,7 @@ class DurableWorkerEngine:
                 workflow_id,
             )
             latest_params = json.loads(rev_rows[-1]["parameters"]) if rev_rows else {}
+            language = latest_params.get("speech_language", "ENGLISH")
             tz_name = latest_params.get("timezone", "Asia/Karachi")
             tz = ZoneInfo(tz_name)
             new_dt = datetime.fromisoformat(
@@ -782,13 +1473,35 @@ class DurableWorkerEngine:
                     old_params.get("slot_start", "2026-09-24T15:00:00+05:00")
                 ).astimezone(tz)
                 old_local_time = old_dt.strftime("%I:%M %p").lstrip("0")
-                template_id = SpeechTemplateId.COMPENSATED_V1
+                template_id = {
+                    "URDU": SpeechTemplateId.COMPENSATED_UR_V1,
+                    "ROMAN_URDU": SpeechTemplateId.COMPENSATED_ROMAN_UR_V1,
+                }.get(language, SpeechTemplateId.COMPENSATED_V1)
                 allowed_vars = {
                     "old_local_time": old_local_time,
                     "new_local_time": new_local_time,
                 }
+            elif op_row["operation_type"] == "CANCEL_APPOINTMENT":
+                template_id = {
+                    "URDU": SpeechTemplateId.CANCELLED_UR_V1,
+                    "ROMAN_URDU": SpeechTemplateId.CANCELLED_ROMAN_UR_V1,
+                }.get(language, SpeechTemplateId.CANCELLED_V1)
+                allowed_vars = {}
+            elif op_row["operation_type"] == "RESCHEDULE_APPOINTMENT":
+                template_id = {
+                    "URDU": SpeechTemplateId.RESCHEDULED_UR_V1,
+                    "ROMAN_URDU": SpeechTemplateId.RESCHEDULED_ROMAN_UR_V1,
+                }.get(language, SpeechTemplateId.RESCHEDULED_V1)
+                allowed_vars = {
+                    "local_time": new_local_time,
+                    "local_date": new_local_date,
+                    "iana_timezone": tz_name,
+                }
             else:
-                template_id = SpeechTemplateId.SATISFIED_V1
+                template_id = {
+                    "URDU": SpeechTemplateId.SATISFIED_UR_V1,
+                    "ROMAN_URDU": SpeechTemplateId.SATISFIED_ROMAN_UR_V1,
+                }.get(language, SpeechTemplateId.SATISFIED_V1)
                 allowed_vars = {
                     "service_type": latest_params.get("service_type", "plumbing"),
                     "local_time": new_local_time,

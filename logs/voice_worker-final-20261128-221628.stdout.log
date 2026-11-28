@@ -1,0 +1,400 @@
+2026-11-28 22:16:36 [info     ] background_health_server_started port=8001
+{"port": 8001, "agent_name": "mira-voice-receptionist", "event": "voice_worker_starting", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:16:36.830921+00:00"}
+dev mode is deprecated and will be removed in a future release; use `lk agent dev` instead (https://docs.livekit.io/reference/developer-tools/livekit-cli/#setup)
+in-process auto-reload has been removed from the Python CLI; use `lk agent dev` for hot-reload
+Using proactor: IocpProactor
+2026-11-28 22:16:36,864 - [36mDEBUG[0m asyncio - Using proactor: IocpProactor [90m[0m
+no system trust store found, setting SSL_CERT_FILE to the certifi bundle
+2026-11-28 22:16:36,869 - [36mDEBUG[0m livekit.agents - no system trust store found, setting SSL_CERT_FILE to the certifi bundle [90m[0m
+starting worker
+2026-11-28 22:16:36,870 - [32mINFO[0m livekit.agents - starting worker [90m{"version": "1.9.0", "rtc-version": "1.2.1"}[0m
+plugin registered
+2026-11-28 22:16:36,871 - [32mINFO[0m livekit.agents - plugin registered [90m{"plugin": "livekit.plugins.google", "version": "1.9.0"}[0m
+HTTP server listening on :56754
+2026-11-28 22:16:36,872 - [32mINFO[0m livekit.agents - HTTP server listening on :56754 [90m[0m
+event loop blocked for 434ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:16:37,319 - [33mWARNING[0m livekit.agents - event loop blocked for 434ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.434, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.4219, "task": "worker_main_task_cli", "stack": "# loop thread sampled 105ms into the stall\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 982, in <module>\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\cli.py\", line 444, in run_app\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\_legacy.py\", line 1994, in run_app\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\main.py\", line 1126, in __call__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 809, in __call__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 1305, in main\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 332, in _main\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 1227, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 748, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 490, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\main.py\", line 1445, in wrapper\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\_legacy.py\", line 1840, in dev\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\cli.py\", line 379, in _run_worker\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\cli.py\", line 359, in _worker_run\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\worker.py\", line 837, in run\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\http_context.py\", line 61, in _create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\http_context.py\", line 67, in _ssl_context_for\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+registered worker
+2026-11-28 22:16:37,746 - [32mINFO[0m livekit.agents - registered worker [90m{"agent_name": "mira-voice-receptionist", "deployment": "", "id": "AW_H7Py7dGERFUc", "url": "wss://mira-xelv4t1y.livekit.cloud", "region": "UAE", "protocol": 19}[0m
+received job request
+2026-11-28 22:44:55,225 - [32mINFO[0m livekit.agents - received job request [90m{"job_id": "AJ_7q52umBNG8N6", "dispatch_id": "AD_i42YimUYooFy", "room": "mira-call-_+923131935528_7vetgtwkQ6Df", "room_id": "RM_LrGnVDYVptfK", "agent_name": "mira-voice-receptionist", "resuming": false, "enable_recording": true}[0m
+received assignment
+2026-11-28 22:44:55,298 - [36mDEBUG[0m livekit.agents - received assignment [90m{"agent_name": "mira-voice-receptionist", "room_id": "RM_LrGnVDYVptfK", "room": "mira-call-_+923131935528_7vetgtwkQ6Df", "job_id": "AJ_7q52umBNG8N6", "dispatch_id": "AD_i42YimUYooFy", "enable_recording": true}[0m
+no warmed process available for job, waiting for one to be created
+2026-11-28 22:44:55,301 - [33mWARNING[0m livekit.agents - no warmed process available for job, waiting for one to be created [90m{"job_id": "AJ_7q52umBNG8N6"}[0m
+initializing job runner
+2026-11-28 22:44:55,309 - [32mINFO[0m livekit.agents - initializing job runner [90m{"tid": 18704}[0m
+preloaded av
+2026-11-28 22:44:55,318 - [36mDEBUG[0m livekit.agents - preloaded av [90m{"elapsed": 0.0}[0m
+preloaded the local inference models
+2026-11-28 22:44:58,237 - [36mDEBUG[0m livekit.agents - preloaded the local inference models [90m{"elapsed": 2.915}[0m
+preloaded the livekit-rtc native library
+2026-11-28 22:44:59,533 - [36mDEBUG[0m livekit.agents - preloaded the livekit-rtc native library [90m{"elapsed": 1.29}[0m
+preloaded the openai SDK resources
+2026-11-28 22:44:59,543 - [36mDEBUG[0m livekit.agents - preloaded the openai SDK resources [90m{"elapsed": 0.008}[0m
+preloaded the livekit.agents.inference exports
+2026-11-28 22:45:04,780 - [36mDEBUG[0m livekit.agents - preloaded the livekit.agents.inference exports [90m{"elapsed": 5.234}[0m
+error initializing process
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\ipc\channel.py", line 47, in arecv_message
+    return _read_message(await dplx.recv_bytes(), messages)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 35, in recv_bytes
+    len_bytes = await self._reader.readexactly(4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 752, in readexactly
+    await self._wait_for_data('readexactly')
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\ipc\proc_pool.py", line 265, in _proc_spawn_task
+    await proc.initialize()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\ipc\job_thread_executor.py", line 187, in initialize
+    init_res = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+2026-11-28 22:45:05,312 - [31mERROR[0m livekit.agents - error initializing process [90m{"tid": 18704}[0m
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\ipc\channel.py", line 47, in arecv_message
+    return _read_message(await dplx.recv_bytes(), messages)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 35, in recv_bytes
+    len_bytes = await self._reader.readexactly(4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 752, in readexactly
+    await self._wait_for_data('readexactly')
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py", line 545, in _wait_for_data
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\ipc\proc_pool.py", line 265, in _proc_spawn_task
+    await proc.initialize()
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\agents\ipc\job_thread_executor.py", line 187, in initialize
+    init_res = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+event loop blocked for 198ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\tokenize.py", line 457, in open; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:45:05,536 - [33mWARNING[0m livekit.agents - event loop blocked for 198ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\tokenize.py", line 457, in open; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.198, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.0312, "task": "Task-21", "stack": "# loop thread sampled 105ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1574, in exception\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1568, in error\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1684, in _log\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1700, in handle\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1762, in callHandlers\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1028, in handle\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 1160, in emit\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 999, in format\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 711, in format\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\logging\\__init__.py\", line 661, in formatException\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\traceback.py\", line 124, in print_exception\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\traceback.py\", line 733, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\traceback.py\", line 438, in _extract_from_extended_frame_gen\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\traceback.py\", line 323, in line\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\linecache.py\", line 30, in getline\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\linecache.py\", line 46, in getlines\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\linecache.py\", line 141, in updatecache\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\tokenize.py\", line 457, in open"}[0m
+preloaded the httpx client
+2026-11-28 22:45:05,848 - [36mDEBUG[0m livekit.agents - preloaded the httpx client [90m{"elapsed": 1.067}[0m
+Using proactor: IocpProactor
+2026-11-28 22:45:05,850 - [36mDEBUG[0m asyncio - Using proactor: IocpProactor [90m[0m
+all in-flight spawns failed to initialize, retrying
+2026-11-28 22:45:05,857 - [33mWARNING[0m livekit.agents - all in-flight spawns failed to initialize, retrying [90m{"job_id": "AJ_7q52umBNG8N6", "attempt": 1}[0m
+no warmed process available for job, waiting for one to be created
+2026-11-28 22:45:05,862 - [33mWARNING[0m livekit.agents - no warmed process available for job, waiting for one to be created [90m{"job_id": "AJ_7q52umBNG8N6"}[0m
+initializing job runner
+2026-11-28 22:45:05,865 - [32mINFO[0m livekit.agents - initializing job runner [90m{"tid": 8476}[0m
+Using proactor: IocpProactor
+2026-11-28 22:45:05,868 - [36mDEBUG[0m asyncio - Using proactor: IocpProactor [90m[0m
+job runner initialized
+2026-11-28 22:45:05,868 - [32mINFO[0m livekit.agents - job runner initialized [90m{"tid": 8476, "elapsed_time": 0.0}[0m
+{"room_name": "mira-call-_+923131935528_7vetgtwkQ6Df", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:05.879556+00:00"}
+2026-11-28 22:45:05,879 - [32mINFO[0m voice_worker - {"room_name": "mira-call-_+923131935528_7vetgtwkQ6Df", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:05.879556+00:00"} [90m[0m
+{"voice_adapter": "gemini_live", "gemini_model": "gemini-3.8-live", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:05.879556+00:00"}
+2026-11-28 22:45:05,879 - [32mINFO[0m voice_worker - {"voice_adapter": "gemini_live", "gemini_model": "gemini-3.8-live", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:05.879556+00:00"} [90m[0m
+{"model": "gemini-3.8-live", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:06.785021+00:00"}
+2026-11-28 22:45:06,785 - [32mINFO[0m voice_worker - {"model": "gemini-3.8-live", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:06.785021+00:00"} [90m[0m
+event loop blocked for 933ms importing httpcore._backends.trio at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\__init__.py", line 64, in <module>; import it at process warm-up (prewarm) instead of on first use
+2026-11-28 22:45:06,832 - [33mWARNING[0m livekit.agents - event loop blocked for 933ms importing httpcore._backends.trio at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\__init__.py", line 64, in <module>; import it at process warm-up (prewarm) instead of on first use [90m{"duration": 0.933, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.75, "task": "job_user_entrypoint", "stack": "# loop thread sampled 105ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 171, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 294, in __init__\n  [import system: 5 frames, importing httpcore._backends.trio]\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpcore\\__init__.py\", line 64, in <module>\n  [import system: 5 frames, importing httpcore._backends.trio]\n  File \"<frozen importlib._bootstrap_external>\", line 1190, in get_data", "import": "httpcore._backends.trio"}[0m
+configuring session recording
+2026-11-28 22:45:08,623 - [36mDEBUG[0m livekit.agents - configuring session recording [90m[0m
+input stream attached
+2026-11-28 22:45:08,639 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream detached
+2026-11-28 22:45:08,640 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream attached
+2026-11-28 22:45:08,645 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000207E7E91880>
+2026-11-28 22:45:12,002 - [36mDEBUG[0m livekit.agents - created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000207E7E91880> [90m[0m
+event loop blocked for 3371ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:45:12,008 - [33mWARNING[0m livekit.agents - event loop blocked for 3371ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 3.371, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 3.1875, "task": "Task-63", "stack": "# loop thread sampled 1012ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_session.py\", line 2176, in _update_activity_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_session.py\", line 2144, in _update_activity\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1083, in start\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1255, in _start_session\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1306, in _start_session_impl\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 473, in session\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 550, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\client.py\", line 426, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\client.py\", line 482, in _get_api_client\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\_api_client.py\", line 1384, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\_api_client.py\", line 1770, in _ensure_aiohttp_ssl_ctx\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+connecting to Gemini Realtime API...
+2026-11-28 22:45:12,174 - [36mDEBUG[0m livekit.plugins.google - connecting to Gemini Realtime API... [90m[0m
+event loop blocked for 168ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\typing.py", line 1592, in __eq__; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:45:12,200 - [33mWARNING[0m livekit.agents - event loop blocked for 168ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\typing.py", line 1592, in __eq__; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.168, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.1719, "task": "gemini-realtime-session", "stack": "# loop thread sampled 121ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 1065, in _main_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 1499, in _build_connect_config\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\types.py\", line 2771, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\main.py\", line 263, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_mock_val_ser.py\", line 94, in __getattr__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_mock_val_ser.py\", line 165, in handler\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\main.py\", line 683, in model_rebuild\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_model_construction.py\", line 667, in complete_model_class\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 744, in generate_schema\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 1038, in _generate_schema_inner\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 868, in _model_schema\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 1245, in _generate_md_field_schema\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 1299, in _common_field_schema\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 2252, in _apply_annotations\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_schema_generation_shared.py\", line 83, in __call__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 2231, in inner_handler\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 1043, in _generate_schema_inner\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pydantic\\_internal\\_generate_schema.py\", line 1094, in match_type\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\typing.py\", line 1592, in __eq__"}[0m
+RoomIO linked to participant
+2026-11-28 22:45:12,200 - [32mINFO[0m livekit.agents - RoomIO linked to participant [90m{"lk.pii.participant_identity": "sip_+923131935528", "lk.pii.room_name": "mira-call-_+923131935528_7vetgtwkQ6Df"}[0m
+{"participant_identity": "sip_+923131935528", "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:12.207687+00:00"}
+2026-11-28 22:45:12,208 - [32mINFO[0m voice_worker - {"participant_identity": "sip_+923131935528", "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:12.207687+00:00"} [90m[0m
+using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO`
+2026-11-28 22:45:12,274 - [36mDEBUG[0m livekit.agents - using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO` [90m[0m
+using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO`
+2026-11-28 22:45:12,275 - [36mDEBUG[0m livekit.agents - using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO` [90m[0m
+start reading stream
+2026-11-28 22:45:12,442 - [36mDEBUG[0m livekit.agents - start reading stream [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+{"call_session_id": "46e26af5-3571-45f7-8fcb-11e8ffd07902", "is_new": false, "active_appointment_count": 1, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:13.167375+00:00"}
+2026-11-28 22:45:13,167 - [32mINFO[0m voice_worker - {"call_session_id": "46e26af5-3571-45f7-8fcb-11e8ffd07902", "is_new": false, "active_appointment_count": 1, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:45:13.167375+00:00"} [90m[0m
+connecting to Gemini Realtime API...
+2026-11-28 22:45:13,448 - [36mDEBUG[0m livekit.plugins.google - connecting to Gemini Realtime API... [90m[0m
+received server content but no active generation.
+2026-11-28 22:45:15,058 - [33mWARNING[0m livekit.plugins.google - received server content but no active generation. [90m[0m
+aec warmup active, disabling interruptions for 3.00s
+2026-11-28 22:45:15,198 - [36mDEBUG[0m livekit.agents - aec warmup active, disabling interruptions for 3.00s [90m[0m
+event loop blocked for 120ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\rtc\_ffi_client.py", line 312, in request; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:45:15,336 - [33mWARNING[0m livekit.agents - event loop blocked for 120ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\livekit\rtc\_ffi_client.py", line 312, in request; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.12, "threshold": 0.1, "gc_time": 0.016, "cpu_time": 0.1094, "task": "Task-80", "stack": "# loop thread sampled 105ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\room_io\\_input.py\", line 487, in _forward_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\room_io\\_input.py\", line 209, in _forward_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\room_io\\_input.py\", line 397, in _process_frame\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\rtc\\apm.py\", line 63, in process_stream\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\rtc\\_ffi_client.py\", line 312, in request"}[0m
+event loop blocked for 199ms importing numpy.fft._pocketfft_umath at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\fft\_pocketfft.py", line 48, in <module>; import it at process warm-up (prewarm) instead of on first use
+2026-11-28 22:45:15,682 - [33mWARNING[0m livekit.agents - event loop blocked for 199ms importing numpy.fft._pocketfft_umath at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\fft\_pocketfft.py", line 48, in <module>; import it at process warm-up (prewarm) instead of on first use [90m{"duration": 0.199, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.0156, "task": "Task-75", "stack": "# loop thread sampled 90ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\transcription\\_speaking_rate.py\", line 161, in _main_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\transcription\\_speaking_rate.py\", line 206, in _compute_speaking_rate\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\transcription\\_speaking_rate.py\", line 238, in _spectral_flux\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\transcription\\_speaking_rate.py\", line 221, in _stft\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\__init__.py\", line 721, in __getattr__\n  [import system: 5 frames, importing numpy.fft._pocketfft_umath]\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\fft\\__init__.py\", line 203, in <module>\n  [import system: 7 frames, importing numpy.fft._pocketfft_umath]\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\fft\\_pocketfft.py\", line 48, in <module>\n  [import system: 7 frames, importing numpy.fft._pocketfft_umath]\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed", "import": "numpy.fft._pocketfft_umath"}[0m
+legacy transcription publishing disabled
+2026-11-28 22:45:15,735 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "agent-AJ_7q52umBNG8N6"}[0m
+aec warmup expired, re-enabling interruptions
+2026-11-28 22:45:18,192 - [36mDEBUG[0m livekit.agents - aec warmup expired, re-enabling interruptions [90m[0m
+conversation_item_added
+2026-11-28 22:45:21,468 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Hello Sayed, thank you for calling Oakwood Residential Properties, this is MIRA. How can I help you today?"}[0m
+legacy transcription publishing disabled
+2026-11-28 22:45:29,298 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "sip_+923131935528"}[0m
+conversation_item_added
+2026-11-28 22:45:34,704 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0939\u0947, \u092e\u0941\u091d\u0947 \u090f\u0915 \u0905\u092a\u0949\u0907\u0902\u091f\u092e\u0947\u0902\u091f \u092c\u0941\u0915 \u0915\u0930\u0928\u0940 \u0939\u0948\u0964"}[0m
+conversation_item_added
+2026-11-28 22:45:34,790 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Main aapki madad kar sakta hoon. Kya aap mujhe bata sakte hain ki aapko kya maintenance issue aa raha hai?"}[0m
+conversation_item_added
+2026-11-28 22:45:49,564 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Achha mujhe jo hai wo mera jo ghar ka pipe hai wo leak ho raha hai."}[0m
+conversation_item_added
+2026-11-28 22:45:49,581 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Theek hai, main plumbing issue note kar leta hoon. Kya aap mujhe preferred date aur time bata sakte hain?"}[0m
+conversation_item_added
+2026-11-28 22:45:57,957 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "29 November 2026 ko 10:00"}[0m
+executing tool
+2026-11-28 22:45:58,036 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "schedule_appointment", "lk.pii.arguments": "{\"preferred_date\": \"2026-11-29\", \"preferred_time\": \"10:00\", \"unit_number\": \"748\", \"maintenance_issue\": \"plumbing issue\", \"full_name\": \"Sayed Asim Badshah\"}", "speech_id": "speech_fc5600204182"}[0m
+tools execution completed
+2026-11-28 22:45:58,604 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_fc5600204182"}[0m
+conversation_item_added
+2026-11-28 22:46:05,086 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Kya aap mujhe thoda aur bata sakte hain ki pipe kahan se leak ho raha hai taaki main sahi details note kar sakoon?"}[0m
+conversation_item_added
+2026-11-28 22:46:11,832 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Achha washroom ka jo sink hota hai na uska pipe leak ho raha hai."}[0m
+executing tool
+2026-11-28 22:46:11,857 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "schedule_appointment", "lk.pii.arguments": "{\"unit_number\": \"748\", \"maintenance_issue\": \"washroom sink pipe leak\", \"preferred_time\": \"10:00\", \"full_name\": \"Sayed Asim Badshah\", \"preferred_date\": \"2026-11-29\"}", "speech_id": "speech_af264360e3f0"}[0m
+tools execution completed
+2026-11-28 22:46:12,231 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_af264360e3f0"}[0m
+conversation_item_added
+2026-11-28 22:46:17,608 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Kya yeh leak musalsal hai ya sirf tab hota hai jab aap pani chalate hain?"}[0m
+conversation_item_added
+2026-11-28 22:46:22,716 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u091c\u092c \u092e\u0948\u0902 \u092a\u093e\u0928\u0940 \u092a\u093f\u0932\u093e\u0924\u093e \u0939\u0942\u0902 \u0924\u094b \u0932\u0940\u0915 \u0939\u094b \u0930\u0939\u093e \u0939\u0948\u0964"}[0m
+executing tool
+2026-11-28 22:46:22,749 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "schedule_appointment", "lk.pii.arguments": "{\"full_name\": \"Sayed Asim Badshah\", \"preferred_time\": \"10:00\", \"preferred_date\": \"2026-11-29\", \"unit_number\": \"748\", \"maintenance_issue\": \"washroom sink pipe leaks when running water\"}", "speech_id": "speech_49f313056621"}[0m
+tools execution completed
+2026-11-28 22:46:23,160 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_49f313056621"}[0m
+executing tool
+2026-11-28 22:46:24,036 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "schedule_appointment", "lk.pii.arguments": "{\"preferred_time\": \"10:00\", \"full_name\": \"Sayed Asim Badshah\", \"unit_number\": \"748\", \"maintenance_issue\": \"plumbing - washroom sink leak\", \"preferred_date\": \"2026-11-29\"}", "speech_id": "speech_eb4393bcd7d2"}[0m
+tools execution completed
+2026-11-28 22:46:24,098 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_eb4393bcd7d2"}[0m
+event loop blocked for 215ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 774, in _poll; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:46:24,521 - [33mWARNING[0m livekit.agents - event loop blocked for 215ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 774, in _poll; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.215, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.0, "stack": "# loop thread sampled 105ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\windows_events.py\", line 774, in _poll"}[0m
+conversation_item_added
+2026-11-28 22:46:31,307 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Main is maslay par tawajo deta hoon. Kya main ek plumber ki visit schedule kar doon aapki preferred date aur time par?"}[0m
+conversation_item_added
+2026-11-28 22:46:35,329 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u091c\u0940 \u091c\u0940, \u092c\u093f\u0932\u094d\u0915\u0941\u0932\u0964"}[0m
+executing tool
+2026-11-28 22:46:35,366 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "schedule_appointment", "lk.pii.arguments": "{\"preferred_time\": \"10:00\", \"maintenance_issue\": \"plumbing - washroom sink leak\", \"full_name\": \"Sayed Asim Badshah\", \"preferred_date\": \"2026-11-29\", \"unit_number\": \"748\"}", "speech_id": "speech_7825a497e1cb"}[0m
+tools execution completed
+2026-11-28 22:46:35,755 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_7825a497e1cb"}[0m
+executing tool
+2026-11-28 22:46:36,415 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "schedule_appointment", "lk.pii.arguments": "{\"preferred_time\": \"10:00\", \"full_name\": \"Sayed Asim Badshah\", \"maintenance_issue\": \"Plumbing\", \"preferred_date\": \"2026-11-29\", \"unit_number\": \"748\"}", "speech_id": "speech_1005663d9808"}[0m
+{"operation_id": "d1350ce2-3dac-44ad-baaf-d4ffdfe367ff", "status": "READY", "duration_ms": 984.0, "event": "operation_claim_resolution", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:46:37.744730+00:00"}
+2026-11-28 22:46:37,744 - [32mINFO[0m voice_worker - {"operation_id": "d1350ce2-3dac-44ad-baaf-d4ffdfe367ff", "status": "READY", "duration_ms": 984.0, "event": "operation_claim_resolution", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:46:37.744730+00:00"} [90m[0m
+tools execution completed
+2026-11-28 22:46:38,124 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_1005663d9808"}[0m
+conversation_item_added
+2026-11-28 22:46:46,854 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Your plumbing appointment is confirmed for 10:00 AM on 2026-11-29 in Asia/Karachi."}[0m
+conversation_item_added
+2026-11-28 22:46:54,216 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0905\u091a\u094d\u091b\u093e"}[0m
+Gemini Live does not support removing messages
+2026-11-28 22:46:54,225 - [33mWARNING[0m livekit.plugins.google - Gemini Live does not support removing messages [90m[0m
+conversation_item_added
+2026-11-28 22:46:58,772 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Thank you."}[0m
+conversation_item_added
+2026-11-28 22:46:58,832 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Koi baat nahi! Kya main aapki kuch aur madad kar sakta hoon?"}[0m
+conversation_item_added
+2026-11-28 22:47:06,058 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0928\u0939\u0940\u0902, \u0925\u0948\u0902\u0915 \u092f\u0942\u0964"}[0m
+conversation_item_added
+2026-11-28 22:47:06,124 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Aapka din shubh ho! Khuda hafiz."}[0m
+closing agent session due to participant disconnect (disable via `RoomInputOptions.close_on_disconnect=False`)
+2026-11-28 22:47:08,400 - [32mINFO[0m livekit.agents - closing agent session due to participant disconnect (disable via `RoomInputOptions.close_on_disconnect=False`) [90m{"room": "mira-call-_+923131935528_7vetgtwkQ6Df", "participant": "sip_+923131935528", "reason": "CLIENT_INITIATED"}[0m
+stream closed
+2026-11-28 22:47:08,408 - [36mDEBUG[0m livekit.agents - stream closed [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+input stream detached
+2026-11-28 22:47:08,430 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": "sip_+923131935528", "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+send task finished.
+2026-11-28 22:47:08,432 - [36mDEBUG[0m livekit.plugins.google - send task finished. [90m[0m
+{"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:08.753152+00:00"}
+2026-11-28 22:47:08,753 - [32mINFO[0m voice_worker - {"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:08.753152+00:00"} [90m[0m
+event loop blocked for 886ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:47:09,658 - [33mWARNING[0m livekit.agents - event loop blocked for 886ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.886, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.875, "task": "job_user_entrypoint", "stack": "# loop thread sampled 89ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 962, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+session closed
+2026-11-28 22:47:09,667 - [36mDEBUG[0m livekit.agents - session closed [90m{"reason": "participant_disconnected", "error": null}[0m
+{"call_session_id": "46e26af5-3571-45f7-8fcb-11e8ffd07902", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:10.028163+00:00"}
+2026-11-28 22:47:10,028 - [32mINFO[0m voice_worker - {"call_session_id": "46e26af5-3571-45f7-8fcb-11e8ffd07902", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:10.028163+00:00"} [90m[0m
+received job request
+2026-11-28 22:47:14,950 - [32mINFO[0m livekit.agents - received job request [90m{"job_id": "AJ_YfKQYr3stWQf", "dispatch_id": "AD_MgPTe8hHijmz", "room": "mira-call-_+923131935528_7cWhMxZ3QFar", "room_id": "RM_kFBfFXyov4Xy", "agent_name": "mira-voice-receptionist", "resuming": false, "enable_recording": true}[0m
+received assignment
+2026-11-28 22:47:15,011 - [36mDEBUG[0m livekit.agents - received assignment [90m{"agent_name": "mira-voice-receptionist", "room_id": "RM_kFBfFXyov4Xy", "room": "mira-call-_+923131935528_7cWhMxZ3QFar", "job_id": "AJ_YfKQYr3stWQf", "dispatch_id": "AD_MgPTe8hHijmz", "enable_recording": true}[0m
+no warmed process available for job, waiting for one to be created
+2026-11-28 22:47:15,013 - [33mWARNING[0m livekit.agents - no warmed process available for job, waiting for one to be created [90m{"job_id": "AJ_YfKQYr3stWQf"}[0m
+initializing job runner
+2026-11-28 22:47:15,013 - [32mINFO[0m livekit.agents - initializing job runner [90m{"tid": 6484}[0m
+Using proactor: IocpProactor
+2026-11-28 22:47:15,023 - [36mDEBUG[0m asyncio - Using proactor: IocpProactor [90m[0m
+job runner initialized
+2026-11-28 22:47:15,025 - [32mINFO[0m livekit.agents - job runner initialized [90m{"tid": 6484, "elapsed_time": 0.0}[0m
+{"room_name": "mira-call-_+923131935528_7cWhMxZ3QFar", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:15.031967+00:00"}
+2026-11-28 22:47:15,031 - [32mINFO[0m voice_worker - {"room_name": "mira-call-_+923131935528_7cWhMxZ3QFar", "event": "livekit_job_started", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:15.031967+00:00"} [90m[0m
+{"voice_adapter": "gemini_live", "gemini_model": "gemini-3.8-live", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:15.031967+00:00"}
+2026-11-28 22:47:15,031 - [32mINFO[0m voice_worker - {"voice_adapter": "gemini_live", "gemini_model": "gemini-3.8-live", "google_api_key_present": true, "event": "voice_config_resolved", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:15.031967+00:00"} [90m[0m
+{"model": "gemini-3.8-live", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:15.767908+00:00"}
+2026-11-28 22:47:15,767 - [32mINFO[0m voice_worker - {"model": "gemini-3.8-live", "voice": "Puck", "event": "creating_realtime_model", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:15.767908+00:00"} [90m[0m
+event loop blocked for 715ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:47:15,781 - [33mWARNING[0m livekit.agents - event loop blocked for 715ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.715, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.7188, "task": "job_user_entrypoint", "stack": "# loop thread sampled 90ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 171, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+configuring session recording
+2026-11-28 22:47:16,372 - [36mDEBUG[0m livekit.agents - configuring session recording [90m[0m
+input stream attached
+2026-11-28 22:47:16,388 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream detached
+2026-11-28 22:47:16,394 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+input stream attached
+2026-11-28 22:47:16,400 - [36mDEBUG[0m livekit.agents - input stream attached [90m{"participant": null, "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000207E929F830>
+2026-11-28 22:47:19,016 - [36mDEBUG[0m livekit.agents - created new realtime session for activity, id=<livekit.plugins.google.realtime.realtime_api.RealtimeSession object at 0x00000207E929F830> [90m[0m
+event loop blocked for 2637ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:47:19,025 - [33mWARNING[0m livekit.agents - event loop blocked for 2637ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 2.637, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 2.4688, "task": "Task-857", "stack": "# loop thread sampled 1027ms into the stall\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\utils\\log.py\", line 17, in async_fn_logs\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_session.py\", line 2176, in _update_activity_task\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_session.py\", line 2144, in _update_activity\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1083, in start\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1255, in _start_session\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\voice\\agent_activity.py\", line 1306, in _start_session_impl\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 473, in session\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\plugins\\google\\realtime\\realtime_api.py\", line 550, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\client.py\", line 426, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\client.py\", line 482, in _get_api_client\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\_api_client.py\", line 1384, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\google\\genai\\_api_client.py\", line 1770, in _ensure_aiohttp_ssl_ctx\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+connecting to Gemini Realtime API...
+2026-11-28 22:47:19,046 - [36mDEBUG[0m livekit.plugins.google - connecting to Gemini Realtime API... [90m[0m
+RoomIO linked to participant
+2026-11-28 22:47:19,057 - [32mINFO[0m livekit.agents - RoomIO linked to participant [90m{"lk.pii.participant_identity": "sip_+923131935528", "lk.pii.room_name": "mira-call-_+923131935528_7cWhMxZ3QFar"}[0m
+{"participant_identity": "sip_+923131935528", "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:19.062717+00:00"}
+2026-11-28 22:47:19,062 - [32mINFO[0m voice_worker - {"participant_identity": "sip_+923131935528", "event": "caller_connected", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:19.062717+00:00"} [90m[0m
+using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO`
+2026-11-28 22:47:19,073 - [36mDEBUG[0m livekit.agents - using audio io: `RoomIO` -> `RecorderIO` -> `AgentSession` -> `RecorderIO` -> `TranscriptSynchronizer` -> `AudioSinkProxy` -> `RoomIO` [90m[0m
+using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO`
+2026-11-28 22:47:19,077 - [36mDEBUG[0m livekit.agents - using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO` [90m[0m
+start reading stream
+2026-11-28 22:47:19,313 - [36mDEBUG[0m livekit.agents - start reading stream [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+{"call_session_id": "150504a1-6b11-4cb1-9e25-d8557e8f837d", "is_new": false, "active_appointment_count": 2, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:19.460458+00:00"}
+2026-11-28 22:47:19,460 - [32mINFO[0m voice_worker - {"call_session_id": "150504a1-6b11-4cb1-9e25-d8557e8f837d", "is_new": false, "active_appointment_count": 2, "event": "sip_inbound_registered", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:47:19.460458+00:00"} [90m[0m
+connecting to Gemini Realtime API...
+2026-11-28 22:47:20,199 - [36mDEBUG[0m livekit.plugins.google - connecting to Gemini Realtime API... [90m[0m
+received server content but no active generation.
+2026-11-28 22:47:21,811 - [33mWARNING[0m livekit.plugins.google - received server content but no active generation. [90m[0m
+aec warmup active, disabling interruptions for 3.00s
+2026-11-28 22:47:22,049 - [36mDEBUG[0m livekit.agents - aec warmup active, disabling interruptions for 3.00s [90m[0m
+legacy transcription publishing disabled
+2026-11-28 22:47:22,311 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "agent-AJ_YfKQYr3stWQf"}[0m
+aec warmup expired, re-enabling interruptions
+2026-11-28 22:47:25,058 - [36mDEBUG[0m livekit.agents - aec warmup expired, re-enabling interruptions [90m[0m
+conversation_item_added
+2026-11-28 22:47:27,899 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Hello Sayed, thank you for calling Oakwood Residential Properties, this is MIRA. How can I help you today?"}[0m
+http_session(): creating a new httpclient ctx
+2026-11-28 22:47:31,396 - [36mDEBUG[0m livekit.agents - http_session(): creating a new httpclient ctx [90m[0m
+uploading session report to LiveKit Cloud
+2026-11-28 22:47:31,508 - [36mDEBUG[0m livekit.agents - uploading session report to LiveKit Cloud [90m[0m
+finished uploading
+2026-11-28 22:47:34,645 - [36mDEBUG[0m livekit.agents - finished uploading [90m[0m
+shutting down job task
+2026-11-28 22:47:34,648 - [36mDEBUG[0m livekit.agents - shutting down job task [90m{"reason": "parent process shutdown", "user_initiated": false}[0m
+job exiting
+2026-11-28 22:47:34,657 - [36mDEBUG[0m livekit.agents - job exiting [90m{"reason": "parent process shutdown", "tid": 8476, "job_id": "AJ_7q52umBNG8N6", "room": "mira-call-_+923131935528_7vetgtwkQ6Df", "room_id": "RM_LrGnVDYVptfK", "agent_name": "mira-voice-receptionist"}[0m
+http_session(): closing the httpclient ctx
+2026-11-28 22:47:36,039 - [36mDEBUG[0m livekit.agents - http_session(): closing the httpclient ctx [90m[0m
+conversation_item_added
+2026-11-28 22:47:36,093 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Mujhe apni appointment jo hai wo move karni hai 10:00 p.m. se 11:00 p.m. par."}[0m
+legacy transcription publishing disabled
+2026-11-28 22:47:36,104 - [36mDEBUG[0m livekit.agents - legacy transcription publishing disabled [90m{"participant": "sip_+923131935528"}[0m
+executing tool
+2026-11-28 22:47:36,127 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "list_appointments", "lk.pii.arguments": "{}", "speech_id": "speech_cc1ea0cf9a10"}[0m
+tools execution completed
+2026-11-28 22:47:36,587 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_cc1ea0cf9a10"}[0m
+conversation_item_added
+2026-11-28 22:47:44,291 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Aapki do active appointments hain, ek plumbing ke liye aur dusri electrical ke liye. Aap kaunsi appointment reschedule karna chahte hain?"}[0m
+conversation_item_added
+2026-11-28 22:47:49,244 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Yo plan B."}[0m
+executing tool
+2026-11-28 22:47:49,254 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "reschedule_appointment", "lk.pii.arguments": "{\"preferred_date\": \"2026-11-29\", \"preferred_time\": \"22:00\"}", "speech_id": "speech_0bf902627ce3"}[0m
+tools execution completed
+2026-11-28 22:47:49,283 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_0bf902627ce3"}[0m
+conversation_item_added
+2026-11-28 22:47:53,692 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Plumbing appointment ko kis date aur time par reschedule karna hai?"}[0m
+conversation_item_added
+2026-11-28 22:48:02,175 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "11:00 \u092c\u091c\u0947 \u0930\u093e\u0924 \u0915\u094b \u0915\u0932 29 \u0928\u0935\u0902\u092c\u0930"}[0m
+executing tool
+2026-11-28 22:48:02,190 - [36mDEBUG[0m livekit.agents - executing tool [90m{"function": "reschedule_appointment", "lk.pii.arguments": "{\"slot_start\": \"2026-11-29T23:00:00+05:00\", \"preferred_time\": \"23:00\", \"preferred_date\": \"2026-11-29\"}", "speech_id": "speech_4fae36932385"}[0m
+tools execution completed
+2026-11-28 22:48:02,235 - [36mDEBUG[0m livekit.agents - tools execution completed [90m{"speech_id": "speech_4fae36932385"}[0m
+conversation_item_added
+2026-11-28 22:48:09,810 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Main aapki plumbing appointment ko 29 November ko raat 11 baje par reschedule karne ki request process kar raha hoon."}[0m
+conversation_item_added
+2026-11-28 22:48:38,387 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Hello."}[0m
+conversation_item_added
+2026-11-28 22:48:38,420 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Ji, main yahan hoon. Main aapki request par kaam kar raha hoon."}[0m
+conversation_item_added
+2026-11-28 22:48:43,830 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0905\u091a\u094d\u091b\u093e\u0964"}[0m
+Gemini Live does not support removing messages
+2026-11-28 22:48:43,844 - [33mWARNING[0m livekit.plugins.google - Gemini Live does not support removing messages [90m[0m
+conversation_item_added
+2026-11-28 22:48:49,678 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Kitna time lagega?"}[0m
+conversation_item_added
+2026-11-28 22:48:49,685 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Bus kuch hi der mein aapki request confirm ho jayegi, main aapko batata hoon."}[0m
+conversation_item_added
+2026-11-28 22:49:36,487 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "\u0939\u0947\u0932\u094b, \u0915\u0939\u093e\u0902 \u0939\u094b?"}[0m
+conversation_item_added
+2026-11-28 22:49:36,537 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Main yahan hoon aur aapki request ka status track kar raha hoon jaise hi confirmation milti hai, main aapko inform karta hoon."}[0m
+conversation_item_added
+2026-11-28 22:50:29,933 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "user", "lk.pii.text": "Hello."}[0m
+conversation_item_added
+2026-11-28 22:50:29,989 - [36mDEBUG[0m livekit.agents - conversation_item_added [90m{"role": "assistant", "lk.pii.text": "Main yahan hoon aur aapki request par kaam kar raha hoon. Jaise hi confirmation aati hai, main aapko bata doonga."}[0m
+closing agent session due to participant disconnect (disable via `RoomInputOptions.close_on_disconnect=False`)
+2026-11-28 22:50:48,750 - [32mINFO[0m livekit.agents - closing agent session due to participant disconnect (disable via `RoomInputOptions.close_on_disconnect=False`) [90m{"room": "mira-call-_+923131935528_7cWhMxZ3QFar", "participant": "sip_+923131935528", "reason": "CLIENT_INITIATED"}[0m
+stream closed
+2026-11-28 22:50:48,758 - [36mDEBUG[0m livekit.agents - stream closed [90m{"participant": "sip_+923131935528", "source": "SOURCE_MICROPHONE"}[0m
+input stream detached
+2026-11-28 22:50:48,781 - [36mDEBUG[0m livekit.agents - input stream detached [90m{"participant": "sip_+923131935528", "source": "SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}[0m
+send task finished.
+2026-11-28 22:50:48,785 - [36mDEBUG[0m livekit.plugins.google - send task finished. [90m[0m
+{"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:50:49.075914+00:00"}
+2026-11-28 22:50:49,075 - [32mINFO[0m voice_worker - {"event": "agent_session_closed", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:50:49.075914+00:00"} [90m[0m
+event loop blocked for 824ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 22:50:49,931 - [33mWARNING[0m livekit.agents - event loop blocked for 824ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 707, in create_default_context; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.824, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.8125, "task": "job_user_entrypoint", "stack": "# loop thread sampled 90ms into the stall\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 962, in entrypoint\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1402, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_client.py\", line 1445, in _init_transport\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_transports\\default.py\", line 297, in __init__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\httpx\\_config.py\", line 35, in create_ssl_context\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\ssl.py\", line 707, in create_default_context"}[0m
+session closed
+2026-11-28 22:50:49,942 - [36mDEBUG[0m livekit.agents - session closed [90m{"reason": "participant_disconnected", "error": null}[0m
+{"call_session_id": "150504a1-6b11-4cb1-9e25-d8557e8f837d", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:50:50.333917+00:00"}
+2026-11-28 22:50:50,333 - [32mINFO[0m voice_worker - {"call_session_id": "150504a1-6b11-4cb1-9e25-d8557e8f837d", "event": "sip_disconnect_sent", "logger": "voice_worker", "level": "info", "timestamp": "2026-11-28T17:50:50.333917+00:00"} [90m[0m
+http_session(): creating a new httpclient ctx
+2026-11-28 22:51:12,493 - [36mDEBUG[0m livekit.agents - http_session(): creating a new httpclient ctx [90m[0m
+uploading session report to LiveKit Cloud
+2026-11-28 22:51:12,528 - [36mDEBUG[0m livekit.agents - uploading session report to LiveKit Cloud [90m[0m
+finished uploading
+2026-11-28 22:51:16,128 - [36mDEBUG[0m livekit.agents - finished uploading [90m[0m
+shutting down job task
+2026-11-28 22:51:16,140 - [36mDEBUG[0m livekit.agents - shutting down job task [90m{"reason": "room disconnected", "user_initiated": false}[0m
+job exiting
+2026-11-28 22:51:16,145 - [36mDEBUG[0m livekit.agents - job exiting [90m{"reason": "room disconnected", "tid": 6484, "job_id": "AJ_YfKQYr3stWQf", "room": "mira-call-_+923131935528_7cWhMxZ3QFar", "room_id": "RM_kFBfFXyov4Xy", "agent_name": "mira-voice-receptionist"}[0m
+http_session(): closing the httpclient ctx
+2026-11-28 22:51:17,297 - [36mDEBUG[0m livekit.agents - http_session(): closing the httpclient ctx [90m[0m
+event loop blocked for 558ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 774, in _poll; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 23:03:27,487 - [33mWARNING[0m livekit.agents - event loop blocked for 558ms at "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 774, in _poll; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.558, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.0, "stack": "# loop thread sampled 183ms into the stall\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"E:\\FYP Project\\final Fyp\\Commit_Aware_Voice_Agent_Antigravity_Pack\\apps\\voice_worker\\src\\voice_worker\\main.py\", line 982, in <module>\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\cli.py\", line 444, in run_app\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\_legacy.py\", line 1994, in run_app\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\main.py\", line 1126, in __call__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 809, in __call__\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 1305, in main\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 332, in _main\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\core.py\", line 1227, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 748, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\_click\\core.py\", line 490, in invoke\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\typer\\main.py\", line 1445, in wrapper\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\_legacy.py\", line 1840, in dev\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\livekit\\agents\\cli\\cli.py\", line 379, in _run_worker\n  File \"C:\\Users\\syeda\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\windows_events.py\", line 774, in _poll"}[0m
+failed to connect to livekit, retrying in 0s
+2026-11-28 23:11:09,356 - [33mWARNING[0m livekit.agents - failed to connect to livekit, retrying in 0s [90m{"retry_count": 1, "max_retry": 16, "error": "worker ping timed out waiting for LiveKit pong"}[0m
+registered worker
+2026-11-28 23:11:12,770 - [32mINFO[0m livekit.agents - registered worker [90m{"agent_name": "mira-voice-receptionist", "deployment": "", "id": "AW_RoYB5P2abfD5", "url": "wss://mira-xelv4t1y.livekit.cloud", "region": "UAE", "protocol": 19}[0m
+event loop blocked for 105ms; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client
+2026-11-28 23:23:21,486 - [33mWARNING[0m livekit.agents - event loop blocked for 105ms; synchronous work on the agent loop delays audio and turn handling, move it to a thread or an async client [90m{"duration": 0.105, "threshold": 0.1, "gc_time": 0.0, "cpu_time": 0.0, "stack": "# no sample: the block ended before the watchdog looked"}[0m

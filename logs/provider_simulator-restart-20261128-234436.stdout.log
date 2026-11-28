@@ -1,0 +1,21 @@
+{"port": 8010, "event": "provider_simulator_starting", "logger": "provider_simulator", "level": "info", "timestamp": "2026-11-28T18:44:39.117719+00:00"}
+{"event": "simulator_database_initialized", "logger": "provider_simulator", "level": "info", "timestamp": "2026-11-28T18:44:39.172927+00:00"}
+INFO:     127.0.0.1:53173 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62926 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /api/v1/appointments/10c4fe7f-6b22-49a2-b6b9-f35335be16c8/reschedule HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev1-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64341 - "POST /api/v1/appointments/10c4fe7f-6b22-49a2-b6b9-f35335be16c8/reschedule HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64341 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64341 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64341 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64341 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64341 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64417 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64417 - "POST /api/v1/appointments/10c4fe7f-6b22-49a2-b6b9-f35335be16c8/cancel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64417 - "GET /api/v1/appointments/10c4fe7f-6b22-49a2-b6b9-f35335be16c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64417 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64417 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64417 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64417 - "GET /api/v1/appointments/by-idempotency/op-ff239f7f-db54-4663-8a3c-ae592eeeac95-rev2-reschedule_appointment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49511 - "POST /api/v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49511 - "GET /api/v1/appointments/by-idempotency/op-7948c495-6ae4-4246-9181-86462c8be9ad-rev1-create_appointment HTTP/1.1" 200 OK

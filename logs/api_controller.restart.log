@@ -1,0 +1,146 @@
+{"port": 8000, "event": "api_controller_starting", "logger": "api_controller", "level": "info", "timestamp": "2026-11-27T20:53:00.885053+00:00"}
+INFO:     127.0.0.1:58747 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52954 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52969 - "POST /v1/telephony/sip-disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52969 - "POST /v1/telephony/sip-disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52969 - "POST /v1/telephony/sip-disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52969 - "POST /v1/telephony/sip-disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52969 - "POST /v1/telephony/sip-disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64827 - "GET /v1/public/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64827 - "GET /v1/public/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64827 - "GET /v1/calls HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+INFO:     127.0.0.1:50882 - "GET /v1/calls HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+INFO:     127.0.0.1:55965 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55965 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55965 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55965 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55965 - "GET /v1/residents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55965 - "GET /v1/residents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55965 - "GET /v1/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55965 - "GET /v1/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55965 - "GET /v1/calls HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+INFO:     127.0.0.1:49598 - "GET /v1/calls HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+INFO:     127.0.0.1:57950 - "GET /v1/evaluation/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "GET /v1/evaluation/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59302 - "POST /v1/telephony/sip-inbound HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49619 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54261 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54263 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54285 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54288 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61882 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61882 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61915 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61917 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59851 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59853 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59851 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59864 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61962 - "GET /v1/calls HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+INFO:     127.0.0.1:64836 - "GET /v1/calls HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\syeda\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+INFO:     127.0.0.1:60050 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60050 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60050 - "GET /v1/residents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60050 - "GET /v1/residents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60050 - "GET /v1/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60050 - "GET /v1/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60115 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60131 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60133 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60157 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60159 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60176 - "POST /v1/workflows/c0f2a60b-e4b6-4f7c-8d0a-b9357cfe1435/revisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60177 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60177 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57364 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57364 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64628 - "POST /v1/workflows/c0f2a60b-e4b6-4f7c-8d0a-b9357cfe1435/revisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64627 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49853 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49853 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49872 - "POST /v1/workflows/c0f2a60b-e4b6-4f7c-8d0a-b9357cfe1435/revisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49871 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49871 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58030 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58030 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58030 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58056 - "POST /v1/workflows/c0f2a60b-e4b6-4f7c-8d0a-b9357cfe1435/revisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58055 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58055 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58854 - "POST /v1/calls/b2ab72f5-e8b5-49f1-9f6f-602d86bd153f/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58860 - "POST /v1/telephony/sip-disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49859 - "POST /v1/telephony/sip-inbound HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49874 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49890 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49892 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49908 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58880 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58883 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58880 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65024 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65024 - "GET /v1/appointments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53700 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53702 - "POST /v1/calls/67c5ab65-9591-4f34-a8a3-ee38cbbb8a19/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61409 - "POST /v1/telephony/sip-disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60123 - "OPTIONS /v1/appointments/appt-confirmed-1/reschedule HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:58586 - "POST /v1/telephony/sip-inbound HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58601 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58612 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58634 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58636 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58649 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58651 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58666 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58678 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58687 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58688 - "POST /v1/calls/0e545632-886e-430d-9cd7-4d5a224026c7/utterances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58694 - "POST /v1/telephony/sip-disconnect HTTP/1.1" 200 OK

@@ -202,26 +202,14 @@ async def consume_claim_permit_for_playback(
         """
         SELECT a.lock_version
         FROM appointments a
-        JOIN workflows w ON w.resident_id = a.resident_id
-        WHERE w.id = $1
-        ORDER BY a.updated_at DESC
-        LIMIT 1;
+        JOIN operations o ON o.target_appointment_id = a.id
+        WHERE o.id = $1;
         """,
-        wf_id,
+        rec_row["operation_id"],
     )
-    latest_rec_ver: int | None = await conn.fetchval(
-        """
-        SELECT MAX(observed_resource_version)
-        FROM verification_receipts
-        WHERE workflow_id = $1 AND invalidated_at IS NULL;
-        """,
-        wf_id,
-    )
-    db_version = max(v for v in (local_apt_ver, latest_rec_ver, 0) if v is not None)
+    db_version = local_apt_ver if local_apt_ver is not None else receipt.observed_resource_version
     effective_resource_version = (
-        max(db_version, current_resource_version)
-        if current_resource_version is not None
-        else db_version
+        current_resource_version if current_resource_version is not None else db_version
     )
 
     now = datetime.now(UTC)

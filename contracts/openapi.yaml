@@ -43,6 +43,54 @@ paths:
         '201':
           description: Call created
 
+  /v1/calls/{id}/resident-profile:
+    put:
+      summary: Save caller intake details for the active call
+      operationId: updateCallResidentProfile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, unit_number]
+              properties:
+                full_name:
+                  type: string
+                  minLength: 3
+                  maxLength: 255
+                unit_number:
+                  type: string
+                  minLength: 1
+                  maxLength: 64
+      responses:
+        '200':
+          description: Intake saved or missing caller details returned
+        '404':
+          description: Active call session not found
+
+  /v1/calls/{id}/appointments:
+    get:
+      summary: List active appointments for the resident bound to the call
+      operationId: listCallAppointments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Current active appointments
+
   /v1/workflows/{id}:
     get:
       summary: Get workflow details and intent revisions
@@ -85,13 +133,32 @@ paths:
                   type: string
                 parameters:
                   type: object
+                  properties:
+                    slot_start:
+                      type: string
+                      description: ISO or relative appointment start expression
+                    slot_end:
+                      type: string
+                      description: Optional ISO or local end time
+                    preferred_date:
+                      type: string
+                    preferred_time:
+                      type: string
+                    iana_timezone:
+                      type: string
+                      default: Asia/Karachi
+                    category:
+                      type: string
                 change_category:
                   type: string
+                speech_language:
+                  type: string
+                  enum: [ENGLISH, URDU, ROMAN_URDU]
                 trace_id:
                   type: string
       responses:
         '200':
-          description: Revision accepted
+          description: Revision accepted or safe clarification required
         '409':
           description: Stale intent revision conflict
           content:
@@ -113,6 +180,23 @@ paths:
       responses:
         '200':
           description: Operation details
+        '404':
+          description: Operation not found
+
+  /v1/operations/{id}/resolution:
+    get:
+      summary: Poll operation receipt and applicable ClaimPermit
+      operationId: getOperationResolution
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Current operation, receipt applicability, and authorized permit
         '404':
           description: Operation not found
 
@@ -141,7 +225,7 @@ paths:
 
   /v1/calls/{id}/audio-segments:
     post:
-      summary: Record synthesized audio segment buffer
+      summary: Record a non-decisive synthesized audio segment
       operationId: createAudioSegment
       parameters:
         - name: id
@@ -173,6 +257,68 @@ paths:
       responses:
         '201':
           description: Audio segment created
+        '409':
+          description: Decisive speech must use the ClaimPermit publish operation
+
+  /v1/calls/{id}/claim-permits/{permit_id}/publish:
+    post:
+      summary: Consume an applicable permit and create its deterministic speech segment
+      operationId: publishPermittedSpeech
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: permit_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: ClaimPermit consumed and deterministic segment persisted
+        '404':
+          description: Permit does not belong to this call
+        '409':
+          description: Permit is stale, expired, or already consumed
+
+  /v1/calls/{id}/utterances:
+    post:
+      summary: Persist a final caller or assistant utterance idempotently
+      operationId: createCallUtterance
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [speaker, transcript, provider_event_id]
+              properties:
+                speaker:
+                  type: string
+                  enum: [CALLER, ASSISTANT, SYSTEM]
+                transcript:
+                  type: string
+                  minLength: 1
+                  maxLength: 10000
+                provider_event_id:
+                  type: string
+                  maxLength: 255
+      responses:
+        '200':
+          description: Utterance persisted or existing provider event returned
+        '404':
+          description: Call session not found
 
   /v1/calls/{id}/playback-events:
     post:
@@ -198,6 +344,9 @@ paths:
               properties:
                 event_id:
                   type: string
+                exposure_unknown:
+                  type: boolean
+                  default: false
                 audio_segment_id:
                   type: string
                   format: uuid
@@ -559,7 +708,55 @@ paths:
                   type: string
       responses:
         '201':
-          description: Session created
+          description: Session created with caller profile and active appointments
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - resident_id
+                  - resident
+                  - is_new
+                  - active_appointments
+                properties:
+                  resident_id:
+                    type: string
+                    format: uuid
+                  resident:
+                    type: object
+                    required: [name, unit, profile_complete]
+                    properties:
+                      name:
+                        type: string
+                      unit:
+                        type: string
+                      profile_complete:
+                        type: boolean
+                  is_new:
+                    type: boolean
+                  resident_profile:
+                    type: object
+                    description: Backward-compatible alias for resident profile data
+                  active_appointments:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, provider_booking_id, service_type, slot_start, lock_version]
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        provider_booking_id:
+                          type: string
+                          format: uuid
+                          nullable: true
+                        service_type:
+                          type: string
+                        slot_start:
+                          type: string
+                          format: date-time
+                        lock_version:
+                          type: integer
 
   /v1/telephony/sip-disconnect:
     post:

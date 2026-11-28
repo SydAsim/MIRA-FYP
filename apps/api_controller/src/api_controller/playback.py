@@ -23,6 +23,7 @@ async def record_playback_event(
     word_index: int | None = None,
     event_id: str | None = None,
     client_timestamp: datetime | None = None,
+    exposure_unknown: bool = False,
 ) -> dict[str, Any]:
     """Ingest playback exposure telemetry with idempotency deduplication.
 
@@ -39,7 +40,8 @@ async def record_playback_event(
         existing = await conn.fetchrow(
             """
             SELECT id, audio_segment_id, call_session_id, event_type, played_ms,
-                   frame_index, word_index, event_id, client_timestamp, created_at
+                   frame_index, word_index, event_id, client_timestamp, exposure_unknown,
+                   created_at
             FROM playback_events
             WHERE event_id = $1;
             """,
@@ -71,13 +73,13 @@ async def record_playback_event(
         """
         INSERT INTO playback_events (
             id, audio_segment_id, call_session_id, event_type,
-            played_ms, frame_index, word_index, event_id, client_timestamp
+            played_ms, frame_index, word_index, event_id, client_timestamp, exposure_unknown
         ) VALUES (
             gen_random_uuid(), $1, $2, $3,
-            $4, $5, $6, $7, $8
+            $4, $5, $6, $7, $8, $9
         )
         RETURNING id, audio_segment_id, call_session_id, event_type, played_ms,
-                  frame_index, word_index, event_id, client_timestamp, created_at;
+                  frame_index, word_index, event_id, client_timestamp, exposure_unknown, created_at;
         """,
         audio_segment_id,
         call_session_id,
@@ -87,6 +89,7 @@ async def record_playback_event(
         word_index,
         event_id,
         ts,
+        exposure_unknown,
     )
 
     # 3. Check for Stale Decisive Audio Exposure & Invariant 8
@@ -115,7 +118,9 @@ async def record_playback_event(
                 if stale_rev < curr_rev:
                     # Check if decisive span was exposed (>= 1000ms or word >= 4 in a decisive segment)
                     decisive_heard = segment["segment_type"] in ("DECISIVE_OUTCOME", "REPAIR") and (
-                        played_ms >= 1000 or (word_index is not None and word_index >= 4)
+                        exposure_unknown
+                        or played_ms >= 1000
+                        or (word_index is not None and word_index >= 4)
                     )
 
                     # C-01: Include COMPLETED alongside PARTLY_PLAYED, INTERRUPTED, and STARTED
@@ -296,7 +301,7 @@ async def get_call_timeline(
     pbe = await conn.fetch(
         """
         SELECT id, audio_segment_id, event_type, played_ms, frame_index, word_index,
-               event_id, client_timestamp, created_at
+               event_id, client_timestamp, exposure_unknown, created_at
         FROM playback_events
         WHERE call_session_id = $1
         ORDER BY created_at ASC;
@@ -314,6 +319,7 @@ async def get_call_timeline(
                 "frame_index": p["frame_index"],
                 "word_index": p["word_index"],
                 "event_id": p["event_id"],
+                "exposure_unknown": p["exposure_unknown"],
                 "client_timestamp": p["client_timestamp"].isoformat(),
                 "created_at": p["created_at"].isoformat(),
             }

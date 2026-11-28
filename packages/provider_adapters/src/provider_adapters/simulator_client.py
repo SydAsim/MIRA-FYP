@@ -35,15 +35,19 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
     async def dispatch_create(
         self,
         idempotency_key: str,
+        resident_id: UUID,
         contractor_id: UUID,
         slot_start: datetime,
         slot_end: datetime,
+        service_type: str = "PLUMBING",
     ) -> ProviderDispatchResult:
         payload = {
             "idempotency_key": idempotency_key,
+            "resident_id": str(resident_id),
             "contractor_id": str(contractor_id),
             "slot_start": slot_start.isoformat(),
             "slot_end": slot_end.isoformat(),
+            "service_type": service_type,
         }
         client = await self._get_client()
         try:
@@ -95,12 +99,14 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
     async def dispatch_reschedule(
         self,
         idempotency_key: str,
+        resident_id: UUID,
         external_id: UUID,
         new_start: datetime,
         new_end: datetime,
     ) -> ProviderDispatchResult:
         payload = {
             "idempotency_key": idempotency_key,
+            "resident_id": str(resident_id),
             "new_start": new_start.isoformat(),
             "new_end": new_end.isoformat(),
         }
@@ -138,9 +144,10 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
     async def dispatch_cancel(
         self,
         idempotency_key: str,
+        resident_id: UUID,
         external_id: UUID,
     ) -> ProviderDispatchResult:
-        payload = {"idempotency_key": idempotency_key}
+        payload = {"idempotency_key": idempotency_key, "resident_id": str(resident_id)}
         client = await self._get_client()
         try:
             res = await client.post(
@@ -152,7 +159,7 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
                 data: dict[str, Any] = res.json()
                 return ProviderDispatchResult(
                     status="SUCCESS",
-                    effect_knowledge=EffectKnowledge.COMPENSATED,
+                    effect_knowledge=EffectKnowledge.PRESENT,
                     external_id=external_id,
                     payload=data,
                 )
@@ -191,7 +198,8 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
                     slot_start=datetime.fromisoformat(data["slot_start"]),
                     slot_end=datetime.fromisoformat(data["slot_end"]),
                     version=data.get("version"),
-                    external_id=UUID(data["appointment_id"]),
+                    external_id=UUID(data["provider_booking_id"]),
+                    resident_id=UUID(data["resident_id"]),
                 )
             if res.status_code == 404:
                 return ProviderStatusResult(
@@ -211,7 +219,7 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
                 version=None,
                 error_message=res.text,
             )
-        except Exception as exc:
+        except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
             return ProviderStatusResult(
                 found=False,
                 status=None,
@@ -241,7 +249,8 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
                     slot_start=datetime.fromisoformat(data["slot_start"]),
                     slot_end=datetime.fromisoformat(data["slot_end"]),
                     version=data.get("version"),
-                    external_id=UUID(data["appointment_id"]),
+                    external_id=UUID(data["provider_booking_id"]),
+                    resident_id=UUID(data["resident_id"]),
                 )
             if res.status_code == 404:
                 return ProviderStatusResult(
@@ -261,7 +270,7 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
                 version=None,
                 error_message=res.text,
             )
-        except Exception as exc:
+        except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
             return ProviderStatusResult(
                 found=False,
                 status=None,
@@ -271,3 +280,27 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
                 version=None,
                 error_message=str(exc),
             )
+
+    async def lookup_by_resident(self, resident_id: UUID) -> list[ProviderStatusResult]:
+        client = await self._get_client()
+        try:
+            res = await client.get(
+                f"{self.base_url}/api/v1/appointments/by-resident/{resident_id}",
+                timeout=self.timeout_seconds,
+            )
+            res.raise_for_status()
+            return [
+                ProviderStatusResult(
+                    found=True,
+                    status=data["status"],
+                    contractor_id=UUID(data["contractor_id"]),
+                    slot_start=datetime.fromisoformat(data["slot_start"]),
+                    slot_end=datetime.fromisoformat(data["slot_end"]),
+                    version=data.get("version"),
+                    external_id=UUID(data["provider_booking_id"]),
+                    resident_id=UUID(data["resident_id"]),
+                )
+                for data in res.json()
+            ]
+        except (httpx.TimeoutException, httpx.NetworkError) as exc:
+            raise RuntimeError(f"Provider resident lookup failed: {exc}") from exc
