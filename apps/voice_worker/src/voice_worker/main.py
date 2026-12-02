@@ -139,16 +139,36 @@ async def entrypoint(ctx: JobContext) -> None:
                 },
                 timeout=5.0,
             )
-            if resp.status_code in (200, 201):
-                session_data = resp.json()
-                logger.info("sip_inbound_registered", session_data=session_data)
-            else:
-                logger.warning("sip_inbound_registration_returned_non_200", status=resp.status_code)
-        except Exception as e:
-            logger.error("sip_inbound_failed", error=str(e))
+        except httpx.HTTPError as exc:
+            logger.error("sip_inbound_failed", error=str(exc))
+            raise RuntimeError("Unable to create the durable call session.") from exc
 
-    workflow_id = session_data.get("workflow_id") or str(uuid4())
-    call_session_id = session_data.get("call_session_id") or str(uuid4())
+        if resp.status_code not in (200, 201):
+            logger.error("sip_inbound_registration_rejected", status=resp.status_code)
+            raise RuntimeError(
+                f"Unable to create the durable call session: HTTP {resp.status_code}."
+            )
+
+        try:
+            payload = resp.json()
+        except ValueError as exc:
+            logger.error(
+                "sip_inbound_response_invalid_json",
+                status=resp.status_code,
+                error=str(exc),
+            )
+            raise RuntimeError("SIP inbound registration returned invalid JSON.") from exc
+        if not isinstance(payload, dict):
+            raise RuntimeError("SIP inbound registration returned an invalid response shape.")
+        session_data = payload
+
+    workflow_id = session_data.get("workflow_id")
+    call_session_id = session_data.get("call_session_id")
+    if not isinstance(workflow_id, str) or not workflow_id:
+        raise RuntimeError("SIP inbound registration omitted the workflow ID.")
+    if not isinstance(call_session_id, str) or not call_session_id:
+        raise RuntimeError("SIP inbound registration omitted the call session ID.")
+    logger.info("sip_inbound_registered", call_session_id=call_session_id, workflow_id=workflow_id)
 
     voice_adapter_mode = os.getenv("VOICE_ADAPTER", "gemini_live").lower()
     gemini_model_name = os.getenv(

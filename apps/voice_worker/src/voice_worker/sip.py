@@ -8,71 +8,11 @@ Supports native US LiveKit phone numbers (+1) and Pakistani PSTN / Mobile:
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from typing import Any
 from uuid import uuid4
 
-
-def normalize_e164_phone(phone: str | None, default_country: str = "PK") -> str | None:
-    """Normalize raw caller phone numbers into strict E.164 international format.
-
-    Handles:
-    - US (+1... or 10-digit 4155551234)
-    - Pakistan Peshawar Landline (091... -> +9291...)
-    - Pakistan Mobile (0300... -> +92300...)
-    - Clean international numbers already prefixed with '+'
-    """
-    if not phone:
-        return None
-
-    cleaned = phone.strip()
-    if not cleaned:
-        return None
-
-    # Already valid E.164 with plus
-    if cleaned.startswith("+"):
-        digits = re.sub(r"\D", "", cleaned[1:])
-        return f"+{digits}" if digits else None
-
-    # Handle double zero international prefix (0092... / 001...)
-    if cleaned.startswith("00"):
-        digits = re.sub(r"\D", "", cleaned[2:])
-        return f"+{digits}" if digits else None
-
-    # Strip all non-digit characters
-    digits = re.sub(r"\D", "", cleaned)
-    if not digits:
-        return None
-
-    # 1. US numbers (11 digits starting with 1, or 10 digits when default_country is US)
-    if len(digits) == 11 and digits.startswith("1"):
-        return f"+{digits}"
-    if len(digits) == 10 and default_country.upper() == "US":
-        return f"+1{digits}"
-
-    # 2. Pakistan Peshawar landline: 091XXXXXXX (total 10 digits with 0) or 91XXXXXXX (9 digits)
-    if digits.startswith("091"):
-        # e.g. 091 527 1234 -> +92 91 527 1234
-        return f"+9291{digits[3:]}"
-    if digits.startswith("91") and len(digits) == 9:
-        return f"+92{digits}"
-
-    # 3. Pakistan Mobile: 03XXXXXXXXX (total 11 digits with 0) or 3XXXXXXXXX (10 digits)
-    if digits.startswith("03") and len(digits) == 11:
-        # e.g. 0300 1234567 -> +92 300 1234567
-        return f"+92{digits[1:]}"
-    if digits.startswith("3") and len(digits) == 10:
-        return f"+92{digits}"
-
-    # 4. Standard Pakistan format with 92 country code already (e.g. 923001234567 or 92915271234)
-    if digits.startswith("92") and len(digits) in (11, 12):
-        return f"+{digits}"
-
-    # 5. Fallback based on default country
-    if default_country.upper() == "US":
-        return f"+1{digits}"
-    return f"+92{digits.lstrip('0')}"
+from domain.phone_number import normalize_e164_phone as normalize_e164_phone
 
 
 @dataclass(frozen=True)

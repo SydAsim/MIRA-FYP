@@ -24,6 +24,7 @@ import httpx
 import pytest
 from api_controller.commands import record_sip_disconnect, resolve_or_create_sip_caller
 from api_controller.main import app
+from domain.phone_number import normalize_e164_phone
 from durable_worker.engine import DurableWorkerEngine
 from fastapi.testclient import TestClient
 from protocol import InterruptionType
@@ -36,10 +37,7 @@ from voice_worker.adapters.gemini_live import (
     GeminiLiveVoiceAdapter,
 )
 from voice_worker.livekit import extract_participant_context
-from voice_worker.sip import (
-    extract_sip_participant_context,
-    normalize_e164_phone,
-)
+from voice_worker.sip import extract_sip_participant_context
 
 DB_URL = os.getenv(
     "DATABASE_URL", "postgresql://mira_user:mira_password@localhost:15432/mira_db"

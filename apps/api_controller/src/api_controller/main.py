@@ -13,6 +13,7 @@ from domain.appointment_time import (
     normalize_appointment_slot,
     normalize_residential_service_type,
 )
+from domain.phone_number import normalize_e164_phone
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -968,8 +969,6 @@ async def handle_sip_inbound(
     conn: asyncpg.Connection = Depends(get_db_conn),  # noqa: B008
 ) -> JSONResponse:
     """S17/Telephony: Inbound SIP participant auto-resolution and session init."""
-    from voice_worker.sip import normalize_e164_phone
-
     raw_phone = req.get("caller_phone") or req.get("sip.phoneNumber")
     if not raw_phone:
         raise ProblemDetailError(
