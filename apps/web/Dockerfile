@@ -9,10 +9,12 @@ COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* ./
 COPY apps/web/package.json ./apps/web/
 
 WORKDIR /app/apps/web
-RUN pnpm install --frozen-lockfile || pnpm install
+RUN pnpm install --frozen-lockfile
 
 COPY apps/web/ ./
-RUN pnpm build || true
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_WS_URL
+RUN pnpm build
 
 EXPOSE 3000
 

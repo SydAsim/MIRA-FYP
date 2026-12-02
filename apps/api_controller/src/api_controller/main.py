@@ -14,6 +14,7 @@ from domain.appointment_time import (
     normalize_residential_service_type,
 )
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from observability.logging import get_logger, setup_logging
 
@@ -71,6 +72,14 @@ app = FastAPI(
     title="Commit-Aware Voice Agent - API Controller",
     version="0.1.0",
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[os.getenv("WEB_ORIGIN", "http://localhost:3000")],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

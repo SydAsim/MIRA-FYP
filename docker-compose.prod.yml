@@ -1,0 +1,171 @@
+name: mira
+
+services:
+  postgres:
+    image: postgres:16.9-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${MIRA_POSTGRES_USER:?MIRA_POSTGRES_USER is required}"
+      POSTGRES_PASSWORD: "${MIRA_POSTGRES_PASSWORD:?MIRA_POSTGRES_PASSWORD is required}"
+      POSTGRES_DB: "${MIRA_POSTGRES_DB:?MIRA_POSTGRES_DB is required}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend
+
+  simulator-postgres:
+    image: postgres:16.9-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${MIRA_SIMULATOR_POSTGRES_USER:?MIRA_SIMULATOR_POSTGRES_USER is required}"
+      POSTGRES_PASSWORD: "${MIRA_SIMULATOR_POSTGRES_PASSWORD:?MIRA_SIMULATOR_POSTGRES_PASSWORD is required}"
+      POSTGRES_DB: "${MIRA_SIMULATOR_POSTGRES_DB:?MIRA_SIMULATOR_POSTGRES_DB is required}"
+    volumes:
+      - simulator_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend
+
+  api-controller:
+    build:
+      context: .
+      dockerfile: apps/api_controller/Dockerfile
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      LOG_LEVEL: INFO
+      DATABASE_URL: "${MIRA_DATABASE_URL:?MIRA_DATABASE_URL is required}"
+      WEB_ORIGIN: "${MIRA_WEB_ORIGIN:?MIRA_WEB_ORIGIN is required}"
+    command:
+      - sh
+      - -c
+      - alembic upgrade head && exec uvicorn api_controller.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - backend
+
+  provider-simulator:
+    build:
+      context: .
+      dockerfile: research/provider_simulator/Dockerfile
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      LOG_LEVEL: INFO
+      SIMULATOR_DATABASE_URL: "${MIRA_SIMULATOR_DATABASE_URL:?MIRA_SIMULATOR_DATABASE_URL is required}"
+    depends_on:
+      simulator-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8010/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - backend
+
+  durable-worker:
+    build:
+      context: .
+      dockerfile: apps/durable_worker/Dockerfile
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      LOG_LEVEL: INFO
+      DATABASE_URL: "${MIRA_DATABASE_URL:?MIRA_DATABASE_URL is required}"
+      PROVIDER_SIMULATOR_URL: http://provider-simulator:8010
+    depends_on:
+      postgres:
+        condition: service_healthy
+      provider-simulator:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8002/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - backend
+
+  voice-worker:
+    build:
+      context: .
+      dockerfile: apps/voice_worker/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: "${MIRA_DATABASE_URL:?MIRA_DATABASE_URL is required}"
+      API_CONTROLLER_URL: http://api-controller:8000
+      VOICE_WORKER_PORT: "8001"
+    depends_on:
+      api-controller:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8001/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - backend
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: "http://${MIRA_PUBLIC_HOST:?MIRA_PUBLIC_HOST is required}:8000"
+        NEXT_PUBLIC_WS_URL: "ws://${MIRA_PUBLIC_HOST:?MIRA_PUBLIC_HOST is required}:8000"
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "3000:3000"
+    depends_on:
+      api-controller:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  simulator_postgres_data:

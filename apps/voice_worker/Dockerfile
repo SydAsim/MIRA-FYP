@@ -18,6 +18,10 @@ RUN pip install --no-cache-dir \
     asyncpg==0.31.0 \
     psycopg[binary]==3.3.6 \
     structlog==25.5.0 \
+    livekit==1.1.13 \
+    livekit-agents==1.6.7 \
+    livekit-plugins-google==1.6.7 \
+    python-dotenv==1.2.4 \
     uvicorn[standard]>=0.34.0 \
     httpx>=0.28.0
 
@@ -26,4 +30,4 @@ COPY apps/voice_worker/ apps/voice_worker/
 
 EXPOSE 8001
 
-CMD ["uvicorn", "voice_worker.main:app", "--host", "0.0.0.0", "--port", "8001"]
+CMD ["python", "-m", "voice_worker.main", "start"]

@@ -20,7 +20,7 @@ target_metadata = None
 database_url = os.getenv(
     "DATABASE_URL", "postgresql+asyncpg://mira_user:mira_password@localhost:15432/mira_db"
 )
-config.set_main_option("sqlalchemy.url", database_url)
+config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 
 def run_migrations_offline() -> None:

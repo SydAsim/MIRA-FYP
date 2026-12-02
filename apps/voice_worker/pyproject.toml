@@ -6,6 +6,10 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.141.0",
     "uvicorn[standard]>=0.34.0",
+    "livekit==1.1.13",
+    "livekit-agents==1.6.7",
+    "livekit-plugins-google==1.6.7",
+    "python-dotenv==1.2.4",
     "mira-observability",
     "mira-domain",
     "mira-protocol",

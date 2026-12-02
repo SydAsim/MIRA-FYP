@@ -17,12 +17,15 @@ RUN pip install --no-cache-dir \
     sqlalchemy==2.0.54 \
     asyncpg==0.31.0 \
     psycopg[binary]==3.3.6 \
+    alembic==1.20.0 \
     structlog==25.5.0 \
     uvicorn[standard]>=0.34.0 \
     httpx>=0.28.0
 
 COPY packages/ packages/
 COPY apps/api_controller/ apps/api_controller/
+COPY alembic.ini .
+COPY database/migrations/ database/migrations/
 
 EXPOSE 8000
 
