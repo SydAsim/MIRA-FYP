@@ -1,24 +1,15 @@
-FROM node:22-alpine AS base
+FROM node:22-alpine AS build
 
 WORKDIR /app
-
-RUN apk add --no-cache libc6-compat
-RUN npm install -g pnpm@11.0.8
-
-COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* ./
-COPY apps/web/package.json ./apps/web/
-
-WORKDIR /app/apps/web
-RUN pnpm install --frozen-lockfile
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
 
 COPY apps/web/ ./
-ARG NEXT_PUBLIC_API_URL
-ARG NEXT_PUBLIC_WS_URL
-RUN pnpm build
+RUN npm run build
+
+FROM nginx:1.27-alpine
+
+COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 3000
-
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
-
-CMD ["pnpm", "start"]

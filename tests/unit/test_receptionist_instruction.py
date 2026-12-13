@@ -5,14 +5,16 @@ from voice_worker.adapters.gemini_live import (
 )
 
 
-def test_builds_rental_receptionist_greeting_and_intake_instructions() -> None:
+def test_builds_clinic_receptionist_instructions_with_commit_gated_outcomes() -> None:
     prompt = build_mira_system_instruction(
-        business_name="Oakwood Homes",
+        business_name="MIRA Clinic",
+        persona="clinic_receptionist",
         resident_profile={
             "name": "Amina Khan",
             "unit_number": "4B",
             "profile_complete": True,
         },
+        clinic_doctors=["Dr. Nadia Raza", "Dr. Tariq Mehmood"],
         active_appointments=[
             {
                 "service_type": "PLUMBING",
@@ -25,33 +27,31 @@ def test_builds_rental_receptionist_greeting_and_intake_instructions() -> None:
 
     assert "application sends one opening greeting" in prompt
     assert "repeat or clarify a question or detail" in prompt
-    assert "ask for one item at a time" in prompt
+    assert "one item at a time" in prompt
+    assert "invoke schedule_appointment" in prompt
+    assert "Do not say that an appointment was booked" in prompt
     assert "never choose by list order or guess from an ambiguous reference" in prompt
     assert "ClaimPermit" in prompt
     assert "VERIFICATION_DELAYED" in prompt
     assert "Never promise to call back or report an outcome later" in prompt
+    assert "Never provide medical advice" in prompt
+    assert "Never ask for symptoms" in prompt
+    assert "Dr. Nadia Raza" in prompt
     assert '"unit": "4B"' in prompt
     assert '"service_type": "PLUMBING"' in prompt
 
 
-def test_greeting_personalizes_returning_resident_and_welcomes_new_caller() -> None:
-    returning = build_mira_greeting(
-        "Oakwood Homes",
-        {"name": "Asim Khan", "profile_complete": True},
-    )
-    new_caller = build_mira_greeting(
-        "Oakwood Homes",
+def test_greeting_uses_requested_shifa_clinic_wording() -> None:
+    greeting = build_mira_greeting(
+        "Shifa Outpatient Clinic",
         {"name": "Unknown Caller", "profile_complete": False},
     )
 
-    assert returning == (
-        "Hello Asim, thank you for calling Oakwood Homes, this is MIRA. How can I help you today?"
-    )
-    assert new_caller == (
-        "Hello, thank you for calling Oakwood Homes, this is MIRA. How can I help you today?"
+    assert greeting == (
+        "Welcome to Shifa Outpatient Clinic. This is MIRA. How can I help you today?"
     )
 
 
-def test_rejects_personas_outside_the_residential_scope() -> None:
-    with pytest.raises(ValueError, match="Only the rental_property"):
-        build_mira_system_instruction(persona="dental_clinic")
+def test_rejects_personas_outside_the_clinic_receptionist_scope() -> None:
+    with pytest.raises(ValueError, match="Only the clinic_receptionist"):
+        build_mira_system_instruction(persona="unrelated_business")

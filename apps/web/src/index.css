@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mira-canvas: #e9ecee;
+  --mira-shell: #f6f7f8;
+  --mira-surface: #ffffff;
+  --mira-surface-muted: #f3f5f6;
+  --mira-surface-hover: #eaecef;
+  --mira-border: #e4e7ea;
+  --mira-border-subtle: #d8dce1;
+  --mira-border-strong: #c6ccd3;
+  --mira-text: #101418;
+  --mira-text-muted: #6b7480;
+  --mira-text-rgb: 16, 20, 24;
+  --mira-text-muted-rgb: 107, 116, 128;
+  --mira-surface-rgb: 255, 255, 255;
+  --mira-accent: #0f5f5a;
+  --mira-accent-hover: #0b4a46;
+  --mira-accent-tint: #e3f1ef;
+  --mira-accent-tint-rgb: 227, 241, 239;
+  --mira-accent-border: #b9dcd7;
+  --mira-accent-soft-border: #d7e4e2;
+  --mira-accent-fg: #ffffff;
+  --mira-accent-rgb: 15, 95, 90;
+  --mira-warning: #8e5b12;
+  --mira-warning-fill: #b7791f;
+  --mira-warning-tint: #fbf1dc;
+  --mira-warning-border: #e4c282;
+  --mira-warning-rgb: 183, 121, 31;
+  --mira-danger: #9e2a2a;
+  --mira-danger-fill: #c23b3b;
+  --mira-danger-tint: #fbe7e7;
+  --mira-danger-border: #eab6b6;
+  --mira-danger-rgb: 194, 59, 59;
+  --mira-hatch-stroke: #9aa3ae;
+  --mira-gauge-hatch-stroke: #b4bcc6;
+  --mira-shadow-sm: 0 1px 3px rgba(16, 20, 24, 0.04);
+  --mira-shadow-card: 0 1px 2px rgba(16, 20, 24, 0.03), 0 4px 14px rgba(16, 20, 24, 0.02);
+  --mira-shadow-card-hover: 0 2px 6px rgba(16, 20, 24, 0.05), 0 10px 24px rgba(16, 20, 24, 0.04);
+  --mira-shadow-popover: 0 12px 32px rgba(16, 20, 24, 0.12);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--mira-shell);
+    color: var(--mira-text);
+    font-family: "Instrument Sans", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--mira-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-ui {
+  font-family: "Instrument Sans", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-urdu {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  direction: rtl;
+  line-height: 2.15;
+  unicode-bidi: isolate;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Diagonal hatch patterns matching the reference aesthetic:
+   hatch = pending / unverified / baseline; solid = confirmed / verified */
+.hatch-pending {
+  background-color: var(--mira-surface-muted);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(var(--mira-text-muted-rgb), 0.24) 0,
+    rgba(var(--mira-text-muted-rgb), 0.24) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.hatch-accent {
+  background-color: var(--mira-accent-tint);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(var(--mira-accent-rgb), 0.28) 0,
+    rgba(var(--mira-accent-rgb), 0.28) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.hatch-warning {
+  background-color: var(--mira-warning-tint);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(var(--mira-warning-rgb), 0.3) 0,
+    rgba(var(--mira-warning-rgb), 0.3) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.hatch-danger {
+  background-color: var(--mira-danger-tint);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(var(--mira-danger-rgb), 0.28) 0,
+    rgba(var(--mira-danger-rgb), 0.28) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+/* Single allowed soft glass/gradient surface: AI Command Bar */
+.mira-command-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--mira-surface-rgb), 0.94) 0%,
+    rgba(var(--mira-accent-tint-rgb), 0.58) 100%
+  );
+  backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

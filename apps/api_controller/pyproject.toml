@@ -9,6 +9,7 @@ dependencies = [
     "mira-observability",
     "mira-domain",
     "mira-protocol",
+    "httpx>=0.28.0",
 ]
 
 [build-system]

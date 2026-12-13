@@ -40,6 +40,10 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
         slot_start: datetime,
         slot_end: datetime,
         service_type: str = "PLUMBING",
+        clinic_doctor: str | None = None,
+        patient_name: str | None = None,
+        clinic_intent: str | None = None,
+        call_id: str | None = None,
     ) -> ProviderDispatchResult:
         payload = {
             "idempotency_key": idempotency_key,
@@ -49,6 +53,15 @@ class SimulatorHTTPAdapter(ProviderAdapterInterface):
             "slot_end": slot_end.isoformat(),
             "service_type": service_type,
         }
+        clinic_metadata = {
+            "clinic_doctor": clinic_doctor,
+            "patient_name": patient_name,
+            "clinic_intent": clinic_intent,
+            "call_id": call_id,
+        }
+        payload.update(
+            {key: value for key, value in clinic_metadata.items() if value is not None}
+        )
         client = await self._get_client()
         try:
             res = await client.post(

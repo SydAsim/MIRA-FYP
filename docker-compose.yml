@@ -45,11 +45,14 @@ services:
       ENVIRONMENT: development
       LOG_LEVEL: INFO
       DATABASE_URL: postgresql+asyncpg://mira_user:mira_password@postgres:5432/mira_db
+      PROVIDER_SIMULATOR_URL: http://provider-simulator:8010
     ports:
       - "8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
+      provider-simulator:
+        condition: service_started
 
   voice-worker:
     build:
@@ -61,11 +64,21 @@ services:
       ENVIRONMENT: development
       LOG_LEVEL: INFO
       DATABASE_URL: postgresql+asyncpg://mira_user:mira_password@postgres:5432/mira_db
+      LIVEKIT_URL: ${LIVEKIT_URL:-}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GEMINI_LIVE_MODEL: ${GEMINI_LIVE_MODEL:-gemini-3.8-live}
+      VOICE_ADAPTER: ${VOICE_ADAPTER:-gemini_live}
+      RECEPTIONIST_BUSINESS_NAME: Shifa Outpatient Clinic
+      RECEPTIONIST_PERSONA: clinic_receptionist
     ports:
       - "8001:8001"
     depends_on:
       postgres:
         condition: service_healthy
+      api-controller:
+        condition: service_started
 
   durable-worker:
     build:
@@ -108,7 +121,6 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      NEXT_PUBLIC_API_URL: http://localhost:8000
     ports:
       - "3000:3000"
     depends_on:

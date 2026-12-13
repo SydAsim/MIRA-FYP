@@ -14,12 +14,11 @@ import pathlib
 import sys
 
 import dotenv
+import httpx
 
 # Load .env from repo root
 repo_root = pathlib.Path(__file__).resolve().parents[1]
 dotenv.load_dotenv(repo_root / ".env", override=False)
-
-import httpx
 
 
 async def test_sip_inbound() -> dict:
@@ -70,41 +69,18 @@ async def test_gemini_live_session() -> bool:
     from google.genai import types
 
     for model in models_to_try:
-        print(f"\n[Gemini Live] Trying model: {model}")
-        try:
-            client = genai.Client(api_key=api_key)
-            config = types.LiveConnectConfig(
-                response_modalities=["AUDIO"],
-            )
-            audio_chunks_received = 0
-            text_received = ""
         for api_ver in ("v1alpha", "v1beta"):
             print(f"\n[Gemini Live] Trying model: {model} (api_version={api_ver})")
             try:
                 client = genai.Client(
                     api_key=api_key, http_options={"api_version": api_ver}
                 )
-                config = types.LiveConnectConfig(
-                    response_modalities=["AUDIO"],
-                )
+                config = types.LiveConnectConfig(response_modalities=["AUDIO"])
                 audio_chunks_received = 0
                 text_received = ""
 
-            async with client.aio.live.connect(model=model, config=config) as session:
-                print(f"[Gemini Live] WebSocket CONNECTED to {model}")
                 async with client.aio.live.connect(model=model, config=config) as session:
                     print(f"[Gemini Live] WebSocket CONNECTED to {model} ({api_ver})")
-
-                # Send a short text message to trigger audio response
-                await session.send_client_content(
-                    turns=types.Content(
-                        role="user",
-                        parts=[types.Part(text="Say hello in one short sentence.")],
-                    ),
-                    turn_complete=True,
-                )
-                print("[Gemini Live] Sent greeting prompt, waiting for audio response...")
-                    # Send a short text message to trigger audio response
                     await session.send_client_content(
                         turns=types.Content(
                             role="user",
@@ -114,14 +90,14 @@ async def test_gemini_live_session() -> bool:
                     )
                     print("[Gemini Live] Sent greeting prompt, waiting for audio response...")
 
-                # Read responses with a timeout
-                async def read_responses() -> None:
-                    nonlocal audio_chunks_received, text_received
-                    async for response in session.receive():
-                        if response.server_content:
-                            sc = response.server_content
-                            if sc.model_turn and sc.model_turn.parts:
-                                for part in sc.model_turn.parts:
+                    async def read_responses() -> None:
+                        nonlocal audio_chunks_received, text_received
+                        async for response in session.receive():
+                            if not response.server_content:
+                                continue
+                            server_content = response.server_content
+                            if server_content.model_turn and server_content.model_turn.parts:
+                                for part in server_content.model_turn.parts:
                                     if part.inline_data:
                                         audio_chunks_received += 1
                                         if audio_chunks_received <= 3:
@@ -132,68 +108,28 @@ async def test_gemini_live_session() -> bool:
                                             )
                                     if part.text:
                                         text_received += part.text
-                            if sc.turn_complete:
+                            if server_content.turn_complete:
                                 print("[Gemini Live] Turn complete")
                                 return
-                    # Read responses with a timeout
-                    async def read_responses() -> None:
-                        nonlocal audio_chunks_received, text_received
-                        async for response in session.receive():
-                            if response.server_content:
-                                sc = response.server_content
-                                if sc.model_turn and sc.model_turn.parts:
-                                    for part in sc.model_turn.parts:
-                                        if part.inline_data:
-                                            audio_chunks_received += 1
-                                            if audio_chunks_received <= 3:
-                                                print(
-                                                    f"[Gemini Live] Audio chunk #{audio_chunks_received}: "
-                                                    f"{len(part.inline_data.data)} bytes, "
-                                                    f"mime={part.inline_data.mime_type}"
-                                                )
-                                        if part.text:
-                                            text_received += part.text
-                                if sc.turn_complete:
-                                    print("[Gemini Live] Turn complete")
-                                    return
 
-                try:
-                    await asyncio.wait_for(read_responses(), timeout=15.0)
-                except asyncio.TimeoutError:
-                    print("[Gemini Live] Timeout after 15s (may still have received some audio)")
                     try:
                         await asyncio.wait_for(read_responses(), timeout=15.0)
-                    except asyncio.TimeoutError:
-                        print("[Gemini Live] Timeout after 15s (may still have received some audio)")
+                    except TimeoutError:
+                        print(
+                            "[Gemini Live] Timeout after 15s "
+                            "(may still have received some audio)"
+                        )
 
-            print(f"\n[Gemini Live] RESULTS for {model}:")
-            print(f"  Audio chunks received: {audio_chunks_received}")
-            if text_received:
-                print(f"  Text received: {text_received[:200]}")
                 print(f"\n[Gemini Live] RESULTS for {model} ({api_ver}):")
                 print(f"  Audio chunks received: {audio_chunks_received}")
                 if text_received:
                     print(f"  Text received: {text_received[:200]}")
 
-            if audio_chunks_received > 0:
-                print(f"\n✅ SUCCESS: {model} returned {audio_chunks_received} audio chunks")
-                # Update .env if this wasn't the configured model
-                if model != model_name:
-                    env_path = repo_root / ".env"
-                    content = env_path.read_text()
-                    content = content.replace(
-                        f"GEMINI_LIVE_MODEL={model_name}",
-                        f"GEMINI_LIVE_MODEL={model}",
                 if audio_chunks_received > 0:
                     print(
-                        f"\n✅ SUCCESS: {model} ({api_ver}) returned {audio_chunks_received} audio chunks"
+                        f"\n✅ SUCCESS: {model} ({api_ver}) returned "
+                        f"{audio_chunks_received} audio chunks"
                     )
-                    env_path.write_text(content)
-                    print(f"  Updated .env: GEMINI_LIVE_MODEL={model}")
-                return True
-            else:
-                print(f"⚠ No audio chunks from {model}, trying next...")
-                    # Update .env if this wasn't the configured model
                     if model != model_name:
                         env_path = repo_root / ".env"
                         content = env_path.read_text()
@@ -204,14 +140,13 @@ async def test_gemini_live_session() -> bool:
                         env_path.write_text(content)
                         print(f"  Updated .env: GEMINI_LIVE_MODEL={model}")
                     return True
-                else:
-                    print(f"⚠ No audio chunks from {model} ({api_ver}), trying next...")
 
-        except Exception as e:
-            print(f"[Gemini Live] FAILED for {model}: {type(e).__name__}: {e}")
-            continue
-            except Exception as e:
-                print(f"[Gemini Live] FAILED for {model} ({api_ver}): {type(e).__name__}: {e}")
+                print(f"⚠ No audio chunks from {model} ({api_ver}), trying next...")
+            except Exception as exc:
+                print(
+                    f"[Gemini Live] FAILED for {model} ({api_ver}): "
+                    f"{type(exc).__name__}: {exc}"
+                )
                 continue
 
     print("\n❌ ALL models failed to return audio")

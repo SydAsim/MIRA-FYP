@@ -28,6 +28,7 @@ from .commands import (
     resolve_or_create_sip_caller,
     update_resident_profile_for_call,
 )
+from .dashboard_routes import router as dashboard_router
 from .errors import ProblemDetailError
 from .playback import get_call_timeline, record_playback_event
 from .views import (
@@ -74,6 +75,7 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+app.include_router(dashboard_router)
 
 app.add_middleware(
     CORSMiddleware,

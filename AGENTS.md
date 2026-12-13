@@ -1,7 +1,10 @@
 # AGENTS.md — Authoritative Project Constitution
 
 ## 1. System Overview
-A modular-monolith voice appointment system (`MIRA` / synthetic residential maintenance domain) engineered to prevent duplicate side effects and stale spoken confirmations when a caller changes their mind mid-flight—specifically when an external booking operation may have committed without the controller receiving the response while confirmation audio is queued or playing.
+A modular-monolith voice appointment system (`MIRA` / synthetic hospital and clinic receptionist domain) engineered to prevent duplicate side effects and stale spoken confirmations when a caller changes their mind mid-flight—specifically when an external booking operation may have committed without the controller receiving the response while confirmation audio is queued or playing. MIRA supports administrative appointment scheduling only, not clinical advice or care.
+
+## Phase 5 Dashboard / Research Separation
+The Phase 5 dashboard (`apps/web`, `apps/api_controller/src/api_controller/dashboard_routes.py`, and `/v1/dashboard/*`) is a standalone operational UI for live receptionist scheduling. It is excluded from all `research/` benchmark runners, synthetic evaluation scripts, experimental variants, replay grading, analysis pipelines, and research reports. Research code must not import or depend on the dashboard or its API projections. The additive clinic slot storage/routes in `research/provider_simulator` exist only to back operational schedule persistence; they are not research outcome data and must not be used by benchmark or oracle logic.
 
 ---
 
@@ -25,15 +28,15 @@ If any design choice, library default, or UI mockup conflicts with these rules, 
 
 ## 3. Explicitly Excluded Scope (Do NOT Implement)
 - **No RBAC / RABAC:** Do not build login screens, role hierarchies, or permission management. Use a server-issued signed synthetic actor/resident session.
-- **No Medical or Emergency Workflows:** Do not store allergies/diagnoses or build 911/ambulance/police/fire dispatch features.
-- **No Multi-Industry SaaS or Arbitrary External URLs:** Restrict domain to synthetic residential maintenance tickets and appointments (`Asia/Karachi` default/example IANA zone, UTC stored).
+- **No Clinical-Care or Emergency Workflows:** Do not store symptoms, diagnoses, allergies, or treatment plans, and do not provide medical advice, triage, or emergency dispatch. Administrative clinic appointment booking, rescheduling, cancellation, and clinic information are in scope.
+- **No Multi-Industry SaaS or Arbitrary External URLs:** Restrict the domain to synthetic hospital/clinic receptionist scheduling (`Asia/Karachi` default/example IANA zone, UTC stored).
 - **No Heavy Distributed Brokers:** Do not introduce Kafka, Temporal, Celery, Kubernetes, or vector databases. Use PostgreSQL `FOR UPDATE SKIP LOCKED` for worker queues.
 - **No Supabase Lock-In:** Use standard PostgreSQL 16+ (never label UI footers or architecture as Supabase-dependent).
 
 ---
 
 ## 4. Pinned Technology Baseline
-- **Frontend (`apps/web`):** Next.js `16.3.5` (App Router), React `19.3.0`, TypeScript `6.0.3` (strict mode), Tailwind CSS `4.3.3`, TanStack Query `5.103.2`, Zod `4.6.5`, LiveKit Browser SDK `2.22.3`, Vitest `5.0.1`, Playwright `1.63.0`.
+- **Frontend (`apps/web`):** React 19, strict TypeScript, Vite, and Tailwind CSS v4.
 - **Backend (`apps/api_controller`, `apps/voice_worker`, `apps/durable_worker`):** Python `3.12+` (`>=3.12,<3.14`), FastAPI `0.141.1`, Pydantic `2.13.5`, SQLAlchemy `2.0.54`, Alembic `1.20.0`, `asyncpg` `0.31.0`, `psycopg` `3.3.6`, LiveKit Python RTC `1.1.13`, `structlog` `25.5.0`, `pytest` `8.4.2`, `pytest-asyncio` `1.4.0`, `ruff`, `mypy` (strict).
 - **Data & Infra:** PostgreSQL `16.9` (primary + isolated simulator DB), Redis `7.4.5-alpine` (optional profile), LiveKit Server `v1.13.7`, OpenTelemetry Collector `0.140.1`, Prometheus `v3.4.1`, Grafana `12.0.2`, Docker Compose.
 - **UUID Standard:** SQL `gen_random_uuid()` / application UUIDv4 is explicitly approved across all tables and migrations.
@@ -43,7 +46,7 @@ If any design choice, library default, or UI mockup conflicts with these rules, 
 ## 5. Repository Topology & Runtime Processes
 ```text
 apps/
-  web/                  # Port 3000: Next.js UI, LiveKit client, playback ACKs, dashboards (reads only; never writes PG)
+  web/                  # Port 3000: Vite operational dashboard; API-backed, never connects to PostgreSQL directly
   api_controller/       # Port 8000: FastAPI commands, intent acceptance, short PG transactions, SSE/WS timelines
   voice_worker/         # Port 8001: LiveKit worker, VAD/turn events, STT->Intent->TTS cascade, safe speech playback
   durable_worker/       # Port 8002: SKIP LOCKED queue leasing, dispatch, verify, reconcile, compensate, repair, outbox
@@ -56,7 +59,7 @@ packages/
   observability/        # structlog UTC JSON context & OpenTelemetry span helpers
 research/
   scenario_dsl/         # Versioned scenario definitions & recipe generators
-  fixtures/             # Synthetic residents, tickets, appointments & audio fixtures
+  fixtures/             # Synthetic patients, clinic appointments & audio fixtures
   fault_schedules/      # Named P0-P9 barrier definitions & fault injectors
   provider_simulator/   # Port 8010: Isolated FastAPI service + separate simulator-postgres append-only truth log
   oracle/               # Independent final-state & speech-exposure grader
@@ -64,7 +67,7 @@ research/
   analysis/             # Statistical & paired outcome pipeline
 database/
   migrations/           # Alembic migrations (additive only; never edit an applied migration)
-  seeds/                # Deterministic synthetic resident/maintenance seeds
+  seeds/                # Deterministic synthetic caller and appointment seeds
 contracts/
   openapi.yaml          # Authoritative HTTP/WS API contract (synced to TypeScript types in CI)
   event-envelope.schema.json

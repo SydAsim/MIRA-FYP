@@ -176,10 +176,11 @@ async def entrypoint(ctx: JobContext) -> None:
     )
     google_api_key = os.getenv("GOOGLE_API_KEY", "")
     business_name = (
-        os.getenv("RECEPTIONIST_BUSINESS_NAME", "Oakwood Residential Properties").strip()
-        or "Oakwood Residential Properties"
+        os.getenv("RECEPTIONIST_BUSINESS_NAME", "MIRA Clinic").strip() or "MIRA Clinic"
     )
-    receptionist_persona = os.getenv("RECEPTIONIST_PERSONA", "rental_property").strip().lower()
+    receptionist_persona = os.getenv(
+        "RECEPTIONIST_PERSONA", "clinic_receptionist"
+    ).strip().lower()
 
     logger.info(
         "voice_config_resolved",
@@ -300,6 +301,27 @@ async def entrypoint(ctx: JobContext) -> None:
                     logger.error("call_appointments_response_invalid_shape")
                     return None
                 return appointments
+
+            async def fetch_clinic_doctors(client: httpx.AsyncClient) -> list[str]:
+                try:
+                    response = await client.get(
+                        f"{API_CONTROLLER_URL}/v1/dashboard/doctors",
+                        timeout=3.0,
+                    )
+                    response.raise_for_status()
+                    payload = response.json()
+                except (httpx.HTTPError, ValueError) as exc:
+                    logger.error("clinic_doctor_lookup_failed", error=str(exc))
+                    return []
+                if not isinstance(payload, list):
+                    logger.error("clinic_doctor_response_invalid_shape")
+                    return []
+                doctors = [
+                    item["name"]
+                    for item in payload
+                    if isinstance(item, dict) and isinstance(item.get("name"), str)
+                ]
+                return doctors
 
             async def submit_and_resolve(
                 tool_name: str,
@@ -612,15 +634,24 @@ async def entrypoint(ctx: JobContext) -> None:
             # Invariant 11: Realtime tool calls propose CandidateIntent through API Controller
             @function_tool
             async def schedule_appointment(
-                slot_start: str, slot_end: str, category: str = "PLUMBING"
+                slot_start: str,
+                slot_end: str,
+                clinic_doctor: str,
+                clinic_intent: str,
             ) -> str:
-                """Propose scheduling a residential maintenance appointment for a specific time window."""
+                """Propose a clinic appointment after collecting the doctor and visit type."""
+                profile = session_data.get("resident") or session_data.get("resident_profile") or {}
+                patient_name = profile.get("name") if isinstance(profile, dict) else None
                 return await run_mutation_tool(
                     "schedule_appointment",
                     {
                         "slot_start": slot_start,
                         "slot_end": slot_end,
-                        "category": category,
+                        "category": "OTHER",
+                        "clinic_doctor": clinic_doctor,
+                        "clinic_intent": clinic_intent,
+                        "patient_name": patient_name or "Unknown patient",
+                        "call_id": str(call_session_id),
                     },
                     "INITIAL",
                 )
@@ -754,11 +785,14 @@ async def entrypoint(ctx: JobContext) -> None:
                 voice="Puck",
             )
             resident_profile = session_data.get("resident") or session_data.get("resident_profile")
+            async with httpx.AsyncClient() as client:
+                clinic_doctors = await fetch_clinic_doctors(client)
             system_instruction = build_mira_system_instruction(
                 business_name=business_name,
                 persona=receptionist_persona,
                 resident_profile=resident_profile,
                 active_appointments=session_data.get("active_appointments", []),
+                clinic_doctors=clinic_doctors,
                 is_new=session_data.get("is_new"),
             )
             rt_model = RealtimeModel(

@@ -45,6 +45,10 @@ class ProviderAdapterInterface(Protocol):
         slot_start: datetime,
         slot_end: datetime,
         service_type: str = "PLUMBING",
+        clinic_doctor: str | None = None,
+        patient_name: str | None = None,
+        clinic_intent: str | None = None,
+        call_id: str | None = None,
     ) -> ProviderDispatchResult: ...
 
     async def dispatch_reschedule(

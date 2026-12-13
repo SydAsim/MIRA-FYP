@@ -230,6 +230,8 @@ class DurableWorkerEngine:
                         ),
                         "slot_start": slot_start.isoformat(),
                         "slot_end": slot_end.isoformat(),
+                        "clinic_doctor": params.get("clinic_doctor"),
+                        "clinic_intent": params.get("clinic_intent"),
                     }
                 ),
             )
@@ -245,6 +247,16 @@ class DurableWorkerEngine:
                 slot_start=slot_start,
                 slot_end=slot_end,
                 service_type=str(params.get("category", "PLUMBING")),
+                clinic_doctor=(
+                    str(params["clinic_doctor"]) if params.get("clinic_doctor") else None
+                ),
+                patient_name=(
+                    str(params["patient_name"]) if params.get("patient_name") else None
+                ),
+                clinic_intent=(
+                    str(params["clinic_intent"]) if params.get("clinic_intent") else None
+                ),
+                call_id=str(params["call_id"]) if params.get("call_id") else None,
             )
         elif operation_type == "RESCHEDULE_APPOINTMENT" and external_booking_id:
             dispatch_res = await self.provider_adapter.dispatch_reschedule(

@@ -16,6 +16,116 @@ paths:
               schema:
                 $ref: '#/components/schemas/HealthStatus'
 
+  /v1/dashboard/state:
+    get:
+      summary: Read verified dashboard calls, active sessions, and clinic schedule
+      operationId: getDashboardState
+      responses:
+        '200':
+          description: Live dashboard state projected from PostgreSQL and the provider simulator
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardState'
+        '503':
+          description: Provider simulator schedule is unavailable
+
+  /v1/dashboard/doctors:
+    get:
+      summary: List configured clinic doctors for the receptionist voice prompt
+      operationId: listDashboardDoctors
+      responses:
+        '200':
+          description: Active clinic doctors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [name, specialty]
+                  properties:
+                    name:
+                      type: string
+                    specialty:
+                      type: string
+
+  /v1/dashboard/slots:
+    post:
+      summary: Create a receptionist-managed clinic slot
+      operationId: createDashboardSlot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClinicTimeSlot'
+      responses:
+        '201':
+          description: Slot created in provider simulator PostgreSQL
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicTimeSlot'
+        '409':
+          description: Doctor schedule overlaps an existing slot
+    get:
+      summary: List clinic slots
+      operationId: listDashboardSlots
+      responses:
+        '200':
+          description: Clinic schedule slots
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClinicTimeSlot'
+
+  /v1/dashboard/slots/{slot_id}:
+    patch:
+      summary: Edit a receptionist-managed clinic slot
+      operationId: updateDashboardSlot
+      parameters:
+        - name: slot_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SlotEditInput'
+      responses:
+        '200':
+          description: Slot updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicTimeSlot'
+        '409':
+          description: Schedule conflict or commit-gated voice booking mutation required
+    delete:
+      summary: Release a receptionist-managed booking to an open slot
+      operationId: releaseDashboardSlot
+      parameters:
+        - name: slot_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Slot released and retained as open availability
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicTimeSlot'
+        '409':
+          description: Voice booking must be cancelled through the commit-gated workflow
+
   /v1/calls:
     post:
       summary: Initialize call session and active workflow
@@ -781,6 +891,295 @@ paths:
 
 components:
   schemas:
+    DashboardState:
+      type: object
+      required: [calls, liveSessions, clinicSlots]
+      properties:
+        calls:
+          type: array
+          items:
+            $ref: '#/components/schemas/CallRecord'
+        liveSessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/LiveSession'
+        clinicSlots:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClinicTimeSlot'
+    StateStage:
+      type: string
+      enum: [Plan, Observe, Execute, Verify, Recover, Complete]
+    TraceStepDetail:
+      type: object
+      required: [stage, status, durationMs, timestamp, summary, payload]
+      properties:
+        stage:
+          $ref: '#/components/schemas/StateStage'
+        status:
+          type: string
+          enum: [verified, pending, recovered, failed, skipped]
+        durationMs:
+          type: integer
+        timestamp:
+          type: string
+          format: date-time
+        summary:
+          type: string
+        clinicNote:
+          type: string
+        payload:
+          type: string
+    TranscriptTurn:
+      type: object
+      required: [id, speaker, language, text, timestampSec, timeLabel]
+      properties:
+        id:
+          type: string
+        speaker:
+          type: string
+          enum: [caller, mira]
+        language:
+          type: string
+          enum: [ur, en]
+        text:
+          type: string
+        translationEn:
+          type: string
+        timestampSec:
+          type: number
+        timeLabel:
+          type: string
+        stageTag:
+          $ref: '#/components/schemas/StateStage'
+        verificationNote:
+          type: string
+    PostConditionQuery:
+      type: object
+      required: [queryId, database, sql, executedAt, latencyMs, initialCheck]
+      properties:
+        queryId:
+          type: [string, 'null']
+        database:
+          type: string
+        sql:
+          type: string
+        executedAt:
+          type: string
+          format: date-time
+        latencyMs:
+          type: number
+        initialCheck:
+          $ref: '#/components/schemas/VerificationCheck'
+        recoveredCheck:
+          $ref: '#/components/schemas/VerificationCheck'
+    VerificationCheck:
+      type: object
+      required: [status, passed, rowsMatched, reason, rowPreview]
+      properties:
+        status:
+          type: string
+          enum: [SATISFIED, VIOLATED, UNKNOWN]
+        passed:
+          type: [boolean, 'null']
+        rowsMatched:
+          type: integer
+        reason:
+          type: string
+        rowPreview:
+          type: object
+          additionalProperties:
+            type: [string, number, 'null']
+    CallRecord:
+      type: object
+      required:
+        - id
+        - source
+        - callerName
+        - callerNameIsUrdu
+        - phoneNumber
+        - language
+        - intent
+        - clinicDoctor
+        - finalState
+        - verifiedStatus
+        - verifiedLabel
+        - durationSec
+        - durationLabel
+        - timeLabel
+        - callDayLabel
+        - callDateLabel
+        - calendarDateIso
+        - sortTimestamp
+        - outcomeSummary
+        - steps
+        - transcript
+        - postCondition
+      properties:
+        id:
+          type: string
+        source:
+          type: string
+          enum: [live]
+        callerName:
+          type: string
+        callerNameIsUrdu:
+          type: boolean
+        phoneNumber:
+          type: string
+        language:
+          type: string
+          enum: [Urdu, English, Bilingual, Unknown]
+        intent:
+          type: string
+        clinicDoctor:
+          type: string
+        finalState:
+          $ref: '#/components/schemas/StateStage'
+        verifiedStatus:
+          type: string
+          enum: [verified, recovered, failed, pending, unknown]
+        verifiedLabel:
+          type: string
+          enum: [Booking verified, Recovered & verified, Verification failed, False confirmation, Call in progress, Outcome unknown]
+        durationSec:
+          type: integer
+          nullable: true
+        durationLabel:
+          type: string
+        timeLabel:
+          type: string
+        callDayLabel:
+          type: string
+        callDateLabel:
+          type: string
+        calendarDateIso:
+          type: string
+          format: date
+        sortTimestamp:
+          type: integer
+        slotAssigned:
+          type: string
+        outcomeSummary:
+          type: string
+        steps:
+          type: array
+          minItems: 6
+          maxItems: 6
+          items:
+            $ref: '#/components/schemas/TraceStepDetail'
+        transcript:
+          type: array
+          items:
+            $ref: '#/components/schemas/TranscriptTurn'
+        postCondition:
+          $ref: '#/components/schemas/PostConditionQuery'
+    LiveSession:
+      type: object
+      required:
+        - id
+        - callerName
+        - callerNameIsUrdu
+        - phoneNumber
+        - language
+        - intent
+        - currentStage
+        - elapsedSec
+        - audioLevels
+        - lastUtterance
+        - lastUtteranceIsUrdu
+        - steps
+      properties:
+        id:
+          type: string
+        callerName:
+          type: string
+        callerNameIsUrdu:
+          type: boolean
+        phoneNumber:
+          type: string
+        language:
+          type: string
+          enum: [Urdu, English, Bilingual, Unknown]
+        intent:
+          type: string
+        currentStage:
+          $ref: '#/components/schemas/StateStage'
+        elapsedSec:
+          type: integer
+        audioLevels:
+          type: array
+          items:
+            type: number
+        lastUtterance:
+          type: string
+        lastUtteranceIsUrdu:
+          type: boolean
+        steps:
+          type: array
+          minItems: 6
+          maxItems: 6
+          items:
+            $ref: '#/components/schemas/TraceStepDetail'
+    TimeSlotStatus:
+      type: string
+      enum: [verified, recovered, failed, unknown, open]
+    ClinicTimeSlot:
+      type: object
+      required:
+        - id
+        - dateIso
+        - startHour
+        - startTimeLabel
+        - durationMin
+        - doctor
+        - patientName
+        - intent
+        - status
+      properties:
+        id:
+          type: string
+        dateIso:
+          type: string
+          format: date
+        startHour:
+          type: number
+        startTimeLabel:
+          type: string
+        durationMin:
+          type: integer
+        doctor:
+          type: string
+        patientName:
+          type: string
+        patientNameIsUrdu:
+          type: boolean
+        intent:
+          type: string
+        status:
+          $ref: '#/components/schemas/TimeSlotStatus'
+        callId:
+          type: string
+    SlotEditInput:
+      type: object
+      required: [dateIso, startHour, durationMin, doctor, patientName, intent, status]
+      properties:
+        dateIso:
+          type: string
+          format: date
+        startHour:
+          type: number
+        durationMin:
+          type: integer
+        doctor:
+          type: string
+        patientName:
+          type: string
+        intent:
+          type: string
+        status:
+          type: string
+          enum: [verified, recovered, failed]
     HealthStatus:
       type: object
       required:
