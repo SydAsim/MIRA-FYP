@@ -165,6 +165,7 @@ def test_deterministic_speech_templates_and_classifier() -> None:
     )
     assert render_speech_template(SpeechTemplateId.PROGRESS_UR_V1).startswith("جی،")
     assert render_speech_template(SpeechTemplateId.PROGRESS_ROMAN_UR_V1).startswith("Ji,")
+    assert render_speech_template(SpeechTemplateId.PROGRESS_PS_V1).startswith("زه لا هم")
     assert (
         render_speech_template(SpeechTemplateId.CANCELLED_UR_V1)
         == "آپ کی اپائنٹمنٹ منسوخ ہو گئی ہے۔"
@@ -173,6 +174,22 @@ def test_deterministic_speech_templates_and_classifier() -> None:
         render_speech_template(SpeechTemplateId.CANCELLED_ROMAN_UR_V1)
         == "Aap ki appointment cancel ho gayi hai."
     )
+    assert (
+        render_speech_template(
+            SpeechTemplateId.SATISFIED_PS_V1,
+            {
+                "service_type": "plumbing",
+                "local_time": "4:00 PM",
+                "local_date": "2026-09-24",
+            },
+        )
+        == "ستاسو د plumbing اپائنټمنټ د 2026-09-24 په ورځ د 4:00 PM لپاره تایید شوه."
+    )
+    assert render_speech_template(SpeechTemplateId.CANCELLED_PS_V1) == ("ستاسو اپائنټمنټ لغوه شوه.")
+    assert render_speech_template(
+        SpeechTemplateId.COMPENSATED_PS_V1,
+        {"old_local_time": "3:00 PM", "new_local_time": "4:00 PM"},
+    ).endswith("د 4:00 PM لپاره تایید شوه.")
     assert (
         render_speech_template(
             SpeechTemplateId.SATISFIED_V1,

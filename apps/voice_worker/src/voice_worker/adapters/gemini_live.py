@@ -10,8 +10,7 @@ Key Architectural Guarantees:
 3. Invariant 7 & 8 (Exposure measurement & durable repair): Real-time barge-in events
    emit Interrupted playback telemetry with precise word/frame offsets to trigger
    RepairObligations in PostgreSQL whenever decisive spans are interrupted.
-4. Bilingual English/Urdu support: Recognizes caller intents and backchannels in English,
-   Urdu, and Roman Urdu.
+4. Multilingual support: Recognizes English, Urdu, Roman Urdu, and Pashto speech.
 """
 
 from __future__ import annotations
@@ -76,8 +75,9 @@ booking, rescheduling, cancellation, and clinic information only. Never provide 
 diagnoses, treatment guidance, triage, or emergency response instructions. For medical questions,
 direct the caller to a qualified clinician; for an emergency, tell them to contact local emergency
 services without attempting to assess symptoms.
-Speak naturally in English, Urdu, or Roman Urdu and follow the caller's latest language without
-restarting the conversation or asking them to repeat clear information. Do not ask the caller to
+Speak naturally in English, Urdu, Roman Urdu, or Pashto and follow the caller's latest language
+without restarting the conversation or asking them to repeat clear information. When the caller
+speaks Pashto, including Roman Pashto, answer in Pashto rather than Urdu. Do not ask the caller to
 confirm a clear request again; ask only for a genuinely missing scheduling detail.
 
 The application sends one opening greeting. Do not restart the greeting unprompted. If the caller
@@ -143,6 +143,10 @@ def build_mira_greeting(
         if first_name:
             return f"Assalam-o-alaikum {first_name}, {business} call karne ka shukriya. Main MIRA hoon, kaise madad kar sakti hoon?"
         return f"Assalam-o-alaikum, {business} call karne ka shukriya. Main MIRA hoon, kaise madad kar sakti hoon?"
+    if language == "PASHTO":
+        if first_name:
+            return f"السلام علیکم {first_name}، {business} ته ښه راغلاست. زه میرا یم، څنګه مرسته درسره کولی شم؟"
+        return f"السلام علیکم، {business} ته ښه راغلاست. زه میرا یم، څنګه مرسته درسره کولی شم؟"
 
     return f"Welcome to {business}. This is MIRA. How can I help you today?"
 
@@ -183,12 +187,18 @@ class GeminiLiveVoiceAdapter(VoiceAdapter):
         except ImportError:
             self._has_live_plugin = False
 
-    def create_realtime_model(self) -> Any:
+    def create_realtime_model(
+        self,
+        language: str | None = None,
+        instructions: str | None = None,
+    ) -> Any:
         """Instantiate Google RealtimeModel for LiveKit agent session.
 
         Validates GOOGLE_API_KEY and configures livekit.plugins.google.realtime.RealtimeModel.
         """
         import os
+
+        from google.genai import types as genai_types
 
         api_key = os.getenv("GOOGLE_API_KEY")
         if not api_key:
@@ -199,11 +209,16 @@ class GeminiLiveVoiceAdapter(VoiceAdapter):
         try:
             import livekit.plugins.google.realtime as google_realtime
 
-            return google_realtime.RealtimeModel(
-                model=self.model_name,
-                instructions=self.system_instruction,
-                api_key=api_key,
-            )
+            model_options: dict[str, Any] = {
+                "model": self.model_name,
+                "instructions": instructions or self.system_instruction,
+                "api_key": api_key,
+                "api_version": "v1beta",
+                "tool_behavior": genai_types.Behavior.BLOCKING,
+            }
+            if language is not None:
+                model_options["language"] = language
+            return google_realtime.RealtimeModel(**model_options)
         except (ImportError, AttributeError) as exc:
             raise RuntimeError(
                 f"livekit-plugins-google is required for Gemini Live sessions: {exc}"
@@ -243,7 +258,7 @@ class GeminiLiveVoiceAdapter(VoiceAdapter):
         )
 
     def classify_interruption(self, snippet: str) -> InterruptionType:
-        """Classify caller interruption supporting English, Urdu, and Roman Urdu."""
+        """Classify caller interruption supporting English, Urdu, Roman Urdu, and Pashto."""
         lowered = snippet.strip().lower()
 
         # 1. Backchannels (English + Roman Urdu + Urdu)
@@ -265,6 +280,10 @@ class GeminiLiveVoiceAdapter(VoiceAdapter):
             "ٹھیک",
             "جی",
             "اچھا",
+            "هو",
+            "سمه ده",
+            "ښه",
+            "مننه",
         ]
         if any(w in lowered for w in backchannel_keywords):
             return InterruptionType.BACKCHANNEL
@@ -293,6 +312,10 @@ class GeminiLiveVoiceAdapter(VoiceAdapter):
             "نہیں",
             "روکو",
             "بدلو",
+            "نه",
+            "ودرېږه",
+            "لغوه",
+            "بیا وخت",
         ]
         if any(w in lowered for w in conflicting_keywords):
             return InterruptionType.CONFLICTING_REVISION
@@ -304,11 +327,32 @@ class GeminiLiveVoiceAdapter(VoiceAdapter):
         return InterruptionType.AMBIGUOUS
 
     @staticmethod
-    def detect_language(text: str) -> str:
+    def detect_language(text: str, preferred_language: str | None = None) -> str:
         """Classify the active voice language without a model call."""
+        pashto_script_markers = "ټډړږښګڼڅځژئۍې"
+        if any(char in pashto_script_markers for char in text):
+            return "PASHTO"
+
         if any("\u0600" <= char <= "\u06ff" for char in text):
+            if preferred_language == "PASHTO":
+                return "PASHTO"
             return "URDU"
 
+        pashto_tokens = {
+            "za",
+            "zama",
+            "sanga",
+            "ghwaram",
+            "ghware",
+            "wakram",
+            "kawom",
+            "taso",
+            "sta",
+            "nawbat",
+            "manana",
+            "khair",
+            "raza",
+        }
         roman_urdu_tokens = {
             "acha",
             "ap",
@@ -337,6 +381,10 @@ class GeminiLiveVoiceAdapter(VoiceAdapter):
             "se",
         }
         tokens = {word.strip(".,?!'\"").lower() for word in text.split()}
+        pashto_matches = len(tokens & pashto_tokens)
+        if pashto_matches >= 2 or (pashto_matches == 1 and len(tokens) <= 4):
+            return "PASHTO"
+
         matches = len(tokens & roman_urdu_tokens)
         if matches >= 2 or (matches == 1 and len(tokens) <= 5):
             return "ROMAN_URDU"

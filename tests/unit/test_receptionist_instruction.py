@@ -36,6 +36,10 @@ def test_builds_clinic_receptionist_instructions_with_commit_gated_outcomes() ->
     assert "Never promise to call back or report an outcome later" in prompt
     assert "Never provide medical advice" in prompt
     assert "Never ask for symptoms" in prompt
+    normalized_prompt = " ".join(prompt.split())
+    assert "speaks Pashto, including Roman Pashto, answer in Pashto rather than Urdu" in (
+        normalized_prompt
+    )
     assert "Dr. Nadia Raza" in prompt
     assert '"unit": "4B"' in prompt
     assert '"service_type": "PLUMBING"' in prompt
@@ -49,6 +53,19 @@ def test_greeting_uses_requested_shifa_clinic_wording() -> None:
 
     assert greeting == (
         "Welcome to Shifa Outpatient Clinic. This is MIRA. How can I help you today?"
+    )
+
+
+def test_greeting_can_start_in_pashto_for_phone_call_testing() -> None:
+    greeting = build_mira_greeting(
+        "Shifa Outpatient Clinic",
+        {"name": "Amina Khan", "profile_complete": True},
+        language="PASHTO",
+    )
+
+    assert greeting == (
+        "السلام علیکم Amina، Shifa Outpatient Clinic ته ښه راغلاست. "
+        "زه میرا یم، څنګه مرسته درسره کولی شم؟"
     )
 
 

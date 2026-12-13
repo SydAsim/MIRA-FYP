@@ -250,8 +250,20 @@ def test_gemini_live_switches_language_without_confirmation_loops() -> None:
     assert adapter.detect_language("Can you book my appointment?") == "ENGLISH"
     assert adapter.detect_language("جی، کل تین بجے") == "URDU"
     assert adapter.detect_language("Ji, mujhe kal appointment chahiye") == "ROMAN_URDU"
-    assert "Do not ask the caller to confirm a clear request again" in (
-        MIRA_GEMINI_LIVE_SYSTEM_INSTRUCTION
+    assert adapter.detect_language("زه غواړم د ډاکټر سره وخت واخلم") == "PASHTO"
+    assert (
+        adapter.detect_language(
+            "Za ghwaram saba appointment wakram",
+            preferred_language="ENGLISH",
+        )
+        == "PASHTO"
+    )
+    assert (
+        adapter.detect_language("زه غواړم سبا وخت واخلم", preferred_language="PASHTO") == "PASHTO"
+    )
+    assert adapter.classify_interruption("نه، بله ورځ") == InterruptionType.CONFLICTING_REVISION
+    assert "Do not ask the caller to confirm a clear request again" in " ".join(
+        MIRA_GEMINI_LIVE_SYSTEM_INSTRUCTION.split()
     )
 
 
@@ -376,12 +388,26 @@ async def test_gemini_live_proposal_persists_to_postgresql_intent_revisions() ->
             "intent_type": proposal.intent,
             "parameters": proposal.arguments,
             "change_category": "INITIAL",
+            "speech_language": "PASHTO",
         },
     )
     assert rev_resp.status_code == 200
     rev_data = rev_resp.json()
     assert rev_data["revision_no"] == 1
     assert rev_data["status"] == "ACCEPTED"
+    conn = await asyncpg.connect(DB_URL)
+    try:
+        language = await conn.fetchval(
+            """
+            SELECT parameters->>'speech_language'
+            FROM intent_revisions
+            WHERE workflow_id = $1 AND revision_no = 1;
+            """,
+            UUID(workflow_id),
+        )
+        assert language == "PASHTO"
+    finally:
+        await conn.close()
     disconnect = client.post(
         "/v1/telephony/sip-disconnect",
         json={"call_session_id": inbound_resp.json()["call_session_id"]},

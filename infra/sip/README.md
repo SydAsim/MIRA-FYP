@@ -78,3 +78,15 @@ For residential maintenance deployments in Peshawar / Khyber Pakhtunkhwa (`Asia/
 - **Invariant 6 (ClaimPermit Gated Speech):** Model speech cannot state decisive confirmations until a single-use ClaimPermit backed by a PostgreSQL verification receipt is issued.
 - **Invariant 11 (Model Proposes; Deterministic Code Authorizes):** Real-time tool calls emit `CandidateIntent` proposals evaluated by PostgreSQL transactions.
 - **Invariant 12 (Closing Media Does Not Close Durable Work):** When a caller hangs up the telephone call, `call_sessions.status` transitions to `DISCONNECTED`, while durable reconciliation, verification, and repair obligations remain active and asynchronous.
+
+## 4. Pashto Phone-Call Test
+
+The voice worker supports Pashto through Gemini 3.8 Live (`GEMINI_LIVE_MODEL=gemini-3.8-live`).
+For a local test call, set `MIRA_DEFAULT_LANGUAGE=PASHTO` in the workspace `.env`, ensure the
+voice worker, API, durable worker, both PostgreSQL services, and provider simulator are running,
+then restart the voice worker and call the existing LiveKit inbound number. The opening greeting
+and permit-backed booking outcomes will use Pashto. Set the value back to `ENGLISH` after testing.
+
+The default language is a test/operator preference; callers can still switch languages during a
+call. Pashto transcript detection uses Pashto-specific script characters and Roman Pashto
+keywords, so short or ambiguous utterances may need the configured Pashto default.

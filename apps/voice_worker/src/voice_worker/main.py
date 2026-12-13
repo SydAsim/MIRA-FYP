@@ -40,7 +40,6 @@ from livekit.agents import (
     function_tool,
 )
 from livekit.agents.voice import Agent, AgentSession
-from livekit.plugins.google.realtime import RealtimeModel
 from observability.logging import get_logger, setup_logging
 
 from voice_worker.adapters.gemini_live import (
@@ -171,16 +170,17 @@ async def entrypoint(ctx: JobContext) -> None:
     logger.info("sip_inbound_registered", call_session_id=call_session_id, workflow_id=workflow_id)
 
     voice_adapter_mode = os.getenv("VOICE_ADAPTER", "gemini_live").lower()
-    gemini_model_name = os.getenv(
-        "GEMINI_LIVE_MODEL", "gemini-2.5-flash-native-audio-preview-12-2025"
-    )
+    gemini_model_name = os.getenv("GEMINI_LIVE_MODEL", "gemini-3.8-live")
+    default_language = os.getenv("MIRA_DEFAULT_LANGUAGE", "ENGLISH").strip().upper()
+    supported_languages = {"ENGLISH", "URDU", "ROMAN_URDU", "PASHTO"}
+    if default_language not in supported_languages:
+        raise ValueError(
+            "MIRA_DEFAULT_LANGUAGE must be one of "
+            f"{', '.join(sorted(supported_languages))}; received {default_language!r}."
+        )
     google_api_key = os.getenv("GOOGLE_API_KEY", "")
-    business_name = (
-        os.getenv("RECEPTIONIST_BUSINESS_NAME", "MIRA Clinic").strip() or "MIRA Clinic"
-    )
-    receptionist_persona = os.getenv(
-        "RECEPTIONIST_PERSONA", "clinic_receptionist"
-    ).strip().lower()
+    business_name = os.getenv("RECEPTIONIST_BUSINESS_NAME", "MIRA Clinic").strip() or "MIRA Clinic"
+    receptionist_persona = os.getenv("RECEPTIONIST_PERSONA", "clinic_receptionist").strip().lower()
 
     logger.info(
         "voice_config_resolved",
@@ -192,7 +192,7 @@ async def entrypoint(ctx: JobContext) -> None:
     try:
         if voice_adapter_mode == "gemini_live":
             adapter = GeminiLiveVoiceAdapter(model_name=gemini_model_name)
-            active_language = "ENGLISH"
+            active_language = default_language
             current_revision = 0
             current_turn_id = str(uuid4())
             revision_lock = asyncio.Lock()
@@ -795,12 +795,9 @@ async def entrypoint(ctx: JobContext) -> None:
                 clinic_doctors=clinic_doctors,
                 is_new=session_data.get("is_new"),
             )
-            rt_model = RealtimeModel(
-                model=gemini_model_name,
+            rt_model = adapter.create_realtime_model(
+                language="ps" if active_language == "PASHTO" else None,
                 instructions=system_instruction,
-                voice="Puck",
-                api_key=google_api_key,
-                api_version="v1alpha",
             )
 
             agent = Agent(
@@ -827,7 +824,10 @@ async def entrypoint(ctx: JobContext) -> None:
                 nonlocal active_language, current_turn_id
                 if not event.is_final or not event.transcript.strip():
                     return
-                active_language = adapter.detect_language(event.transcript)
+                active_language = adapter.detect_language(
+                    event.transcript,
+                    preferred_language=active_language,
+                )
                 event_id = str(getattr(event, "item_id", "") or uuid4())
                 current_turn_id = event_id
                 queue_utterance("CALLER", event.transcript, f"caller:{event_id}")
@@ -876,6 +876,7 @@ async def entrypoint(ctx: JobContext) -> None:
             greeting = build_mira_greeting(
                 business_name,
                 resident_profile if isinstance(resident_profile, dict) else None,
+                language=active_language,
             )
             session.generate_reply(instructions=f"Say exactly: {greeting}")
 

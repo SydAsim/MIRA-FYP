@@ -1488,6 +1488,7 @@ class DurableWorkerEngine:
                 template_id = {
                     "URDU": SpeechTemplateId.COMPENSATED_UR_V1,
                     "ROMAN_URDU": SpeechTemplateId.COMPENSATED_ROMAN_UR_V1,
+                    "PASHTO": SpeechTemplateId.COMPENSATED_PS_V1,
                 }.get(language, SpeechTemplateId.COMPENSATED_V1)
                 allowed_vars = {
                     "old_local_time": old_local_time,
@@ -1497,12 +1498,14 @@ class DurableWorkerEngine:
                 template_id = {
                     "URDU": SpeechTemplateId.CANCELLED_UR_V1,
                     "ROMAN_URDU": SpeechTemplateId.CANCELLED_ROMAN_UR_V1,
+                    "PASHTO": SpeechTemplateId.CANCELLED_PS_V1,
                 }.get(language, SpeechTemplateId.CANCELLED_V1)
                 allowed_vars = {}
             elif op_row["operation_type"] == "RESCHEDULE_APPOINTMENT":
                 template_id = {
                     "URDU": SpeechTemplateId.RESCHEDULED_UR_V1,
                     "ROMAN_URDU": SpeechTemplateId.RESCHEDULED_ROMAN_UR_V1,
+                    "PASHTO": SpeechTemplateId.RESCHEDULED_PS_V1,
                 }.get(language, SpeechTemplateId.RESCHEDULED_V1)
                 allowed_vars = {
                     "local_time": new_local_time,
@@ -1513,6 +1516,7 @@ class DurableWorkerEngine:
                 template_id = {
                     "URDU": SpeechTemplateId.SATISFIED_UR_V1,
                     "ROMAN_URDU": SpeechTemplateId.SATISFIED_ROMAN_UR_V1,
+                    "PASHTO": SpeechTemplateId.SATISFIED_PS_V1,
                 }.get(language, SpeechTemplateId.SATISFIED_V1)
                 allowed_vars = {
                     "service_type": latest_params.get("service_type", "plumbing"),

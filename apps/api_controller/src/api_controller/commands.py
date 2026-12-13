@@ -592,7 +592,7 @@ async def accept_live_intent_revision(
         )
         return revision, None
 
-    if speech_language not in {"ENGLISH", "URDU", "ROMAN_URDU"}:
+    if speech_language not in {"ENGLISH", "URDU", "ROMAN_URDU", "PASHTO"}:
         speech_language = "ENGLISH"
 
     existing_active_operation = await conn.fetchrow(

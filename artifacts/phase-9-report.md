@@ -219,3 +219,21 @@ The prior plumber booking did complete safely: its `SATISFIED` receipt was creat
 - `ruff check` and `ruff format --check` passed on all seven touched Python files. Repository-wide Ruff remains blocked by pre-existing syntax errors in `scripts/smoke_test_gemini_live.py`; that unmodified file was left alone.
 - Restarted all four Python services using the exact listener PIDs. Provider simulator, API controller, durable worker, and voice worker `/healthz` endpoints each returned **HTTP 200**. Durable worker reported its loop running and provider connection warmed; the voice worker registered `mira-voice-receptionist` with `wss://mira-xelv4t1y.livekit.cloud`.
 - No new live PSTN call was placed. The database/simulator E2E verifies the reschedule protocol; real-call audio and caller confirmation of the 10 p.m. versus saved 10 a.m. slot remain unverified.
+
+## 10. Pashto Phone-Call Test Readiness
+
+- Added Pashto and Roman Pashto handling to the Gemini Live instructions, script/keyword language detection, Pashto opening greeting, and interruption classification. The worker starts in the configured `MIRA_DEFAULT_LANGUAGE`; local `.env` is set to `PASHTO` for the requested call test.
+- Added deterministic Pashto progress, unknown, confirmed, rescheduled, cancelled, compensated, and escalated templates. Pashto is carried with the accepted intent revision and selected by the durable worker; consequential appointment speech remains ClaimPermit-backed.
+- Configured the Gemini API session for `gemini-3.8-live`, BCP-47 `ps`, API `v1beta`, and blocking tool calls. Blocking tool behavior preserves the prior requirement that the model waits for durable operation resolution.
+- Fixed local Compose voice-worker API routing and durable-worker simulator routing so the containerized call and booking path uses service DNS instead of container-local `localhost`.
+- No database migration or production/AWS deployment was made.
+
+### Verification
+
+- `python -m pytest tests\unit tests\contract tests\integration\test_phase9_telephony_and_gemini.py -q -k "not live_rental_intake_to_provider_receipt_and_claim_permit"`: **79 passed**.
+- `python -m pytest tests\integration\test_phase9_telephony_and_gemini.py::test_gemini_live_proposal_persists_to_postgresql_intent_revisions -q`: **1 passed**; Pashto was persisted on the accepted revision.
+- `python -m pytest tests\integration\test_phase9_telephony_and_gemini.py::test_live_rental_intake_to_provider_receipt_and_claim_permit -q`: **1 passed** after fixing Compose service routing; provider booking, receipt, and permit flow verified.
+- `python -m mypy --strict packages\ apps\ research\ database\ tests\`: passed for **96 source files**.
+- Ruff lint passed on all changed Python files. Formatting checks passed on changed Python files except `apps/durable_worker/src/durable_worker/engine.py`, which still has an unrelated pre-existing formatting discrepancy at line 253.
+- `docker compose config --quiet`: passed. API controller, voice worker, durable worker, and provider simulator `/healthz` endpoints returned **HTTP 200**. Voice worker registered `mira-voice-receptionist` with LiveKit Cloud using Gemini 3.8 Live and Pashto defaults.
+- No live phone call was placed. Real phone-audio recognition, pronunciation quality, and the still-configured inbound DID/dispatch behavior remain to be confirmed in a caller test.
